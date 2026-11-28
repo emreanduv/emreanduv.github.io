@@ -46,5 +46,17 @@
         "44:DC:92:8F:AC:8A:D3:2D:DF:53:F3:7A:8F:86:B0:87:EA:18:B1:B6:DC:0D:0A:6B:F0:5B:18:35:79:79:CD:08"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.anduv.kervanyolu.vr",
+      "sha256_cert_fingerprints": [
+        "06:D1:CD:D6:E7:08:75:1E:29:FE:20:CC:54:BD:38:3D:B3:CB:63:A9:D5:C0:A0:B7:08:57:A1:75:85:5F:75:5C"
+      ]
+    }
   }
 ]
