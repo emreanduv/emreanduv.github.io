@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script>window.QUEST_SURUM=1</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#12305a"><script src="ses-kurtarici.js"></script>
+<head><script>window.QUEST_SURUM=1</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#12305a"><script src="ses-kurtarici.js"></script><script src="titresim.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -363,7 +363,7 @@ body.vr-on #hud,body.vr-on #weapon,body.vr-on #bubble,body.vr-on #pops,body.vr-o
 <section id="scrFull" class="screen veil" hidden>
   <div class="result">
     <h2 data-t>Tam Sürüm</h2>
-    <div class="stats" id="fInfo" data-t>İlk iki sefer, yani 100 bölüm ücretsiz. Tam sürümle 1453 bölümün, 30 seferin hepsi tek seferlik ödemeyle açılır. Reklam yok, abonelik yok.</div>
+    <div class="stats" id="fInfo" data-t>İlk iki sefer, yani 100 bölüm ücretsiz. Tam sürümle 1923 bölümün, 40 seferin hepsi tek seferlik ödemeyle açılır. Reklam yok, abonelik yok.</div>
     <div class="stack">
       <button class="big" id="fBuy"><span data-t>TAM SÜRÜMÜ AL</span><small id="fPrice"></small></button>
       <div class="row"><button class="alt" id="fRestore" data-t>Satın alımları geri yükle</button><button class="alt dark" id="fLater" data-t>Şimdi değil</button></div>
@@ -372,11 +372,16 @@ body.vr-on #hud,body.vr-on #weapon,body.vr-on #bubble,body.vr-on #pops,body.vr-o
   </div>
 </section>
 
+<script>window.ESITLE_ANAHTARLAR = ['malazgirt-akincilari-v1'];</script>
+<script src="esitle.js"></script>
 <script src="lib/three.min.js"></script>
 <script src="js/mantik.js"></script>
 <script src="js/icerik-en.js"></script>
 <script src="js/dil.js"></script>
 <script src="js/vr.js"></script>
 <script src="js/oyun.js"></script>
+<script src="bildirim-ortak.js"></script>
+<script src="bildirim-paket.js"></script>
+<script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
 </body>
 </html>
