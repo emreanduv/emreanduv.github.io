@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Anduv! Mağaza Vitrini · Kervan Yolu</title>
+<!-- Canlı yayının orta alanı (Tek Ekran Akışlar): üst LED pano ve alt bant OBS'te aynı kalır, ortadaki Saat Vitrini kaynağının yerine bu sayfa konur.
+     Sol: Kervan Yolu kendi kendine oynar (oyun/?vitrin). Sağ: mağaza durumu, karekod ve yayın sohbetinden yorumlar.
+     Adres seçenekleri: ?kanal=mranduv (Twitch + Kick kanal adı) · ?kick=<sohbet odası no> · ?dil=en · ?bolge=ege (tek bölge) · ?deneme (örnek yorumlar, yalnız prova için) -->
+<style>
+@font-face{font-family:'DM Sans';font-weight:500;src:url(fonts/dm-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(fonts/dm-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(fonts/dm-sans-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'DM Sans';font-weight:800;src:url(fonts/dm-sans-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-weight:900;src:url(fonts/dm-sans-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'DM Sans';font-weight:900;src:url(fonts/dm-sans-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url(fonts/barlow-condensed-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url(fonts/barlow-condensed-latin-900-normal.woff2) format('woff2')}
+:root{--ink:#173b40;--deep:#0f2a30;--teal:#1f8a70;--orange:#ed713c;--gold:#ffd23f;--paper:#fbf7ef;--card:#fffdf8;--line:#e2d8c6;--red:#e3262c;--mute:#5f7477;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1e22;color:var(--ink);font:500 calc(var(--u)*1.05) / 1.3 'DM Sans',system-ui,sans-serif}
+#sah{position:fixed;inset:0;display:grid;grid-template-columns:1fr calc(var(--u)*30);gap:calc(var(--u)*.9);padding:calc(var(--u)*.9);
+ background:radial-gradient(ellipse at 15% -20%,#2c5d63,transparent 55%),linear-gradient(#123036,#0b1e22)}
+/* menajer kartı: koyu başlık sekmesi + kâğıt gövde */
+.kart{display:flex;flex-direction:column;min-height:0;border-radius:calc(var(--u)*.9);overflow:hidden;background:var(--paper);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.4) #0008,0 0 0 1px #ffffff14}
+.sek{display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.55) calc(var(--u)*.9);background:linear-gradient(#4a6a6e,#30504f);color:#e8f3f1;font:800 calc(var(--u)*1.05)/1 'DM Sans';letter-spacing:.02em}
+.sek .canli{display:inline-flex;align-items:center;gap:.35em;background:var(--red);color:#fff;border-radius:99px;padding:.22em .6em .2em;font:900 .8em/1 'DM Sans';letter-spacing:.08em}
+.sek .canli i{width:.55em;height:.55em;border-radius:50%;background:#fff;animation:nb 1.2s infinite}@keyframes nb{50%{opacity:.25}}
+.sek .sag{margin-left:auto;font-weight:700;opacity:.85}
+/* oyun */
+#oyunK{position:relative}
+#oyunK .ekran{position:relative;flex:1;min-height:0;background:#000}
+#oyun{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+#serit{display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:calc(var(--u)*.55) calc(var(--u)*1);background:linear-gradient(#123036,#0b1e22);color:#cfe9e4;font:700 calc(var(--u)*1.05)/1.15 'DM Sans';white-space:nowrap;overflow:hidden}
+#serit b{color:#fff;font-weight:900}#serit .y{color:var(--gold)}
+#serit .ay{width:1px;align-self:stretch;background:#ffffff24}
+#serit .oto{margin-left:auto;display:inline-flex;align-items:center;gap:.4em;color:#8ff0a4;font:800 .9em/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#serit .oto i{width:.6em;height:.6em;border-radius:50%;background:#8ff0a4;box-shadow:0 0 .5em #8ff0a4}
+/* sağ sütun */
+#yan{display:flex;flex-direction:column;gap:calc(var(--u)*.9);min-height:0}
+.band{display:flex;align-items:center;gap:calc(var(--u)*.8);padding:calc(var(--u)*.7) calc(var(--u)*.9);border-radius:calc(var(--u)*.9);color:#fff;
+ background:radial-gradient(ellipse at 18% -30%,#2c5d63,transparent 60%),linear-gradient(#123036,#0b1e22);box-shadow:0 0 0 1px #ffffff1c}
+.crest{flex:0 0 calc(var(--u)*3.4);height:calc(var(--u)*3.7);border-radius:calc(var(--u)*.7) calc(var(--u)*.7) 50% 50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ff9a52,#ed713c 60%,#b94a17);box-shadow:0 0 0 2px #ffffff30,0 4px 10px #0006}
+.crest svg{width:62%;height:62%;margin-top:-8%}
+.band h1{margin:0;font:900 calc(var(--u)*1.55)/1.05 'DM Sans';letter-spacing:.01em}
+.band .alt{font-size:calc(var(--u)*.95);color:#cfe9e4}
+.imza{margin-left:auto;text-align:right;font:800 calc(var(--u)*.75)/1.15 'DM Sans';color:#cfe9e4}
+.imza b{display:block;font:400 calc(var(--u)*1.2)/1.2 Pacifico,cursive;color:var(--gold)}
+/* ürün */
+.urun{padding:calc(var(--u)*.9);display:grid;grid-template-columns:calc(var(--u)*5.2) 1fr;gap:calc(var(--u)*.6) calc(var(--u)*.9);align-items:center}
+.urun img.ik{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 2px 8px #0003}
+.urun h2{margin:0;font:900 calc(var(--u)*1.6)/1.05 'DM Sans'}
+.urun .tan{font-size:calc(var(--u)*.95);color:var(--mute);margin-top:.2em}
+.magaza{grid-column:1/-1;display:flex;flex-direction:column;gap:calc(var(--u)*.35)}
+.m{display:flex;align-items:center;gap:.6em;padding:calc(var(--u)*.42) calc(var(--u)*.6);border-radius:calc(var(--u)*.55);background:var(--card);box-shadow:0 0 0 1px var(--line);font-weight:800}
+.m .d{margin-left:auto;font:900 .82em/1 'DM Sans';letter-spacing:.04em;padding:.35em .6em;border-radius:99px;white-space:nowrap}
+.d.ok{background:#1f8a70;color:#fff}.d.yak{background:#ffd23f;color:#3b2f00}.d.bek{background:#e6ddcd;color:#5f5440}
+.qr{grid-column:1/-1;display:flex;align-items:center;gap:calc(var(--u)*.8);padding:calc(var(--u)*.55);border-radius:calc(var(--u)*.6);background:linear-gradient(#123036,#0b1e22);color:#cfe9e4}
+.qr img{width:calc(var(--u)*7.2);height:calc(var(--u)*7.2);border-radius:calc(var(--u)*.4);background:#fffdf8;padding:3px}
+.qr b{display:block;color:#fff;font:900 calc(var(--u)*1.1)/1.15 'DM Sans'}
+.qr span{font-size:calc(var(--u)*.9)}
+/* sohbet */
+#sohK{flex:1}
+#soh{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u)*.4);padding:calc(var(--u)*.7)}
+.y{animation:gir .45s ease-out}@keyframes gir{from{opacity:0;transform:translateY(.8em)}}
+.msj{padding:calc(var(--u)*.42) calc(var(--u)*.6);border-radius:calc(var(--u)*.55);background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:calc(var(--u)*1)}
+.msj .k{font-weight:900}.msj .p{font:900 .7em/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;padding:.15em .4em;border-radius:.3em;margin-right:.35em;color:#fff;vertical-align:.15em}
+.p.tw{background:#7a4ed8}.p.kk{background:#3c9a1e}.p.yt{background:#d8262c}
+.cev{background:linear-gradient(#123036,#0b1e22);color:#e8f3f1;box-shadow:0 0 0 2px var(--orange)}
+.cev .k{color:var(--gold);font-family:Pacifico,cursive;font-weight:400}
+.bos{color:var(--mute);text-align:center;font-weight:700;padding:calc(var(--u)*.6)}
+#sor{padding:calc(var(--u)*.55) calc(var(--u)*.8);background:var(--gold);color:#3b2f00;font:800 calc(var(--u)*.98)/1.2 'DM Sans';border-top:1px solid #0001;min-height:2.5em;display:flex;align-items:center}
+#sor span{transition:opacity .5s}
+.yapim{text-align:center;color:#cfe9e4;font:800 calc(var(--u)*.85)/1 'DM Sans';letter-spacing:.02em}
+.yapim b{font-family:Pacifico,cursive;font-weight:400;color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="sah">
+ <section class="kart" id="oyunK">
+  <div class="sek"><span class="canli"><i></i>CANLI</span><span id="baslik">Kervan Yolu · kendi kendine oynuyor</span><span class="sag" id="saat"></span></div>
+  <div class="ekran"><iframe id="oyun" allow="autoplay" title="Kervan Yolu"></iframe></div>
+  <div id="serit"><span>Bölge <b id="sBol">…</b></span><span class="ay"></span><span><b id="sYol">…</b></span><span class="ay"></span><span>Yük <b class="y" id="sYuk">…</b></span><span class="ay"></span><span>Kalan <b id="sKm">…</b></span><span class="oto"><i></i><span id="sOto">Otomatik sürüş</span></span></div>
+ </section>
+ <aside id="yan">
+  <div class="band">
+   <div class="crest"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h22l-2.5 13h-17z"/><path d="M11 12V9a5 5 0 0 1 10 0v3"/></svg></div>
+   <div><h1>Mağaza Vitrini</h1><div class="alt" id="bAlt">Mr. Anduv! oyunları</div></div>
+   <div class="imza"><b>Mr. Anduv!</b>1923</div>
+  </div>
+  <section class="kart">
+   <div class="sek" id="uSek">Vitrindeki oyun</div>
+   <div class="urun">
+    <img class="ik" src="ikon-512.png" alt="">
+    <div><h2>Kervan Yolu</h2><div class="tan" id="uTan">Rüzgâr türbini lojistiği tır simülasyonu: limandan sahaya kule, kanat, nasel.</div></div>
+    <div class="magaza" id="mag"></div>
+    <div class="qr"><img src="appstore-qr.svg" alt=""><div><b id="qB">App Store'da şimdi</b><span id="qS">Karekodu telefonunun kamerasıyla okut. Ücretsiz indir, ilk seferler açık.</span></div></div>
+   </div>
+  </section>
+  <section class="kart" id="sohK">
+   <div class="sek"><span id="sohB">Yayın sohbeti</span><span class="sag" id="sohP">Twitch · Kick</span></div>
+   <div id="soh"><div class="bos" id="bos">Yorumlar burada akar. Yaz, ekranda gör!</div></div>
+   <div id="sor"><span id="sorT"></span></div>
+  </section>
+  <div class="yapim">Bir <b>Mr. Anduv!</b> yapımıdır.</div>
+ </aside>
+</div>
+<script>
+(function(){'use strict';
+const Q=new URLSearchParams(location.search);const EN=Q.get('dil')==='en';const KANAL=(Q.get('kanal')||'mranduv').toLowerCase();
+const $=id=>document.getElementById(id);
+/* ---- dil ---- */
+const S=EN?{baslik:'Kervan Yolu · playing itself',alt:'Mr. Anduv! games',uSek:'Featured game',uTan:'Wind turbine logistics truck sim: tower, blade and nacelle from port to wind farm.',
+ qB:'Out now on the App Store',qS:'Scan with your phone camera. Free download, first runs unlocked.',soh:'Stream chat',bos:'Comments flow here. Write and see it on screen!',oto:'Autopilot',
+ m:[['App Store','Out now','ok'],['Google Play','Coming soon','yak'],['Steam','In review','bek'],['Meta Quest','Coming','bek']],
+ sor:['Ask in chat: when is it coming to Google Play?','Which region should the truck drive next?','Watch the 40 m blade take the hairpin bends','Free on the App Store, first runs unlocked'],
+ gp:'Google Play: preparations are under way, closed testing comes next. Want to test it on Android? Write in chat!',
+ ios:'iPhone / iPad: out now on the App Store. Scan the code on the right.',pc:'PC: Steam version is ready, waiting for Valve approval. VR: coming to Meta Quest.',
+ ne:'It is free to download. First runs are unlocked, the Full Version is $1.99 one time.',km:' km'}
+:{baslik:'Kervan Yolu · kendi kendine oynuyor',alt:'Mr. Anduv! oyunları',uSek:'Vitrindeki oyun',uTan:'Rüzgâr türbini lojistiği tır simülasyonu: limandan sahaya kule, kanat, nasel.',
+ qB:"App Store'da şimdi",qS:'Karekodu telefonunun kamerasıyla okut. Ücretsiz indir, ilk seferler açık.',soh:'Yayın sohbeti',bos:'Yorumlar burada akar. Yaz, ekranda gör!',oto:'Otomatik sürüş',
+ m:[['App Store','Yayında','ok'],['Google Play','Yakında','yak'],['Steam','Onay bekliyor','bek'],['Meta Quest','Hazırlanıyor','bek']],
+ sor:["Yorumlara yaz: Google Play'e ne zaman gelecek?",'Tır sıradaki seferde hangi bölgeye gitsin?','40 metrelik kanat virajlarda nasıl dönüyor, izle','App Store\'da ücretsiz, ilk seferler açık'],
+ gp:"Google Play: hazırlıklar sürüyor, sırada kapalı test var. Android'de test etmek isteyen yorumlara yazsın!",
+ ios:"iPhone / iPad: App Store'da yayında. Sağdaki karekodu okut.",pc:'Bilgisayar: Steam sürümü hazır, Valve onayı bekleniyor. VR: Meta Quest için hazırlanıyor.',
+ ne:'İndirmek ücretsiz. İlk seferler açık, Tam Sürüm bir kerelik 1,99 $.',km:' km'};
+$('baslik').textContent=S.baslik;$('bAlt').textContent=S.alt;$('uSek').textContent=S.uSek;$('uTan').textContent=S.uTan;$('qB').textContent=S.qB;$('qS').textContent=S.qS;$('sohB').textContent=S.soh;$('bos').textContent=S.bos;$('sOto').textContent=S.oto;
+$('mag').innerHTML=S.m.map(m=>`<div class="m">${m[0]}<span class="d ${m[2]}">${m[1]}</span></div>`).join('');
+document.documentElement.lang=EN?'en':'tr';
+/* ---- oyun ---- */
+const p=new URLSearchParams();p.set('vitrin','1');if(EN)p.set('dil','en');if(Q.get('bolge'))p.set('bolge',Q.get('bolge'));
+const ifr=$('oyun');ifr.src='oyun/index.html?'+p.toString();
+/* oyun takılırsa (sayfa hatası, WebGL kaybı): 2 dk boyunca hiç ilerleme yoksa yeniden yükle; ayrıca 6 saatte bir tazele */
+let son=null,sonT=Date.now();
+function durum(){let w;try{w=ifr.contentWindow}catch(e){return}if(!w)return;let G,R;try{G=w.eval('typeof G!=="undefined"?G:null');R=w.eval('typeof REG!=="undefined"?REG:null')}catch(e){return}
+ if(!G||!R)return;try{const RG=w.eval('REGIONS')[R];const L=EN?'en':'tr';$('sBol').textContent=RG.name[L];
+  const yol=G.fr&&G.fr.to==='port'?RG.to[L]+' → '+RG.from[L]:RG.from[L]+' → '+RG.to[L];$('sYol').textContent=yol;
+  const yuk=G.fr?(G.fr.loaded?w.eval('freeCargoName')(G.fr.cargo):(EN?'loading…':'yükleniyor…')):(EN?'delivered':'teslim edildi');$('sYuk').textContent=yuk;
+  const NS=w.eval('NS'),RL=w.eval('ROADLEN'),i=w.eval('roadIdx(truck.v)');const kal=G.fr&&G.fr.to==='port'?i:(NS-1-i);$('sKm').textContent=(Math.max(0,kal)*RL/(NS-1)/1000).toFixed(1)+S.km;
+  const k=R+'|'+i+'|'+(G.fj||0);if(k!==son){son=k;sonT=Date.now()}}catch(e){}
+ if(Date.now()-sonT>120000){sonT=Date.now();ifr.src=ifr.src}}
+setInterval(durum,1000);setTimeout(()=>location.reload(),6*36e5);
+setInterval(()=>{const d=new Date();$('saat').textContent=d.toLocaleTimeString(EN?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit'})},1000);
+/* ---- alt soru şeridi: 30 sn'de bir değişir ---- */
+let si=0;function sor(){const e=$('sorT');e.style.opacity=0;setTimeout(()=>{e.textContent=S.sor[si++%S.sor.length];e.style.opacity=1},500)}sor();setInterval(sor,30000);
+/* ---- sohbet ---- */
+const soh=$('soh');const ESC=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RENK=['#1f8a70','#ed713c','#2c6fb3','#b3412c','#7a4ed8','#a07a00','#2a8a9a','#c2185b'];const renk=a=>{let h=0;for(const c of a)h=(h*31+c.charCodeAt(0))|0;return RENK[Math.abs(h)%RENK.length]};
+function ekle(html,cls){const b=$('bos');if(b)b.remove();const d=document.createElement('div');d.className='msj y '+(cls||'');d.innerHTML=html;soh.appendChild(d);
+ while(soh.children.length>14)soh.firstChild.remove();/* taşanı üstten at */requestAnimationFrame(()=>{const ust=soh.getBoundingClientRect().top+2;while(soh.children.length>1&&soh.firstElementChild.getBoundingClientRect().top<ust)soh.firstElementChild.remove()})}
+let cevT={};function cevap(m){const t=m.toLocaleLowerCase('tr');let a=null,k=null;
+ if(/google\s*play|play\s*store|android|playstore|samsung|xiaomi/.test(t)){a=S.gp;k='gp'}else if(/app\s*store|iphone|ios|ipad|apple/.test(t)){a=S.ios;k='ios'}
+ else if(/steam|pc|bilgisayar|windows|mac\b|quest|vr\b|sanal/.test(t)){a=S.pc;k='pc'}else if(/fiyat|kaç para|ücret|bedava|para|price|free|cost/.test(t)){a=S.ne;k='ne'}
+ if(!a||Date.now()-(cevT[k]||0)<45000)return;cevT[k]=Date.now();setTimeout(()=>ekle('<span class="k">Mr. Anduv!</span> '+ESC(a),'cev'),1800)}
+function mesaj(pl,ad,metin,rk){ekle(`<span class="p ${pl}">${pl==='tw'?'TWITCH':pl==='kk'?'KICK':'YOUTUBE'}</span><span class="k" style="color:${rk||renk(ad)}">${ESC(ad)}</span> ${ESC(metin)}`);cevap(metin)}
+/* Twitch: anonim okuma (giriş yok, yalnız okur) */
+function twitch(){let ws;try{ws=new WebSocket('wss://irc-ws.chat.twitch.tv:443')}catch(e){return}
+ ws.onopen=()=>{ws.send('CAP REQ :twitch.tv/tags');ws.send('PASS SCHMOOPIIE');ws.send('NICK justinfan'+(10000+Math.floor(Math.random()*80000)));ws.send('JOIN #'+KANAL)};
+ ws.onmessage=e=>{for(const sat of String(e.data).split('\r\n')){if(!sat)continue;if(sat.startsWith('PING')){ws.send('PONG :tmi.twitch.tv');continue}
+  const m=sat.match(/^(?:@([^ ]+) )?:([^!]+)![^ ]+ PRIVMSG #[^ ]+ :(.*)$/);if(!m)continue;const tg={};(m[1]||'').split(';').forEach(x=>{const [a,b]=x.split('=');tg[a]=b});
+  let t=m[3];if(t.startsWith('\u0001ACTION '))t=t.slice(8,-1);mesaj('tw',tg['display-name']||m[2],t,tg.color||null)}};
+ ws.onclose=()=>setTimeout(twitch,5000)}
+/* Kick: herkese açık sohbet kanalı (Pusher). Sohbet odası numarası ?kick= ile verilir; yoksa kanal sayfasından denenir */
+async function kick(){let id=Q.get('kick');if(!id){try{const r=await fetch('https://kick.com/api/v2/channels/'+KANAL);const j=await r.json();id=j&&j.chatroom&&j.chatroom.id}catch(e){}}if(!id)return;
+ function bag(){const ws=new WebSocket('wss://ws-us2.pusher.com/app/32cbd69e4b950bf97679?protocol=7&client=js&version=8.4.0&flash=false');
+  ws.onopen=()=>ws.send(JSON.stringify({event:'pusher:subscribe',data:{auth:'',channel:'chatrooms.'+id+'.v2'}}));
+  ws.onmessage=e=>{try{const o=JSON.parse(e.data);if(o.event==='pusher:ping'){ws.send(JSON.stringify({event:'pusher:pong',data:{}}));return}
+   if(o.event!=='App\\Events\\ChatMessageEvent')return;const d=typeof o.data==='string'?JSON.parse(o.data):o.data;const t=String(d.content||'').replace(/\[emote:\d+:([^\]]+)\]/g,'$1');
+   mesaj('kk',d.sender&&d.sender.username||'kick',t,d.sender&&d.sender.identity&&d.sender.identity.color)}catch(x){}};
+  ws.onclose=()=>setTimeout(bag,5000)}bag()}
+twitch();kick();
+/* ?deneme: yalnız prova için örnek yorumlar (yayında kullanılmaz; ekranda "PROVA" yazar) */
+if(Q.has('deneme')){$('sohP').textContent='PROVA';const D=[['tw','prova_1',"Google Play'e ne zaman gelecek?"],['kk','prova_2','Kanat virajı nasıl dönüyor, harika'],['tw','prova_3','iPhone için var mı?'],['kk','prova_4','Steam sürümü olacak mı?']];let n=0;setInterval(()=>{const d=D[n++%D.length];mesaj(d[0],d[1],d[2])},7000)}
+})();
+</script>
+</body>
+</html>
