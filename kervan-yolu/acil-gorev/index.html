@@ -828,7 +828,7 @@ function makeVeh(type){const g=new THREE.Group();g.userData.dinamik=1;g.rotation
  else{const rd=P('#b52417',{shininess:50});addBox(1.2,.9,2.6,rd,0,1.3,-.4,g);addBox(1.1,1.4,1.2,rd,0,2.3,.5,g);addBox(1.12,1,1.1,MAT.glass,0,2.4,.5,g);wheel(.85,.45,.95,.85,.7,g,W);wheel(.85,.45,-.95,.85,.7,g,W);wheel(.45,.25,.7,.45,-1.4,g,W);wheel(.45,.25,-.7,.45,-1.4,g,W);addCyl(.06,.06,1.2,6,MAT.dark,.4,2.6,-1.2,g);len=3.6;wid=2.1;spd=7}
  g.traverse(o=>{if(o.isMesh)o.castShadow=true});g.visible=false;scene.add(g);return{g,W,type,len,wid,spd0:spd,spd:spd,i:0,dir:1,off:0,on:false,brake:false,honk:0,crashT:0}}
 let ESC=null,ESC2=null;
-function setupTraffic(){if(TRAF.length)return;/* rüzgâr sahası yollarında servis aracı (doblo) ve saha ekibi SUV'u da gerçek trafiğin parçası */for(const t of['oto','dolmus','otobus','pikap','oto','tir','oto','traktor','doblo','ekip'])TRAF.push(makeVeh(t));
+function setupTraffic(){if(TRAF.length)return;/* rüzgâr sahası yollarında servis aracı (doblo) ve saha ekibi SUV'u da gerçek trafiğin parçası */for(const t of['oto','dolmus','otobus','pikap','oto','tir','oto','traktor','doblo','ekip','taksi'])TRAF.push(makeVeh(t));
  // eskort aracı: geniş/ağır yükün önünde, tepe lambası ve GENİŞ YÜK levhası
 ESC=mkEsc();ESC2=mkEsc();POL=mkPol()}
 // eskort aracı: tepe lambası ve GENİŞ YÜK levhası (önde; uzun yükte arkada da bir tane)
@@ -1633,7 +1633,7 @@ function driveLogic(dt){const v=truck.v;forkParkAdim(dt);const sp=Math.abs(v.spe
  if(mode==='free'){portLogic(dt);if(yakitLogic(dt))return;G.score=Math.floor(G.dist/100)+(G.bonus||0);freeLogic();return}
  if(!G.strapped){if(sp<.5&&G.job.type!=='kasa'){setAct(T('strap'),doStrap);coach('strap')}if(input.gas&&G.warnT<=0){toast(T('t_strapFirst'),'#ffe08a');G.warnT=2}return}
  if(portLogic(dt))return;if(yakitLogic(dt))return;if(takoLogic(dt))return;
- let add=0;if(v.off&&sp>2){add+=sp*.045*dt;coach('off');if(G.warnT<=0){toast(T('t_off'),'#ffb36b');G.warnT=2.5;titre(1)}}
+ let add=0;if(v.off&&sp>2){/* acil araç yük taşımaz: toprak yolda gövdesi çok az yıpranır, uyarı yük için değil */const ac=G.job.type==='acil';add+=sp*.045*dt*(ac?.06:1);if(!ac){coach('off');if(G.warnT<=0){toast(T('t_off'),'#ffb36b');G.warnT=2.5;titre(1)}}}
  // Yanal ivme: kısa direksiyon dokunuşları sayılmaz (süzülmüş değer); sınır gerçek tır yükü için ~3.2-3.6 m/s²
  const wl=windLat(sp),lat=Math.abs(v.lat)+wl;G.latS=(G.latS||0)+(lat-(G.latS||0))*Math.min(1,dt*2.2);const lim={kule:3.0,kanat:3.2,nasel:2.8,aktarma:3.0,hub:3.2,acil:(window.ACIL&&ACIL.lat?ACIL.lat():6.0)}[G.job.type]||3.6;/* servis aracı: kasada sabitlenmiş küçük parça, binek araç yol tutuşu */
  G.lean=G.latS/lim; // 0..1+: hız göstergesinde uyarı rengi
@@ -1869,19 +1869,20 @@ function fmSet(){const F=window.MrAnduvFM;if(!F)return;$('rowFM').hidden=!F.hazi
 </script>
 <script src="js/bolgeler.js"></script>
 <script src="js/genis.js"></script>
-<script src="js/araclar.js?v=4"></script>
+<script src="js/araclar.js?v=5"></script>
 <script src="js/firma.js"></script>
 <script src="js/etut.js"></script>
 <script src="js/santiye.js"></script>
 <script src="js/cep.js"></script>
 <script src="js/dunya.js?v=4"></script>
 <script src="js/otoyol.js"></script>
-<script src="js/acil.js?v=5"></script>
+<script src="js/acil.js?v=7"></script>
 <script src="js/surucu.js?v=2"></script>
 <script src="js/bayrak.js?v=2"></script>
 <script src="js/tesis.js?v=2"></script>
-<script src="js/kisa.js?v=1"></script>
+<script src="js/kisa.js?v=2"></script>
 <script src="js/kati.js"></script>
 <script src="js/bildirim.js"></script>
+<script src="js/vitrin.js"></script>
 </body>
 </html>
