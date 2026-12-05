@@ -206,7 +206,7 @@ body.fotom #speedo,body.fotom #cl,body.fotom #cr,body.fotom #bcam,body.fotom #hS
 <div id="hPause" class="tb">II</div>
 
 <script src="iletisim.js"></script>
-<script src="veri/rota-hatay.js"></script><script src="veri/dem-hatay.js"></script><script src="veri/bina-hatay.js"></script><script src="veri/res-hatay.js"></script><script src="veri/rota-canakkale.js"></script><script src="veri/dem-canakkale.js"></script><script src="veri/bina-canakkale.js"></script><script src="veri/res-canakkale.js"></script><script src="veri/rota-trakya.js"></script><script src="veri/dem-trakya.js"></script><script src="veri/bina-trakya.js"></script><script src="veri/res-trakya.js"></script><script src="veri/rota-ege.js"></script><script src="veri/dem-ege.js"></script><script src="veri/bina-ege.js"></script><script src="veri/res-ege.js"></script><script src="veri/rota-marmara.js"></script><script src="veri/dem-marmara.js"></script><script src="veri/bina-marmara.js"></script><script src="veri/res-marmara.js"></script><script src="veri/rota-kapadokya1.js"></script><script src="veri/dem-kapadokya1.js"></script><script src="veri/bina-kapadokya1.js"></script><script src="veri/res-kapadokya1.js"></script><script src="veri/rota-kapadokya2.js"></script><script src="veri/dem-kapadokya2.js"></script><script src="veri/bina-kapadokya2.js"></script><script src="veri/res-kapadokya2.js"></script><script src="veri/otoyol-kapadokya.js"></script><script src="veri/rota-karadeniz1.js"></script><script src="veri/dem-karadeniz1.js"></script><script src="veri/bina-karadeniz1.js"></script><script src="veri/res-karadeniz1.js"></script><script src="veri/rota-karadeniz2.js"></script><script src="veri/dem-karadeniz2.js"></script><script src="veri/bina-karadeniz2.js"></script><script src="veri/res-karadeniz2.js"></script><script src="veri/otoyol-karadeniz.js"></script><script src="veri/rota-sivas1.js"></script><script src="veri/dem-sivas1.js"></script><script src="veri/bina-sivas1.js"></script><script src="veri/res-sivas1.js"></script><script src="veri/rota-sivas2.js"></script><script src="veri/dem-sivas2.js"></script><script src="veri/bina-sivas2.js"></script><script src="veri/res-sivas2.js"></script><script src="veri/otoyol-sivas.js"></script><script src="js/rota.js"></script>
+<script src="veri/rota-hatay.js"></script><script src="veri/dem-hatay.js"></script><script src="veri/bina-hatay.js"></script><script src="veri/res-hatay.js"></script><script src="veri/rota-canakkale.js"></script><script src="veri/dem-canakkale.js"></script><script src="veri/bina-canakkale.js"></script><script src="veri/res-canakkale.js"></script><script src="veri/rota-trakya.js"></script><script src="veri/dem-trakya.js"></script><script src="veri/bina-trakya.js"></script><script src="veri/res-trakya.js"></script><script src="veri/rota-ege.js"></script><script src="veri/dem-ege.js"></script><script src="veri/bina-ege.js"></script><script src="veri/res-ege.js"></script><script src="veri/rota-marmara.js"></script><script src="veri/dem-marmara.js"></script><script src="veri/bina-marmara.js"></script><script src="veri/res-marmara.js"></script><script src="veri/rota-kapadokya1.js"></script><script src="veri/dem-kapadokya1.js"></script><script src="veri/bina-kapadokya1.js"></script><script src="veri/res-kapadokya1.js"></script><script src="veri/rota-kapadokya2.js"></script><script src="veri/dem-kapadokya2.js"></script><script src="veri/bina-kapadokya2.js"></script><script src="veri/res-kapadokya2.js"></script><script src="veri/otoyol-kapadokya.js"></script><script src="veri/rota-bolu1.js"></script><script src="veri/dem-bolu1.js"></script><script src="veri/bina-bolu1.js"></script><script src="veri/res-bolu1.js"></script><script src="veri/rota-bolu2.js"></script><script src="veri/dem-bolu2.js"></script><script src="veri/bina-bolu2.js"></script><script src="veri/res-bolu2.js"></script><script src="veri/otoyol-bolu.js"></script><script src="veri/rota-karadeniz1.js"></script><script src="veri/dem-karadeniz1.js"></script><script src="veri/bina-karadeniz1.js"></script><script src="veri/res-karadeniz1.js"></script><script src="veri/rota-karadeniz2.js"></script><script src="veri/dem-karadeniz2.js"></script><script src="veri/bina-karadeniz2.js"></script><script src="veri/res-karadeniz2.js"></script><script src="veri/otoyol-karadeniz.js"></script><script src="veri/rota-sivas1.js"></script><script src="veri/dem-sivas1.js"></script><script src="veri/bina-sivas1.js"></script><script src="veri/res-sivas1.js"></script><script src="veri/rota-sivas2.js"></script><script src="veri/dem-sivas2.js"></script><script src="veri/bina-sivas2.js"></script><script src="veri/res-sivas2.js"></script><script src="veri/otoyol-sivas.js"></script><script src="js/rota.js?v=2"></script>
 <script src="lib/three.min.js"></script>
 <script>
 "use strict";
@@ -290,7 +290,8 @@ const TODS=['sabah','ogle','aksam','gece'];
 const GECE_REG=['marmara','trakya'];function sefer(n){const _j=sefer0(n);_j.windHold=windHoldOf(_j);if(n>6&&['kanat','kule'].includes(_j.type)&&GECE_REG.includes(_j.reg)){if(_j.tod!=='gece'){_j.fee=Math.round(_j.fee*1.15/50)*50;_j.tod='gece'}_j.night=true}_j.refakat=['kanat','nasel'].includes(_j.type)&&n>3?(_j.reg==='marmara'?'polis':'jandarma'):null;return _j}
 function sefer0(n){const first=['kasa','kule','kanat'];const pool=['kasa','kule','kanat','yedek','donus','nasel','hub','aktarma','ankraj','konteyner','kule','kanat','kasa','nasel','donus'];
  const type=n<=3?first[n-1]:pool[Math.floor(hash2(n,77)*pool.length)];const tod=n===1?'aksam':n===2?'ogle':n===3?'sabah':TODS[Math.floor(hash2(n,5)*4)];
- const reg=n<=3?'marmara':n===4?'ege':n===5?'sivas':n===6?'trakya':REG_KEYS[Math.floor(hash2(n,31)*REG_KEYS.length)];
+ /* 1.3'te eklenen bölge (bolu) seferlerin ≈1/9'unu alır; kalan seferlerin bölgesi eski sekiz bölge arasında önceki gibi kalır (oyuncunun sıradaki seferleri karışmaz) */const YENI_REG=['bolu'].filter(k=>REG_KEYS.includes(k)),ESKI_REG=REG_KEYS.filter(k=>!YENI_REG.includes(k));
+ const reg=n<=3?'marmara':n===4?'ege':n===5?'sivas':n===6?'trakya':(YENI_REG.length&&hash2(n,131)<YENI_REG.length/REG_KEYS.length)?YENI_REG[Math.floor(hash2(n,137)*YENI_REG.length)]:ESKI_REG[Math.floor(hash2(n,31)*ESKI_REG.length)];
  const fee=Math.round(JT[type].base*(1+Math.min(n,600)*.004)*(tod==='gece'?1.15:1)*REGIONS[reg].fee/50)*50;
  const oem=OEMS[Math.floor(hash2(n,91)*OEMS.length)],inv=INV[reg][Math.floor(hash2(n,92)*2)];return{n,type,tod,fee,reg,oem,inv}}
 function nextSefer(){let n=1;while(n<=BOLUM_N&&SAVE.done[n])n++;return Math.min(n,BOLUM_N)}
@@ -408,7 +409,7 @@ function onPad(x,z){for(const pd of PADS)if(Math.hypot(x-pd.x,z-pd.z)<pd.r0+4)re
 function stPlan(sabit){const avoid=[];if(RG().village){let best=-1,bi=300;for(let i=230;i<470;i++){const a=RS[i-12],b=RS[i],c=RS[i+12];const a1=Math.atan2(b.x-a.x,b.z-a.z),a2=Math.atan2(c.x-b.x,c.z-b.z);const k=Math.abs(angDiff(a2,a1));if(k>best){best=k;bi=i}}avoid.push(bi-26,bi,bi+26,bi+72,Math.max(60,bi-74))}
  if(RG().snow){const sl=RG().snowLine;let ci=NS-1;for(let i=40;i<NS;i++){if(RY[i]>sl-4){ci=i;break}}const c=Math.max(60,ci-18);avoid.push(c,Math.min(NS-80,c+120))}
  const egim=i=>Math.abs(RY[Math.min(NS-1,i+25)]-RY[Math.max(0,i-25)])+Math.abs(RY[Math.min(NS-1,i+12)]-2*RY[i]+RY[Math.max(0,i-12)])*4;const free=(i,m)=>avoid.every(a=>Math.abs(a-i)>m)&&!otoyolda(i,m+40)&&i>70&&i<NS-70;/* tesis ve kantar düzce yerde: önce 1,5 m'den az eğimli ilk yer, yoksa aralıktaki en düz yer */const pick=(f,m)=>{const c=Math.round(NS*f),W=Math.max(160,Math.round(NS*.12));let en=null;for(let k=0;k<W;k+=6)for(const q of[c+k,c-k]){if(!free(q,m))continue;const e=egim(q);if(e<1.5)return q;if(!en||e<en[1])en=[q,e]}return en?en[0]:c};
- const ri=sabit?sabit.ri:pick(.5,48);avoid.push(ri);const ki=sabit?sabit.ki:pick(.22,36);PLAN={ri,ki};PADS=[];
+ /* bölge tesisin yerini seçebilir (dağ yolunda yamaç dik: tesis düz kıyı yoluna) */const ri=sabit?sabit.ri:pick(RG().molaF||.5,48);avoid.push(ri);const ki=sabit?sabit.ki:pick(RG().kantarF||.22,36);PLAN={ri,ki};PADS=[];
  const pm=sideAt(ri,26);PADS.push({x:pm.x,z:pm.z,y:RY[ri]+.02,r0:36,r1:56});const pk=sideAt(ki,10.5);PADS.push({x:pk.x,z:pk.z,y:RY[ki]+.02,r0:17,r1:30})}
 function groundTex(){if(!TEX.ground){TEX.ground=ctex(256,256,(g,w,h)=>{g.fillStyle='#e9e9e4';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const x=Math.random()*w,y=Math.random()*h,l=150+Math.random()*105|0;g.fillStyle=`rgba(${l},${l},${l-12},${.25+Math.random()*.35})`;g.fillRect(x,y,1+Math.random()*2,1+Math.random()*2)}g.lineWidth=1;for(let i=0;i<900;i++){const x=Math.random()*w,y=Math.random()*h,l=Math.random()<.5?205:255;g.strokeStyle=`rgba(${l},${l},${l-20},.35)`;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*3,y-3-Math.random()*5);g.stroke()}for(let i=0;i<40;i++){const x=Math.random()*w,y=Math.random()*h,r=6+Math.random()*16;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(160,150,130,.28)');gr.addColorStop(1,'rgba(160,150,130,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}},true);TEX.ground.anisotropy=8}}
 /* Düşey kıvrım (Emre'nin Zemin kuralı, 28 Kasım 2026): yolun her tepe ve çukuru en az DIKEY_R yarıçaplı yaydır (otoyol K değeri mantığı:
@@ -821,7 +822,8 @@ function limTex(n){return ctex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.beginPath(
 function buildTrafficSigns(){CAMS.length=0;const post=(i,off,mat,w,h,y)=>{const p=sideAt(i,off);const g=new THREE.Group();g.position.set(p.x,getH(p.x,p.z),p.z);g.rotation.y=p.ang+Math.PI;scene.add(g);addBox(.12,y,.12,MAT.steel,0,y/2,0,g);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.y=y+h/2-.1;g.add(m);obsC(p.x,p.z,.5);return g};
  let prev=null;for(let i=2;i<NS-2;i++){const l=baseLimit(i);if(l!==prev){if(prev!==null||i<5){const n=l;post(Math.max(3,i),6.4,new THREE.MeshBasicMaterial({map:limTex(n),transparent:true,side:THREE.DoubleSide}),1.2,1.2,2.4)}prev=l}}
  // EDS (elektronik denetleme) kameraları: tabela + direk
- for(const f of[.33,.68]){let i=Math.round(NS*f);if(otoyolda(i,60))i=AKT.b+80;if(VZ&&i>VZ.v0-20&&i<VZ.wi+10)i=VZ.wi+20;if(CZ&&Math.abs(i-CZ.ci)<20)i=CZ.ci+30;CAMS.push(i);
+ /* firketeli dağ yolunda (bölge edsDuz) EDS kamerası düz kesime alınır: firketede direk, kanadın savrulduğu yere düşer; ±400 örnek içinde en düz yer */const duzluk=i=>{let k=0;for(let q=-40;q<=40;q+=8){const a=RS[Math.max(0,i+q-12)],b=RS[Math.max(0,Math.min(NS-1,i+q))],c=RS[Math.min(NS-1,i+q+12)];k=Math.max(k,Math.abs(angDiff(Math.atan2(c.x-b.x,c.z-b.z),Math.atan2(b.x-a.x,b.z-a.z))))}return k};
+ for(const f of[.33,.68]){let i=Math.round(NS*f);if(RG().edsDuz){let en=i,ek=duzluk(i);for(let q=20;q<=400&&ek>.06;q+=20)for(const j of[i+q,i-q]){if(j<80||j>NS-80)continue;const kk=duzluk(j);if(kk<ek){ek=kk;en=j}}i=en}if(otoyolda(i,60))i=AKT.b+80;if(VZ&&i>VZ.v0-20&&i<VZ.wi+10)i=VZ.wi+20;if(CZ&&Math.abs(i-CZ.ci)<20)i=CZ.ci+30;CAMS.push(i);
   post(i-40,6.4,new THREE.MeshBasicMaterial({map:signTex(L==='tr'?'EDS · Hız kontrolü':'Speed camera'),side:THREE.DoubleSide}),3.2,1.2,2.6);
   const p=sideAt(i,6.8);const g=new THREE.Group();g.position.set(p.x,getH(p.x,p.z),p.z);g.rotation.y=p.ang+Math.PI;scene.add(g);addCyl(.12,.16,6,8,MAT.steel,0,3,0,g);addBox(1.6,.12,.12,MAT.steel,-.7,5.9,0,g);addBox(.55,.45,.8,P('#e8e8e4',{shininess:60}),-1.4,5.7,0,g);addBox(.3,.3,.06,MAT.glass,-1.4,5.7,-.42,g);obsC(p.x,p.z,.6)}}
 const CAMS=[];
@@ -1875,12 +1877,12 @@ function fmSet(){const F=window.MrAnduvFM;if(!F)return;$('rowFM').hidden=!F.hazi
  addEventListener('keydown',e=>{if(e.code==='KeyR'&&phase!=='menu'){F.degistir()}if(e.code==='KeyN'&&phase!=='menu')F.sonraki()});
 })();
 </script>
-<script src="js/bolgeler.js"></script>
+<script src="js/bolgeler.js?v=2"></script>
 <script src="js/genis.js"></script>
 <script src="js/araclar.js?v=7"></script>
 <script src="js/firma.js"></script>
-<script src="js/etut.js"></script>
-<script src="js/santiye.js"></script>
+<script src="js/etut.js?v=2"></script>
+<script src="js/santiye.js?v=2"></script>
 <script src="js/cep.js"></script>
 <script src="js/dunya.js?v=5"></script>
 <script src="js/otoyol.js"></script>
@@ -1888,8 +1890,8 @@ function fmSet(){const F=window.MrAnduvFM;if(!F)return;$('rowFM').hidden=!F.hazi
 <script src="js/surucu.js?v=2"></script>
 <script src="js/bayrak.js?v=2"></script>
 <script src="js/duvar.js?v=2"></script>
-<script src="js/yasam.js?v=2"></script>
-<script src="js/tesis.js?v=2"></script>
+<script src="js/yasam.js?v=3"></script>
+<script src="js/tesis.js?v=3"></script>
 <script src="js/kisa.js?v=2"></script>
 <script src="js/kati.js"></script>
 <script src="js/bildirim.js"></script>
