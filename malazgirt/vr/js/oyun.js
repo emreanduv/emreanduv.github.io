@@ -19,7 +19,7 @@ const NL = M.NL, NSF = M.SEFERLER.length;
 
 /* ================= KAYIT ================= */
 const SKEY = 'malazgirt-akincilari-v1';
-const SURUM = '2.2.0';
+const SURUM = '2.2.1';
 const D = window.DIL, t = D.t, HOST = D.HOST;
 const FREE_LIMIT = 100;   // mobilde yeni oyuncu için ücretsiz bölüm sayısı (ilk iki sefer); gerisi Tam Sürüm
 // 1.5'ten önce oynayanlar bulundukları yerden bir sonraki eşiğe kadar ücretsiz devam eder (ör. 244. bölümdeki oyuncu 250'ye kadar)
@@ -1708,7 +1708,7 @@ const ready = document.fonts && document.fonts.load ? Promise.race([Promise.all(
 const TIPS = [
   ['move', '👆', 'Ordunu yönet', 'Parmağını sağa sola kaydır (klavyede ← → ya da A / D). Akıncıların kendiliğinden ilerler ve durmadan ok atar.'],
   ['gate', '🚪', 'Kapıyı seç', 'Her kapının iki yüzü var: + ve × ordunu büyütür, − ve ÷ eritir. Büyüten tarafa geç.'],
-  ['block', '🧱', 'Mavi blok', 'Okla kır, üstündeki sayı kadar akıncı katılır. Çarpma: birkaç akıncı kaybedersin.'],
+  ['block', '🧰', 'Ganimet sandığı', 'Okla kır, üstündeki sayı kadar akıncı katılır. Çarpma: birkaç akıncı kaybedersin.'],
   ['squad', '⚔️', 'Düşman birliği', 'Okların onu uzaktan eritir; çarpışınca iki taraf da asker kaybeder. Önce ordunu büyüt.'],
   ['final', '🚩', 'Kale önündeki ordu', 'Bölümün sonu. Kalabalık bir orduyla var, kale düşsün.'],
   ['ped_weapon', '🏹', 'Yay kaidesi', 'Üstündeki sayıyı okla sıfırla: daha güçlü bir yay kazanırsın, ordunun gücü katlanır.'],
