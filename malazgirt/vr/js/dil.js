@@ -29,7 +29,7 @@ const UI = {
   'YENİ SEFERDE AÇILIR': 'UNLOCKS NEXT CAMPAIGN', 'EN ÜST SEVİYE': 'MAX LEVEL', '{a} geliştir, {b} akçe': 'Upgrade {a}, {b} coins',
   'Geri': 'Back', 'Önceki sefer': 'Previous campaign', 'Sonraki sefer': 'Next campaign', 'Duraklat': 'Pause', 'Oyun alanı': 'Game area',
   'Ayarlar': 'Settings', 'Dil': 'Language', 'Ses efektleri': 'Sound effects', 'Mehter (müzik)': 'Mehter (music)', 'Grafik kalitesi': 'Graphics quality',
-  'Düşük': 'Low', 'Orta': 'Medium', 'Yüksek': 'High', 'Tam ekran': 'Fullscreen', 'Açık': 'On', 'Kapalı': 'Off', 'Oyundan çık': 'Quit game', 'Tamam': 'Done',
+  'Düşük': 'Low', 'Orta': 'Medium', 'Yüksek': 'High', 'Tam ekran': 'Fullscreen', 'Rehberi atla': 'Skip the guide', 'Rehber kapatıldı. Nasıl Oynanır ekranından baştan açabilirsin.': 'Guide turned off. You can turn it back on from How to Play.', 'Açık': 'On', 'Kapalı': 'Off', 'Oyundan çık': 'Quit game', 'Tamam': 'Done',
   'Tam Sürüm': 'Full Version', 'TAM SÜRÜMÜ AL': 'GET THE FULL VERSION', 'Satın alımları geri yükle': 'Restore purchases', 'Şimdi değil': 'Not now',
   'İlk iki sefer, yani 100 bölüm ücretsiz. Tam sürümle 1923 bölümün, 40 seferin hepsi tek seferlik ödemeyle açılır. Reklam yok, abonelik yok.':
     'The first two campaigns, 100 levels, are free. The Full Version unlocks all 1923 levels and 40 campaigns with a single payment. No ads, no subscription.',
@@ -64,7 +64,7 @@ const UI = {
   'Ganimet kervanı': 'Loot caravan', 'Okla vur, akçe kazan. Çarparsan ganimet dağılır. Akçeyle Ordugâh\'ta kalıcı geliştirme alırsın.': 'Shoot it to win coins; ram it and the loot is lost. Spend coins on permanent upgrades in the Camp.',
   'Mancınık taşı': 'Catapult stone', 'Kırmızı halkaya taş düşecek: halkanın dışına çekil.': 'A stone will land in the red ring: get out of it.',
   'Dar geçit': 'Narrow pass', 'Sığmayan akıncılar sıkışıp kaybolur. Ortadan geç; tabelada kaç kişi sığdığı yazar.': 'Raiders who don\'t fit get stuck and are lost. Ride through the middle; the sign shows how many fit.',
-  'Hendek': 'Moat', 'Yalnızca köprünün üstünden kayıpsız geçilir.': 'Only the bridge gets you across without losses.',
+  'Hilal': 'Crescent', 'Yolda ordun kol hâlinde ilerler; düşmana yaklaşınca kanatlar öne açılır ve ordu hilal olur. Kanatlar düşmanı sarar, çarpışmada daha az akıncı kaybedersin.': 'On the road your army marches in a column; near the enemy its wings swing forward into a crescent. The wings envelop the enemy, so you lose fewer raiders in the clash.', 'Hendek': 'Moat', 'Yalnızca köprünün üstünden kayıpsız geçilir.': 'Only the bridge gets you across without losses.',
   'Sur duvarı': 'City wall', 'Yolu kapatıyor: oklarla yık, sonra geç.': 'It blocks the road: bring it down with arrows, then ride on.',
   'Top güllesi!': 'Cannonball!', 'Kırmızı şerit güllenin yolu: şeritten çekil.': 'The red lane is the cannonball\'s path: move out of it.',
   'Atın sırtındasın: kısa dokunarak (Boşluk / A) önündeki düşmana kılıç vur. 🐎 / 🦅 düğmesiyle görüşü değiştir.': 'You are in the saddle: tap (Space / A) to strike the enemy in front of you. Switch views with the 🐎 / 🦅 button.',

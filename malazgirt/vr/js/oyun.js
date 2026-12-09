@@ -19,7 +19,7 @@ const NL = M.NL, NSF = M.SEFERLER.length;
 
 /* ================= KAYIT ================= */
 const SKEY = 'malazgirt-akincilari-v1';
-const SURUM = '2.2.2';
+const SURUM = '2.3.0';
 const D = window.DIL, t = D.t, HOST = D.HOST;
 const FREE_LIMIT = 100;   // mobilde yeni oyuncu için ücretsiz bölüm sayısı (ilk iki sefer); gerisi Tam Sürüm
 // 1.5'ten önce oynayanlar bulundukları yerden bir sonraki eşiğe kadar ücretsiz devam eder (ör. 244. bölümdeki oyuncu 250'ye kadar)
@@ -551,7 +551,41 @@ const OK_GEO = merge([P(BOX(.045, .045, .7), 0xffffff, Mx(0, 0, 0)), P(CONE(.05,
 arrowMat.vertexColors = true;
 const arrowMesh = new THREE.InstancedMesh(OK_GEO, arrowMat, MAXA); arrowMesh.frustumCulled = false; arrowMesh.count = 0; scene.add(arrowMesh);
 const foeArrowMesh = new THREE.InstancedMesh(OK_GEO, new THREE.MeshBasicMaterial({ color: 0x8a2a1c, vertexColors: true }), 60); foeArrowMesh.frustumCulled = false; foeArrowMesh.count = 0; scene.add(foeArrowMesh);
-const OFF = []; for (let i = 0; i < MAXC; i++) { const r = 0.34 * Math.sqrt(i), a = i * 2.39996; OFF.push({ x: Math.cos(a) * r * 0.85, z: Math.sin(a) * r * 1.15, ph: (i * 1.7) % 6.28 }); }
+const OFF = []; for (let i = 0; i < MAXC; i++) OFF.push({ x: 0, z: 0, ph: (i * 1.7) % 6.28, yeni: true });   // kol nizamı: yerler M.dizilisYeri'nden, yumuşak geçişle
+let dizT = 0, hilal = 0;
+// Hilal (Turan taktiği): yolda kol nizamı; öndeki düşmana yaklaşınca kanatlar öne açılır, ordu hilal olur
+function hilalHedef() {
+  if (!G || G.count < 8 || G.state !== 'play') return 0;
+  const on = G.z - G.Rz;
+  for (const o of G.objs) if (o.alive && (o.t === 'squad' || o.t === 'boss') && o.z < G.z && on - (o.z + (o.d || 1) / 2) < 7) return 1;
+  return 0;
+}
+function hilalYeri(D, i, p, h) {
+  if (h <= 0.001) return p;
+  // hilal: yayalar öne dönük iç içe yaylara dizilir (ortası geride, uçları önde); atlılar boynuzların ucunda
+  const R0 = 2.4 + Math.sqrt(D.na) * 0.28, zc = -D.boy / 2 - 0.4, TH = 1.15;
+  let th, k;
+  if (i < D.na) {
+    k = 0; let j = i, cap = 9;
+    while (j >= cap) { j -= cap; k++; cap = 9 + 4 * k; }
+    const kalan = D.na - (i - j), say = Math.min(cap, kalan);
+    th = say > 1 ? (j / (say - 1) * 2 - 1) * TH * Math.min(1, 0.45 + say / cap * 0.55) : 0;
+  } else { const a = i - D.na, yan = a % 2 ? 1 : -1, r = Math.floor(a / 2); k = r % 3; th = yan * (TH + 0.16 + Math.floor(r / 3) * 0.11); }
+  const Rr = R0 + k * 0.6;
+  const q = { x: Math.sin(th) * Rr, z: zc + R0 * (Math.cos(th) - Math.cos(TH)) + k * 0.6 * Math.cos(th) };
+  if (G) { const yl = G.road - 0.7; q.x = Math.max(-yl - G.x, Math.min(yl - G.x, q.x)); }   // boynuzlar yoldan taşmasın
+  return { x: p.x + (q.x - p.x) * h, z: p.z + (q.z - p.z) * h };
+}
+function dizilisGuncelle(m, t) {
+  const dt = Math.min(0.1, Math.max(0, t - dizT)); dizT = t;
+  const D = M.dizilis(m), k = Math.min(1, dt * 5), hh = hilalHedef();
+  hilal += (hh - hilal) * Math.min(1, dt * (hh ? 3 : 1.5));
+  if (hh && S.tips && !S.tips.hilal && mode === 'play') coach('hilal');
+  for (let i = 0; i < m; i++) { const o = OFF[i], p = hilalYeri(D, i, M.dizilisYeri(D, i), hilal);
+    if (o.yeni) { o.x = p.x; o.z = p.z + 1.2; o.yeni = false; }   // yeni katılan arkadan yetişir
+    o.x += (p.x - o.x) * k; o.z += (p.z - o.z) * k; }
+  for (let i = m; i < MAXC; i++) OFF[i].yeni = true;
+}
 
 /* tuval dokuları */
 function makeLabel(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; return { c, ctx: c.getContext('2d'), tex }; }
@@ -1515,11 +1549,12 @@ function updateDead(dt) {
 /* ================= ÇİZİM ================= */
 function renderCrowd(t) {
   const m = Math.min(G.count, MAXC), moving = mode === 'play' && !paused || G.state === 'march';
-  // her 7 askerden biri atlı sipahidir; atlılar ordunun dış halkasında (kanatlarda) gider
+  // her 7 askerden biri atlı sipahidir; kol nizamında atlılar iki yanda birer kol olur
   const ns = m < 8 ? 0 : Math.min(MAXS, Math.floor(m / 7)), na = m - ns;
+  dizilisGuncelle(m, t);
   for (let i = 0; i < m; i++) {
     const o = OFF[i], atli = i >= na; const bob = moving ? Math.abs(Math.sin(t * (atli ? 9 : 11) + o.ph)) * (atli ? 0.16 : 0.12) : Math.sin(t * 2 + o.ph) * 0.02;
-    dummy.position.set(G.x + o.x * (atli ? 1.12 : 1), bob, G.z + o.z * (atli ? 1.08 : 1)); dummy.rotation.set(moving ? (atli ? Math.sin(t * 9 + o.ph) * 0.07 : -0.1) : 0, 0, moving && !atli ? Math.sin(t * 11 + o.ph) * 0.06 : 0);
+    dummy.position.set(G.x + o.x, bob, G.z + o.z); dummy.rotation.set(moving ? (atli ? Math.sin(t * 9 + o.ph) * 0.07 : -0.1) : 0, 0, moving && !atli ? Math.sin(t * 11 + o.ph) * 0.06 : 0);
     const k = atli ? 0.82 : 1; dummy.scale.set(k, k, k); dummy.updateMatrix();
     if (atli) sipahiMesh.setMatrixAt(i - na, dummy.matrix); else crowdMesh.setMatrixAt(i, dummy.matrix);
   }
@@ -1591,7 +1626,7 @@ function frame(now) {
       else if (G.state === 'lose' && mode === 'play') { mode = 'dying'; setTimeout(() => finish(false), 700); }
     } else $('hint').hidden = true;
     renderCrowd(T); renderFoes(T); renderArrows(); renderObjs(dt, T); updateDead(dt);
-    const tx = G.x * 0.55, tz = G.z;
+    const tx = G.x * 0.55, tz = G.z - Math.max(0, G.Rz - 3) * 0.55;   // uzun kolda kamera ordunun önüne bakar
     camX += (tx - camX) * Math.min(1, dt * 5); camZ += (tz - camZ) * Math.min(1, dt * 8);
     if (window.VR && VR.on) { VR.update(dt); if (VR.test) VR.testCam(); }   // VR: savaş alanı harp masasının üstünde (js/vr.js)
     else if (sipahiGozu()) {   // Sipahi Gözü: ordunun önündeki atın sırtından
@@ -1601,7 +1636,7 @@ function frame(now) {
     }
     else {
       if (camera.fov > 60 && window.innerWidth / window.innerHeight >= 0.8 || camera.fov > 80) { camera.up.set(0, 1, 0); resize(); }
-      const far = mode === 'menu' ? 1 : 0, ck = 1 + (G.road - 6) * 0.075;   // geniş yolda kamera geri çekilir
+      const far = mode === 'menu' ? 1 : 0, ck = (1 + (G.road - 6) * 0.075) * (1 + Math.max(0, G.Rz - 4) * 0.025);   // geniş yolda kamera geri çekilir
       camera.position.set(camX + (far ? Math.sin(T * 0.25) * 1.5 : 0), (12.5 + far * 1.5) * ck, camZ + (12.5 + far * 2) * ck); camera.lookAt(camX * 0.7, 0, camZ - 12 * ck);
     }
     updatePrecip(dt, camX, camZ - 20);
@@ -1721,6 +1756,7 @@ const TIPS = [
   ['tas', '🪨', 'Mancınık taşı', 'Kırmızı halkaya taş düşecek: halkanın dışına çekil.'],
   ['gecit', '⛰️', 'Dar geçit', 'Sığmayan akıncılar sıkışıp kaybolur. Ortadan geç; tabelada kaç kişi sığdığı yazar.'],
   ['hendek', '🌉', 'Hendek', 'Yalnızca köprünün üstünden kayıpsız geçilir.'],
+  ['hilal', '🌙', 'Hilal', 'Yolda ordun kol hâlinde ilerler; düşmana yaklaşınca kanatlar öne açılır ve ordu hilal olur. Kanatlar düşmanı sarar, çarpışmada daha az akıncı kaybedersin.'],
   ['sur', '🏰', 'Sur duvarı', 'Yolu kapatıyor: oklarla yık, sonra geç.'],
   ['gulle', '💣', 'Top güllesi!', 'Kırmızı şerit güllenin yolu: şeritten çekil.'],
   ['sipahi', '🗡️', 'Sipahi Gözü', 'Atın sırtındasın: kısa dokunarak (Boşluk / A) önündeki düşmana kılıç vur. 🐎 / 🦅 düğmesiyle görüşü değiştir.'],
@@ -1752,6 +1788,8 @@ function coachTick(dt) {
   for (const o of G.objs) { if (!o.alive) continue; const k = tipKey(o); if (k && !S.tips[k] && ahead(o.z + (o.d || 0) / 2)) return coach(k); }
 }
 $('coach').addEventListener('pointerdown', e => { e.stopPropagation(); coachHide(); });
+// test ekibi (Testers Community, Kervan Yolu raporu, 9 Aralık 2026; G124): "Rehberi atla" bütün ipuçlarını görülmüş sayar; Nasıl Oynanır → "Rehberi baştan göster" geri açar
+$('coachAtla').addEventListener('pointerdown', e => { e.stopPropagation(); TIPS.forEach(r => S.tips[r[0]] = 1); persist(); coachHide(); toast(t('Rehber kapatıldı. Nasıl Oynanır ekranından baştan açabilirsin.')); });
 
 let helpFrom = 'menu';
 function openHelp(from) {
