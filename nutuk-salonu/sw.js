@@ -9,6 +9,7 @@ self.addEventListener('install', (e) => e.waitUntil(caches.open(SURUM).then(c =>
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== SURUM && x.startsWith(ONEK)).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   if(e.request.method !== 'GET') return;
+  if(/\.mp3$/.test(new URL(e.request.url).pathname)) return; // sesli okumalar ağdan (parça parça istenir, önbelleğe girmez)
   const sayfa = e.request.mode === 'navigate'; // index.html?quest=1 gibi adresler de önbellekteki sayfayla açılsın
   e.respondWith(caches.match(e.request, { ignoreSearch:sayfa }).then(h => h || fetch(e.request).then(r => {
     if(r.ok && new URL(e.request.url).origin === location.origin && !sayfa){ const k = r.clone(); caches.open(SURUM).then(c => c.put(e.request, k)); }
