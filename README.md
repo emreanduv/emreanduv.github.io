@@ -27,3 +27,6 @@ Kaynak: yalnız serbest lisanslı açık veri — openfootball/football.json (ka
 - three.js 0.160 (`sumer-zigurati/vendor/`, MIT) · yazı tipleri DM Sans, Barlow Condensed, Noto Sans Cuneiform (OFL) sayfanın içinde.
 - Quest paketi: `.github/workflows/sumer-zigurati-quest.yml` (com.anduv.sumerzigurati) → `quest-sumer` dalı (imzasız) → Mac'te `Sumerler/vr-imzala.sh`.
 - Gizlilik: https://emreanduv.github.io/sumer-zigurati/gizlilik.html
+
+## Gece Ufku 1923 (tema)
+`turkiye-yuzyil/` — Gece Ufku temasının indirme sayfası (Mac, Windows, Linux, Wear OS, duvar kağıtları). İndirmeler emreanduv/turkiye-yuzyil sürüm sayfalarından gelir (macos-paket, masaustu-paket, wear-os-paket); sayfa yalnız bağlantı verir.
