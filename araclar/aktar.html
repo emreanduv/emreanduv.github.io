@@ -1,12 +1,16 @@
-<!doctype html><meta charset="utf-8"><title>Aktar</title>
-<body style="font:16px system-ui;padding:20px">Görseller aktarılıyor…
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Aktar</title>
+<p id="d">Hazırlanıyor…</p>
 <script>
-/* Mağaza görsellerini (geçici daldan) bu sekmeyi açan sayfaya iletir: ?k=<commit>&d=a.png,b.png */
+// Mr. Anduv! yayın yardımcısı: kendi deposundaki bir dosyayı, bu pencereyi açan mağaza sayfasına (Meta) aktarır.
+// Yalnız emreanduv depolarındaki dosyalar; başka adres kabul edilmez.
 (async () => {
-  const q = new URLSearchParams(location.search), k = q.get('k'), d = (q.get('d') || '').split(',').filter(Boolean);
-  const out = [];
-  for (const n of d) { const r = await fetch(`https://raw.githubusercontent.com/emreanduv/kaptan-mecit/${k}/${n}`); out.push({ ad: n, blob: await r.blob() }); }
-  if (window.opener) window.opener.postMessage({ aktar: out }, '*');
-  document.body.textContent = `${out.length} dosya aktarıldı. Bu sekmeyi kapatabilirsin.`;
+  const u = new URLSearchParams(location.search).get('u') || '';
+  const d = document.getElementById('d');
+  if (!/^https:\/\/raw\.githubusercontent\.com\/emreanduv\/[\w.-]+\/[\w.-]+\/[\w./-]+$/.test(u)) { d.textContent = 'Geçersiz adres'; return; }
+  if (!window.opener) { d.textContent = 'Açan pencere yok'; return; }
+  const buf = await (await fetch(u)).arrayBuffer();
+  window.opener.postMessage({ aktar: true, ad: u.split('/').pop(), buf }, 'https://developers.meta.com', [buf]);
+  d.textContent = 'Aktarıldı: ' + u.split('/').pop();
+  setTimeout(() => window.close(), 1500);
 })();
 </script>
