@@ -30,3 +30,6 @@ Kaynak: yalnız serbest lisanslı açık veri — openfootball/football.json (ka
 
 ## Gece Ufku 1923 (tema)
 `turkiye-yuzyil/` — Gece Ufku temasının indirme sayfası (Mac, Windows, Linux, Wear OS, duvar kağıtları). İndirmeler emreanduv/turkiye-yuzyil sürüm sayfalarından gelir (macos-paket, masaustu-paket, wear-os-paket); sayfa yalnız bağlantı verir.
+
+## Mevzuat Rehberi
+`mevzuat-rehberi/` — Mevzuat Rehberi'nin web sürümü (45 kanun, internetsiz). Kaynak: emreanduv/universal-research-platform deposundaki `web/`; buraya birebir kopyalanır (kanunlar güncellenince orada `araclar/web_veri.py` çalıştırılır, sonra yeniden kopyalanır). Gizlilik: https://emreanduv.github.io/mevzuat-rehberi/gizlilik.html
