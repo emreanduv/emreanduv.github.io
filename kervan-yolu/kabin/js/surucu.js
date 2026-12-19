@@ -66,13 +66,14 @@ function hedefHiz(v,i,yon){let t=A.sabit;const lim=(G.job&&G.job.type==='acil'&&
 const _vs=vehStep;vehStep=function(v,dt,inp,load){if(!(surusMu()&&v===truck.v))return _vs(v,dt,inp,load);const p=v.p;const i=roadIdx(v),yon=yolYonu(v,i);let girdi=inp;
  /* hız sabitleyici */if(A.sabit){if(inp.brake){A.sabit=0;toast(T('ad_sabitOff'),'#cfe3d6',1.4);ciz()}else if(!inp.gas){const t=hedefHiz(v,i,yon);girdi=Object.assign({},inp,{gas:v.speed<t-.25?1:0,brake:v.speed>t+1.6?1:0})}}
  /* hız limitleyici */if(A.limit){const lim=curLimit()/3.6;if(girdi.gas&&v.speed>lim+.15)girdi=Object.assign({},girdi,{gas:0})}
- /* şerit takip */let sur=false;bekle=false;if(A.serit&&!inp.left&&!inp.right){const rd=getRD(v.x,v.z);const ring=G.target?Math.hypot(v.x-G.target.x,v.z-G.target.z):1e9;
+ /* şerit takip */let sur=false;bekle=false;if(A.serit&&!inp.left&&!inp.right&&!(Math.abs(inp.dir||0)>.04)){const rd=getRD(v.x,v.z);const ring=G.target?Math.hypot(v.x-G.target.x,v.z-G.target.z):1e9;
   /* limanda da çalışır (Emre, 6 Ara 2026: Trakya'da şerit takip açıkken liman çıkışında kulübeye çarptı; limanda bekliyordu): tır avludan şeride kendisi girer,
      tahliye ve muayene sırasında bekler; kapı ve gümrük durakları hız sabitleyicide (hedefHiz) */
   const liman=G.pst&&G.pst!=='yolda'&&G.pst!=='serbest';
-  if(rd>LANE+(liman?9:3.2)||ring<6||v.ice||G.pst==='tahliye'||G.pst==='muayene'||(liman?v.speed<.4:Math.abs(v.speed)<1.5))bekle=true;else sur=true}
+  /* buzda da çalışır (Emre, 15 Ara 2026: Sivas'ta karda sirenli araçta şerit takip hep bekliyordu); kayma fiziğe kalır */
+  if(rd>LANE+((liman||(window.OTO&&OTO.aktif()))?9:3.2)||ring<6||G.pst==='tahliye'||G.pst==='muayene'||(liman?v.speed<.4:Math.abs(v.speed)<1.5))bekle=true;else sur=true}
  if(sur){const isTir=!(window.ACIL&&ACIL.aktif());const Ld=Math.max(isTir?11:7,Math.abs(v.speed)*(isTir?1.1:.8));const k=Math.min(NS-2,Math.max(1,i+yon*Math.round(Ld/ds1())));
-  const lim2=G.pst&&G.pst!=='yolda'&&G.pst!=='serbest';/* limanda kapıdan geçiş çizgisi (gateBlock ile aynı: şeridin yarısı) */const hd=(G.target&&Math.hypot(v.x-G.target.x,v.z-G.target.z)<30)?G.target:sideAt(k,yon*LANE*(lim2?.5:1));const fx=-Math.sin(v.h),fz=-Math.cos(v.h);const dx=hd.x-v.x,dz=hd.z-v.z;const L2=Math.hypot(dx,dz)||1;const sn=(fx*dz-fz*dx)/L2;/* hedef soldaysa + */
+  const lim2=G.pst&&G.pst!=='yolda'&&G.pst!=='serbest';/* limanda kapıdan geçiş çizgisi (gateBlock ile aynı: şeridin yarısı) */const hd=(G.target&&Math.hypot(v.x-G.target.x,v.z-G.target.z)<30)?G.target:sideAt(k,yon*LANE*(lim2?.5:1)*(window.seritCarpan?seritCarpan(k):1));const fx=-Math.sin(v.h),fz=-Math.cos(v.h);const dx=hd.x-v.x,dz=hd.z-v.z;const L2=Math.hypot(dx,dz)||1;const sn=(fx*dz-fz*dx)/L2;/* hedef soldaysa + */
   const ms=p.steer/(1+Math.abs(v.speed)*p.steerFall);let ist=Math.atan(2*p.wb*(-sn)/L2);ist=Math.max(-ms,Math.min(ms,ist));
   /* vehStep direksiyon yokken açıyı k oranında sıfıra çeker; istenen açı o sönümden sonra kalsın diye önceden büyütülür */const hed=v.steer+(ist-v.steer)*Math.min(1,dt*3);const kk=Math.min(.9,dt*4.5);v.steer=hed/(1-kk);
   const r=_vs(v,dt,Object.assign({},girdi,{left:0,right:0}),load);return r}

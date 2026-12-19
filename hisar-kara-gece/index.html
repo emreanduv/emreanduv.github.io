@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script>
-<meta charset="utf-8">
+<head><script src="ses-kurtarici.js?v=5"></script><script src="titresim.js"></script><script src="ornek-ses.js"></script><script src="dil-en.js"></script><script src="dil.js"></script>
+<meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1e2e21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png">
 <title>Hisar: Kara Gece</title>
@@ -202,7 +202,7 @@ canvas.full{position:absolute;left:0;top:0}
   <div id="scrLevels" class="screen">
     <canvas class="full bgc" width="960" height="540"></canvas>
     <div class="topbar"><span class="title">Sefer Haritası</span><span class="sub" id="lvSub"></span><span class="sp"></span><span class="gold lvGold"></span><span class="badge">Komutan</span></div>
-    <div class="rnav"><div class="btn gray rarr" id="rPrev">◀</div><div class="panel rhead" id="rHead"></div><div class="btn gray rarr" id="rNext">▶</div><div class="btn" id="bCur">Kaldığın Yer</div></div>
+    <div class="rnav"><div class="btn gray rarr" id="rPrev">◀︎</div><div class="panel rhead" id="rHead"></div><div class="btn gray rarr" id="rNext">▶︎</div><div class="btn" id="bCur">Kaldığın Yer</div></div>
     <div class="lvgrid" id="lvgrid"></div>
     <div class="footbar"><span class="hint">Bir bölüm seç. Yıldızlar Hisar'ın ne kadar sağlam kaldığına göre verilir.</span><div class="btn gray" data-go="menu">Geri</div><div class="btn" id="bEndless" style="background:linear-gradient(#7a3a8a,#4a1f5a);border-color:#2a0f34">♾ Sonsuz Dalga</div><div class="btn" id="bCamp2">Ordugâh</div></div>
     <div class="overlay" id="ovLv"><div class="panel res"><h3 id="lvT"></h3><div class="body" id="lvB"></div>
@@ -233,13 +233,14 @@ canvas.full{position:absolute;left:0;top:0}
         <b>Amaç:</b> Sağdaki <b>Kara Kule</b>'yi yık, soldaki <b>Hisar</b>'ı ayakta tut.<br>
         <b>Sefer Hazırlığı:</b> Her savaştan önce gelecek düşmanları görür, ordundan <b>6 birlik</b> ve <b>2 güç</b> seçersin.<br>
         <b>Erzak:</b> Zamanla dolar; kartlara dokunarak birlik çıkar. ★ işaretli tekil kahramanlardan (Ozan, Hisar Beyi, Kızıl Bahadır) sahada aynı anda bir tane olur. Meşaleci ve Silahtar savaşmaz; sahadayken okçuları ve sekbanları güçlendirir.<br>
-        <b>Alp Er:</b> ◀ ▶ ile yürüt. Yakındaki düşmana kılıç sallar, uzaktakine kendiliğinden ok atar. Düşerse bir süre sonra Hisar'dan yeniden çıkar.<br>
+        <b>Alp Er:</b> ◀︎ ▶︎ ile yürüt. Yakındaki düşmana kılıç sallar, uzaktakine kendiliğinden ok atar. Düşerse bir süre sonra Hisar'dan yeniden çıkar.<br>
         <b>Ganimet:</b> Düşen yaratık yere akçe bırakır; Alp Er üstünden geçince toplar. Zaferde yerde kalanın yarısını askerler toplar, yenilgide kaybolur.<br>
         <b>Güçler:</b> Ocak dolunca seçtiğin iki gücü kullanırsın: Ateş Yağmuru, Ok Yağmuru, Mancınık Atışı, Sur Borusu, Alp'in Gürzü, Kurt Akını.<br>
         <b>Sur:</b> Ordugâh'tan sur okçuları, mancınık ve hendek kurarsın; Hisar kendini de savunur.<br>
         <b>Sefer:</b> 20 bölge, 1923 bölüm. Her 10 bölümde bir dev; bölge sonunda iki dev. 50. bölümden sonra <b>Sonsuz Dalga</b> açılır.<br>
         <b>Ordugâh:</b> Akçeyle erzak, sur, birlik, Alp Er, güç ocağı, sur savunması ve Alp Er'in silahını kalıcı olarak geliştir.<br>
-        <b>Klavye:</b> 1–6 birlik · ← → Alp · Boşluk 1. güç · Q 2. güç · P mola
+        <b>Klavye:</b> 1–6 birlik · A D / ← → Alp · Boşluk 1. güç · Q/E 2. güç · P mola<br>
+        <b>Lisanslar ve kaynaklar:</b> çizimler ve müzik Mr. Anduv!; ses efektleri OpenGameArt CC0 (artisticdude, rubberduck); three.js (MIT)
       </div>
     </div>
     <div class="panel" style="position:absolute;left:540px;right:24px;top:62px;height:404px"><h3>Rehber · Bütün İpuçları</h3><div class="rhListe" id="rhListe"></div></div>
@@ -265,8 +266,8 @@ canvas.full{position:absolute;left:0;top:0}
       <button class="sbtn" id="bPause">❚❚</button>
     </div>
     <div id="hud">
-      <div class="hbtn" id="hL">◀</div>
-      <div class="hbtn" id="hR">▶</div>
+      <div class="hbtn" id="hL">◀︎</div>
+      <div class="hbtn" id="hR">▶︎</div>
       <div id="foodBox"><div class="l">ERZAK</div><div class="v" id="foodV">0</div><div class="l" id="foodR"></div></div>
       <div id="ubtns" style="display:flex;gap:8px"></div>
       <div class="pwBtn" id="pw0"><div class="fill"></div><div class="t"></div><div class="i"></div><div class="c"></div></div>
@@ -332,10 +333,12 @@ const LOOK={
  demircin:{skin:'#5a6a7a',cloth:'#5a5e66',cloth2:'#2a2e36',leg:'#2a2e36',head:'demir',wpn:'cekic',eye:'#ff7a2a',plate:true},
  atescini:{skin:'#e07a3a',cloth:'#a8321a',cloth2:'#ffb347',head:'alev',wpn:'yok',eye:'#fff2a0',float:true,glow:'#ff7a1f'},
  muhafiz:{skin:'#4a3a4a',cloth:'#2a1a2a',cloth2:'#8a2a2a',leg:'#1a101a',head:'muhafiz',wpn:'mizrak',eye:'#ff3a3a',plate:true},
+ karabasan:{skin:'#2a2236',cloth:'#1e1828',cloth2:'#3a2e4e',leg:'#1e1828',head:'kukuleta',wpn:'pence',eye:'#e8e0ff',float:true,hunch:0.3,glow:'#5a4a8a'},
  golge:{skin:'#0e0c12',cloth:'#141018',cloth2:'#241c2c',leg:'#0e0c12',head:'kel',wpn:'pence',eye:'#d06aff',hunch:0.2,glow:'#8a3aff'},
  tepegoz:{skin:'#9a8a6a',cloth:'#5a3a2a',cloth2:'#3a2418',leg:'#4a3a2a',head:'tek',wpn:'sopa',eye:'#ff2a2a',hunch:0.1},
- yelbegen:{skin:'#7a8a6a',cloth:'#4a5a3a',cloth2:'#2a3420',leg:'#3a4a2a',head:'iki',wpn:'sopa',eye:'#ff4a2a',hunch:0.12},
+ yelbegen:{skin:'#7a8a6a',cloth:'#4a5a3a',cloth2:'#2a3420',leg:'#3a4a2a',head:'yedi',wpn:'sopa',eye:'#ff4a2a',hunch:0.12},   // evren kitabı: yedi başlı, boynuzlu, kızıl gözlü
  evren:{skin:'#3a6a4a',cloth:'#2a4a34',eye:'#ffcc33',dragon:true},
+ vangolu:{skin:'#2a6a7a',cloth:'#1a4654',eye:'#e8f6ff',dragon:true},   // yaşayan efsane: Van Gölü Canavarı (evren kitabı)
  erlik:{skin:'#3a2030',cloth:'#1a0a14',cloth2:'#a8221a',leg:'#120810',head:'erlik',wpn:'kizil',eye:'#ff2a2a',cape:'#4a0a1a',glow:'#ff2a2a'},
 };
 const UNITS=[
@@ -375,9 +378,11 @@ const FOES={
  atescini:{id:'atescini',ad:'Ateş Cini',hp:70,atk:13,rate:2.2,range:180,spd:30,gold:12,ranged:true,splash:40},
  muhafiz:{id:'muhafiz',ad:'Erlik Muhafızı',hp:200,atk:22,rate:1.1,range:34,spd:32,gold:16,sc:1.15,r:3,armor:0.25},
  golge:{id:'golge',ad:'Gölge',hp:90,atk:20,rate:0.6,range:22,spd:85,gold:10},
+ karabasan:{id:'karabasan',ad:'Karabasan',hp:170,atk:15,rate:1.3,range:28,spd:22,gold:13,sc:1.25,r:4},   // halk inancı: uykuda göğse çöken ağır gölge (evren kitabı, 11 Kas 2026)
  tepegoz:{id:'tepegoz',ad:'Tepegöz',hp:600,atk:32,rate:2.0,range:42,spd:18,gold:80,sc:2.4,boss:true,r:18},
  yelbegen:{id:'yelbegen',ad:'Yelbegen',hp:750,atk:36,rate:2.2,range:44,spd:17,gold:120,sc:2.6,boss:true,r:20},
  evren:{id:'evren',ad:'Evren',hp:800,atk:26,rate:2.6,range:210,spd:16,gold:160,sc:1.6,boss:true,r:30,ranged:true,splash:80},
+ vangolu:{id:'vangolu',ad:'Van Gölü Canavarı',hp:900,atk:30,rate:2.4,range:60,spd:14,gold:180,sc:1.7,boss:true,r:26},
  erlik:{id:'erlik',ad:'Erlik Han',hp:1300,atk:44,rate:2.0,range:46,spd:15,gold:300,sc:2.8,boss:true,r:20,summon:true},
 };
 /* ---- SEFER: 20 bölge × 100 bölüm = 1923 bölüm ---- */
@@ -426,12 +431,13 @@ const REGIONS=[
  {ad:'Ejder Sırtı',st:2,tint:'#b4462e',wx:'ember',fav:['atescini','muhafiz'],bosses:['evren','yelbegen'],
   nouns:['Sırt','Yuva','Kaya','Zirve','Kül Tepesi','Uçurum','Pul Vadisi','Kanat Taşı','Ejder Yolu','Ocak'],
   lines:['Ejderlerin yurdu. Evren\'in soyu burada kanat açıyor.','Gökten alev yağıyor; birliklerini yığma.','Sırtın tepesinde kızıl bir ışık.']},
- {ad:'Ay Ormanı',st:1,tint:'#4a5ab4',fav:['hortlak','golge'],bosses:['yelbegen','evren'],
+ {ad:'Ay Ormanı',st:1,tint:'#4a5ab4',fav:['hortlak','golge','karabasan'],bosses:['yelbegen','evren'],
   nouns:['Koru','Ay Gölü','Açıklık','Kovuk','Patika','Sırt','Pınar','Çember Taşı','Gümüş Dere','Meşe'],
   lines:['Ay ışığında ağaçlar fısıldıyor. Hortlaklar uyanık.','Gümüş derenin ötesinde gölgeler toplanıyor.','Orman büyülü; Ateş Yağmuru\'nu doğru ana sakla.']},
- {ad:'Kanlı Irmak',st:0,tint:'#a01e1e',wx:'rain',fav:['kurtbasi','muhafiz'],bosses:['evren','tepegoz'],
-  nouns:['Irmak','Köprü','Kıyı','Değirmen','Geçit','Ada','Sal Yolu','Delta','Bent','İskele'],
-  lines:['Irmak kızıl akıyor. Köprüleri tutmalıyız.','Muhafızlar ırmağın karşı kıyısında saf tutmuş.','Bendi yıkarlarsa ova sular altında kalır.']},
+ {ad:'Van Gölü',st:0,tint:'#2a9ab0',wx:'rain',fav:['hortlak','muhafiz'],bosses:['vangolu','evren'],
+  first:['Göl Kıyısı','Sazlık','Balıkçı Köyü','Süphan Eteği','Kıyı Yolu','Taş Rıhtım','Kuşluk','İnci Kefali Göçü','Fırtına Burnu','Canavarın Koyu'],
+  nouns:['Kıyı','Koy','Sazlık','Rıhtım','İskele','Burun','Kumsal','Dere Ağzı','Ada','Göl Yolu'],
+  lines:['Göl turkuaz ama derin; balıkçılar suda büyük bir gölge gördüklerini söylüyor.','Kıyı dar ve kaygan, birliklerini aralıklı sür.','Su köpürürse geri çekil: Van Gölü Canavarı kıyıya çıkıyor.']},
  {ad:'Gölge Diyarı',st:3,tint:'#6a2aa0',fav:['golge','cadi'],bosses:['erlik','evren'],
   nouns:['Diyar','Kapı','Sis Yolu','Meydan','Kule','Mezarlık','Avlu','Tapınak','Bahçe','Taht'],
   lines:['Gölgeler diyarında ışık az. Gölgeler çok hızlı vurur.','Cadılar gölgeleri çağırıyor; önce cadıları düşür.','Erlik\'in tahtına bir adım daha yakınız.']},
@@ -450,9 +456,9 @@ const REGIONS=[
   lines:['Kule\'nin gölgesindeyiz. Her adım kanla ödenir.','Erlik\'in muhafızları zırhlı ve sabırlı. Humbaracılarını hazır tut.','Son surlar. Bu gece burada biter.']},
 ];
 const ADJ=['Eski','Kara','Yanık','Sessiz','Kanlı','Kuzey','Güney','Derin','Yüksek','Issız','Taşlı','Dar','Gizli','Yıkık','Soğuk','Uzak','Dumanlı','Kayıp','Lanetli','Çorak'];
-const INTRO={gulyabani:0,albasti:1,hortlak:2,karakoncolos:6,cadi:12,kurtbasi:18,demircin:28,atescini:36,muhafiz:48,golge:60};
-const BOSS_FROM={tepegoz:0,yelbegen:59,evren:119,erlik:299};
-const WGT={gulyabani:3,albasti:2,hortlak:2,karakoncolos:1.5,cadi:2,kurtbasi:2,demircin:1.5,atescini:1.5,muhafiz:1.5,golge:2};
+const INTRO={gulyabani:0,albasti:1,hortlak:2,karakoncolos:6,cadi:12,kurtbasi:18,demircin:28,atescini:36,muhafiz:48,golge:60,karabasan:1300};
+const BOSS_FROM={tepegoz:0,yelbegen:59,evren:119,erlik:299,vangolu:1409};
+const WGT={gulyabani:3,albasti:2,hortlak:2,karakoncolos:1.5,cadi:2,kurtbasi:2,demircin:1.5,atescini:1.5,muhafiz:1.5,golge:2,karabasan:1.5};
 const INTRO_TXT={
  albasti:'Albastılar görüldü. Çok hızlıdırlar ama çabuk düşerler; okçuların arkasını boş bırakma.',
  hortlak:'Hortlaklar uzaktan büyü atar. Okçuların menzili onlara yeter.',
@@ -462,11 +468,13 @@ const INTRO_TXT={
  demircin:'Demir Cinler geldi. Zırhları kılıç ve okun yarısını yutar; gülle ve Ateş Yağmuru tam işler.',
  atescini:'Ateş Cinleri uzaktan alev topu atar ve topluca yakar. Birliklerini aralıklı sür.',
  muhafiz:'Erlik Muhafızları göründü: zırhlı ve uzun mızraklı.',
+ karabasan:'Karabasan geldi: gece uykuda insanın göğsüne çöken ağır gölge. Yavaştır ama çok dayanıklıdır; ateşle karşıla, Alp Er\'i önüne yalnız sürme.',
  golge:'Gölgeler sessiz ve ölümcül. Çok hızlı vurur; Alp Er\'i yalnız bırakma.',
 };
 const BOSS_TXT={tepegoz:'Tepegöz geliyor. Dev çıktığında safları sıklaştır, Alp Er\'i geri çek, ateşle karşıla.',
- yelbegen:'Yelbegen, iki başlı dev! Vuruşu bütün safı biçer; birliklerini dalga dalga gönder.',
+ yelbegen:'Yelbegen, yedi başlı dev! Vuruşu bütün safı biçer; birliklerini dalga dalga gönder.',
  evren:'Evren, dağların ejderi! Uzaktan alev püskürtür; humbaracıların onu yere indirmeli.',
+ vangolu:'Van Gölü Canavarı! Gölde gördüğünü söyleyenlerin anlattığı dev gölge bu gece kıyıya çıktı. Pullu ve ağırdır; okçular uzaktan, kalkancılar önden.',
  erlik:'Erlik Han\'ın kendisi! Yanına sürekli Gölge çağırır. Bütün gücünle saldır, Komutan.'};
 const UNIT_TXT={mizrak:'Mızrakçılar katıldı: ön safın arkasından vururlar.',mesaleci:'Meşaleci geldi: sahadayken okçular ateşli ok atar.',silahtar:'Silahtar geldi: sahadayken sekbanlar keskinleşir.',ozan:'Ozan katıldı: kopuzuyla yaralıları iyileştirir. Sahada bir tane olabilir.',bey:'Hisar Beyi sefere katıldı: yanında iki okçuyla gelir.',bahadir:'Kızıl Bahadır katıldı: atlı, gürzüyle saflara dalar.',kalkan:'Kalkancılar ordumuza katıldı.',akinci:'Akıncılar artık seninle: hızlı ve güçlü.',humbara:'Humbaracılar katıldı: kalabalığın ortasına gülle at.',deli:'Deliler katıldı: zırhsız ama korkusuz, çok sert vururlar.'};
 // Bölüm kuralları
@@ -575,7 +583,8 @@ function hasRank(at){return S.unlocked>=at;}
 function armyMul(){return (hasRank(151)?1.1:1)*(hasRank(551)?1.15:1)*(hasRank(851)?1.2:1)*(hasRank(1401)?1.15:1)*(hasRank(1701)?1.2:1);}
 
 /* ================= SES ================= */
-// Tüm sesler WebAudio ile anlık sentezlenir: dosya yok, internet yok.
+// Sesler: çoğu WebAudio sentezi; kılıç, zırh, top, patlama, akçe gibi efektler gerçek CC0 kayıtlar (www/sesler,
+// ornek-ses.js; kaynaklar sesler/LISANSLAR-SES.md). Dosya yüklenmezse sentez çalar. İnternet yok.
 let AC=null,MASTER=null,NOISE=null,AMB=null,lastSnd={},voices=0;
 function audio(){
   if(AC)return AC;
@@ -583,6 +592,7 @@ function audio(){
   const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=6;comp.connect(AC.destination);
   MASTER=AC.createGain();MASTER.gain.value=0.8;MASTER.connect(comp);
   NOISE=AC.createBuffer(1,AC.sampleRate*1.5,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  if(window.OrnekSes){OrnekSes.kur({ac:()=>AC,sfx:()=>MASTER,kok:'sesler/',takim:{kilic:['kilic1','kilic2','kilic3'],savur:['savur1','savur2','savur3'],vurus:['vurus1','vurus2','vurus3','vurus4'],carpma:['carpma1','carpma2','carpma3'],patlama:['patlama'],top:['atis1'],akce:['akce1','akce2'],tik:['tik1'],zirh:['zirh']}});OrnekSes.yenile();}
   return AC;
 }
 function unlockAudio(){if(!S.sound)return;const a=audio();if(a&&a.state==='suspended')a.resume();}
@@ -593,6 +603,8 @@ function ok(key,gap){
   const now=performance.now();if(key){if(lastSnd[key]&&now-lastSnd[key]<(gap||60))return false;lastSnd[key]=now;}
   return voices<28;
 }
+const ornek=(ad,o)=>!!(window.OrnekSes&&OrnekSes.cal(ad,o));
+const tit=k=>{try{window.Titresim&&Titresim[k]();}catch(e){}};
 function env(g,t,a,peak,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec);}
 function tone(type,f0,f1,dur,vol,delay,dest){
   const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;
@@ -605,9 +617,9 @@ function noise(type,f0,f1,dur,vol,delay,q){
   env(g,t,0.004,vol,dur);s.connect(f);f.connect(g);g.connect(MASTER);voices++;s.onended=()=>voices--;s.start(t,Math.random());s.stop(t+dur+0.05);
 }
 const SFX={
-  click(){if(!ok('click',40))return;tone('triangle',900,700,0.05,0.12);},
+  click(){if(!ok('click',40))return;if(ornek('tik',{ses:0.35,perde:0.03}))return;tone('triangle',900,700,0.05,0.12);},
   fail(){if(!ok('fail',150))return;tone('square',140,110,0.12,0.06);tone('square',105,90,0.12,0.05,0.06);},
-  coin(){if(!ok('coin',80))return;tone('triangle',1320,1320,0.09,0.12);tone('triangle',1760,1760,0.18,0.12,0.07);},
+  coin(){if(!ok('coin',80))return;if(ornek('akce',{ses:0.35}))return;tone('triangle',1320,1320,0.09,0.12);tone('triangle',1760,1760,0.18,0.12,0.07);},
   upgrade(){if(!ok('upg',100))return;[660,880,1100,1320].forEach((f,k)=>tone('triangle',f,f,0.14,0.11,k*0.06));noise('highpass',4000,8000,0.25,0.05,0.18);},
   // birlik çıkarma: davul + piyade için kısa boru, atlı için nal sesi
   spawn(id){if(!ok('spawn',70))return;
@@ -616,17 +628,17 @@ const SFX={
     else if(id==='humbara'){tone('square',220,220,0.06,0.04,0.05);}
     else if(id==='deli'){tone('sawtooth',260,420,0.18,0.05,0.04);}
     else tone('sawtooth',294,294,0.12,0.035,0.06);},
-  sword(){if(!ok('sword',55))return;noise('highpass',3500,6000,0.06,0.12);tone('triangle',1900+Math.random()*500,1500,0.12,0.06);tone('sine',3100+Math.random()*400,2800,0.09,0.03);},
-  armor(){if(!ok('armor',90))return;tone('square',820,760,0.07,0.05);tone('triangle',1240,1180,0.15,0.06);noise('bandpass',2500,2500,0.05,0.12,0,6);},
-  club(){if(!ok('club',70))return;tone('sine',110,55,0.16,0.3);noise('lowpass',700,180,0.12,0.25);},
+  sword(){if(!ok('sword',55))return;if(ornek('kilic',{ses:0.28}))return;noise('highpass',3500,6000,0.06,0.12);tone('triangle',1900+Math.random()*500,1500,0.12,0.06);tone('sine',3100+Math.random()*400,2800,0.09,0.03);},
+  armor(){if(!ok('armor',90))return;if(ornek('zirh',{ses:0.35}))return;tone('square',820,760,0.07,0.05);tone('triangle',1240,1180,0.15,0.06);noise('bandpass',2500,2500,0.05,0.12,0,6);},
+  club(){if(!ok('club',70))return;if(ornek('vurus',{ses:0.4,hiz:0.85})){tone('sine',110,55,0.16,0.15);return;}tone('sine',110,55,0.16,0.3);noise('lowpass',700,180,0.12,0.25);},
   claw(){if(!ok('claw',60))return;noise('bandpass',2600,900,0.1,0.18,0,3);},
-  bow(){if(!ok('bow',70))return;tone('triangle',240,170,0.09,0.12);noise('highpass',2000,5000,0.12,0.06,0.02);},
+  bow(){if(!ok('bow',70))return;if(ornek('savur',{ses:0.25,hiz:1.2}))return;tone('triangle',240,170,0.09,0.12);noise('highpass',2000,5000,0.12,0.06,0.02);},
   arrowHit(){if(!ok('ahit',50))return;noise('bandpass',1500,800,0.04,0.14,0,4);},
   magic(c){if(!ok('magic',90))return;const f=c==='#7aff6a'?520:700;const o=tone('sine',f,f*2.2,0.25,0.07);tone('triangle',f*1.5,f*3,0.2,0.04,0.03);},
   fireball(){if(!ok('fireball',110))return;noise('lowpass',400,2400,0.3,0.18);tone('sawtooth',90,60,0.3,0.04);},
-  cannon(){if(!ok('cannon',100))return;tone('sine',140,50,0.18,0.35);noise('lowpass',1500,300,0.12,0.25);},
-  boom(){if(!ok('boom',90))return;tone('sine',75,30,0.6,0.5);noise('lowpass',1800,120,0.7,0.45);noise('highpass',2500,2500,0.08,0.12);},
-  baseHit(){if(!ok('base',140))return;tone('sine',70,40,0.25,0.3);noise('lowpass',500,150,0.18,0.25);},
+  cannon(){if(!ok('cannon',100))return;if(ornek('top',{ses:0.55,hiz:0.85})){tone('sine',140,50,0.18,0.2);return;}tone('sine',140,50,0.18,0.35);noise('lowpass',1500,300,0.12,0.25);},
+  boom(){if(!ok('boom',90))return;tit('orta');if(ornek('patlama',{ses:0.6})){tone('sine',75,30,0.6,0.3);return;}tone('sine',75,30,0.6,0.5);noise('lowpass',1800,120,0.7,0.45);noise('highpass',2500,2500,0.08,0.12);},
+  baseHit(){if(!ok('base',140))return;tit('orta');if(ornek('carpma',{ses:0.5,hiz:0.8})){tone('sine',70,40,0.25,0.2);return;}tone('sine',70,40,0.25,0.3);noise('lowpass',500,150,0.18,0.25);},
   enemyDie(id){if(!ok('edie',70))return;
     if(id==='hortlak'||id==='golge'){tone('sine',800,200,0.35,0.06);tone('sine',1200,300,0.35,0.03);return;}
     if(id==='atescini'){noise('lowpass',3000,200,0.35,0.2);return;}
@@ -634,7 +646,7 @@ const SFX={
     const base=id==='albasti'||id==='cadi'?420:id==='kurtbasi'?360:200;
     tone('sawtooth',base,base*0.35,0.28,0.06);noise('lowpass',800,200,0.15,0.08);},
   allyDie(){if(!ok('adie',120))return;tone('sawtooth',220,110,0.25,0.04);noise('lowpass',600,200,0.12,0.06);},
-  heroDown(){if(!ok('hdown',500))return;[392,330,262].forEach((f,k)=>tone('triangle',f,f*0.97,0.3,0.12,k*0.18));},
+  heroDown(){if(!ok('hdown',500))return;tit('orta');[392,330,262].forEach((f,k)=>tone('triangle',f,f*0.97,0.3,0.12,k*0.18));},
   heroBack(){if(!ok('hback',500))return;tone('sawtooth',220,220,0.18,0.06);tone('sawtooth',330,330,0.35,0.07,0.16);tone('sine',110,60,0.2,0.3);},
   heroSwing(){if(!ok('hswing',80))return;noise('bandpass',900,3200,0.12,0.16,0,2);},
   // düşman borusu: dalga geliyor
@@ -642,16 +654,16 @@ const SFX={
     [0,0.35,0.7].forEach(d=>tone('sine',80,45,0.2,0.35,0.95+d));},
   bossRoar(){if(!ok('roar',1500))return;[0,0.3,0.6].forEach(d=>{tone('sine',70,38,0.28,0.5,d);noise('lowpass',400,100,0.2,0.2,d);});
     tone('sawtooth',150,48,1.6,0.14,0.9);tone('sawtooth',113,40,1.6,0.1,0.9);noise('lowpass',900,150,1.5,0.3,0.9);},
-  bossDown(){if(!ok('bdown',800))return;tone('sawtooth',130,35,1.2,0.12);noise('lowpass',1200,80,1.4,0.4);tone('sine',60,28,1,0.5,0.1);},
+  bossDown(){if(!ok('bdown',800))return;tit('agir');ornek('carpma',{ses:0.6,hiz:0.6});tone('sawtooth',130,35,1.2,0.12);noise('lowpass',1200,80,1.4,0.4);tone('sine',60,28,1,0.5,0.1);},
   summon(){if(!ok('summon',800))return;tone('sine',200,900,0.6,0.06);tone('sine',300,1350,0.6,0.04,0.05);noise('bandpass',600,2500,0.6,0.08,0,8);},
   fireRain(){if(!ok('frain',300))return;noise('bandpass',300,3500,0.55,0.22,0,1.5);tone('sawtooth',80,160,0.5,0.05);},
-  fireImpact(){if(!ok('fimp',200))return;tone('sine',60,30,0.7,0.6);noise('lowpass',2500,100,0.9,0.5);noise('highpass',3000,1500,0.4,0.1,0.05);},
+  fireImpact(){if(!ok('fimp',200))return;tit('agir');ornek('patlama',{ses:0.55,hiz:0.75});tone('sine',60,30,0.7,0.6);noise('lowpass',2500,100,0.9,0.5);noise('highpass',3000,1500,0.4,0.1,0.05);},
   victory(){if(!ok('win',2000))return;const n=[[392,0],[523,0.18],[659,0.36],[784,0.54],[1046,0.8]];
     n.forEach(([f,d])=>{tone('square',f,f,0.22,0.05,d);tone('triangle',f,f,0.3,0.1,d);});
     [523,659,784].forEach(f=>tone('triangle',f,f,1.2,0.07,1.05));[0,0.4,0.8].forEach(d=>tone('sine',90,50,0.25,0.35,d));},
   defeat(){if(!ok('lose',2000))return;[[330,0],[294,0.35],[262,0.7],[196,1.05]].forEach(([f,d])=>{tone('sawtooth',f,f*0.98,0.4,0.05,d);tone('triangle',f/2,f/2,0.45,0.08,d);});
     tone('sine',55,35,1.6,0.4,1.1);},
-  towerFall(){if(!ok('tfall',2000))return;for(let k=0;k<5;k++){noise('lowpass',1200-k*150,100,0.5,0.35,k*0.15);tone('sine',70-k*6,30,0.4,0.3,k*0.15);}},
+  towerFall(){if(!ok('tfall',2000))return;tit('agir');ornek('carpma',{ses:0.7,hiz:0.55});ornek('carpma',{ses:0.5,hiz:0.7,gecikme:0.35});for(let k=0;k<5;k++){noise('lowpass',1200-k*150,100,0.5,0.35,k*0.15);tone('sine',70-k*6,30,0.4,0.3,k*0.15);}},
   star(n){n=+n||0;if(!ok('star'+n,100))return;tone('triangle',880+n*220,880+n*220,0.2,0.1,0);tone('sine',1760+n*440,1760+n*440,0.25,0.05,0);},
 };
 // savaş ortamı: hafif rüzgâr ve uzaktan davul
@@ -688,6 +700,13 @@ function drawHead(c,L){
     const f=Math.sin(T*14)*2;c.fillStyle='#ff7a1f';c.shadowColor='#ff7a1f';c.shadowBlur=14;
     c.beginPath();c.moveTo(hx-8,hy+4);c.quadraticCurveTo(hx-10,hy-10,hx-3,hy-20+f);c.quadraticCurveTo(hx,hy-10,hx+3,hy-24-f);c.quadraticCurveTo(hx+10,hy-8,hx+8,hy+4);c.closePath();c.fill();
     c.fillStyle='#ffd27a';circ(c,hx,hy-2,5.5);c.shadowBlur=0;c.fillStyle='#5a1a0a';circ(c,hx+3,hy-3,1.5);circ(c,hx-1,hy-3,1.5);return;
+  }
+  if(L.head==='yedi'){   // Yelbegen: yedi baş, yay biçiminde dizili; küçük boynuzlar
+    const P7=[[-12,4],[-9,-3],[-4,-8],[2,-10],[8,-8],[12,-2],[14,5]];
+    for(const [dx,dy] of P7){const x=hx+dx,y=hy+dy;c.fillStyle='#d8ccb0';c.beginPath();c.moveTo(x-2.5,y-2.5);c.lineTo(x-3.5,y-6.5);c.lineTo(x-0.8,y-3.2);c.closePath();c.fill();
+      c.beginPath();c.moveTo(x+2.5,y-2.5);c.lineTo(x+3.5,y-6.5);c.lineTo(x+0.8,y-3.2);c.closePath();c.fill();
+      c.fillStyle=L.skin;circ(c,x,y,3.9);eyeDot(c,L,x+1.4,y-0.3,1.1);}
+    return;
   }
   if(L.head==='iki'){
     c.fillStyle=L.skin;circ(c,hx-5,hy-1,6);circ(c,hx+6,hy+1,6.5);
@@ -942,7 +961,10 @@ function mkUnit(side,def,look,m,x){
     spd:def.spd*(0.92+Math.random()*0.16),ranged:!!def.ranged,splash:def.splash||0,cdT:Math.random()*0.3,walk:Math.random()*6,atkA:0,hitT:0,state:'walk',
     look,sc,mounted:!!def.mounted,gold:def.gold||0,boss:!!def.boss,id:def.id,r:def.r||0};
 }
+/* Tam Sürüm (G70, 1,99 $; G142 23 kuralı): ilk 23 gece ve Sonsuz Dalga açık; 23'ü geçmiş satın almamış oyuncuya bir sonraki 23 katında kilit; sonraki bölgeler tek seferlik Tam Sürüm'le.
+   Kilit gece seçilirken, savaşın ortasında değil. Ortak: tam-surum.js */
 function startLevel(i,opt){
+  if(!(opt&&opt.endless)&&window.TamSurum&&TamSurum.kilitVar(i+1,S.unlocked)){TamSurum.ac(()=>startLevel(i,opt),null,TamSurum.sinir(S.unlocked));return;}
   opt=opt||{};const endless=!!opt.endless;
   const L=endless?endlessLevel():LEVELS[i],sc=L.sc,M=MODS[L.mod]||{};if(endless)i=L.src;
   const pMax=Math.round(700*upEff('sur')*(hasRank(1101)?1.3:1));
@@ -1297,6 +1319,7 @@ function showResult(){
       '<table><tr><td>Leş</td><td>'+B.kills+'</td></tr><tr><td>Ganimet</td><td>'+B.goldEarned+' akçe</td></tr><tr><td>Hazine</td><td>'+S.gold+' akçe</td></tr></table>';
     ra.innerHTML='';addAct(ra,'Harita','gray',()=>show('levels'));addAct(ra,'Ordugâh','gray',()=>show('camp'));addAct(ra,'Tekrar ▸','',()=>openPrep(B.i));
   }
+  if(B.win&&B.ilk&&window.BildirimOrtak)(BildirimOrtak.basari(), window.Titresim && Titresim.basari());
   if(puanSorulsunMu(B.win,B.ilk,B.i,B.stars)){rb.appendChild(puanKutusu());puanSoruldu();}
   document.getElementById('ovRes').classList.add('on');
   if(window.HISAR&&window.HISAR.onResult)window.HISAR.onResult({win:B.win,stars:B.stars,last,rk,kills:B.kills,gold:B.goldEarned,bonus:B.bonus,hazine:S.gold,i:B.i,ad:B.L.ad,left:B.left,leftGot:B.leftGot});
@@ -1442,9 +1465,9 @@ holdBtn('hL',-1);holdBtn('hR',1);
 addEventListener('keydown',e=>{if(cur!=='battle'||!B)return;
   if(rhAcik){if(e.key==='Enter'||e.key===' '){e.preventDefault();rhTamam();}return;}
   if(e.key>='1'&&e.key<='6')trySpawn(+e.key-1);
-  else if(e.key==='ArrowLeft'){if(!B.paused)B.heroIn=-1;}else if(e.key==='ArrowRight'){if(!B.paused)B.heroIn=1;}
-  else if(e.key===' '){e.preventDefault();power(0);}else if(e.key==='q'||e.key==='Q'||e.key==='Enter'){e.preventDefault();power(1);}else if(e.key==='p'||e.key==='P'||e.key==='Escape')setPause(!B.paused);});
-addEventListener('keyup',e=>{if(!B)return;if((e.key==='ArrowLeft'&&B.heroIn===-1)||(e.key==='ArrowRight'&&B.heroIn===1))B.heroIn=0;});
+  else if(e.key==='ArrowLeft'||e.code==='KeyA'){if(!B.paused)B.heroIn=-1;}else if(e.key==='ArrowRight'||e.code==='KeyD'){if(!B.paused)B.heroIn=1;}
+  else if(e.key===' '){e.preventDefault();power(0);}else if(e.code==='KeyQ'||e.code==='KeyE'||e.key==='Enter'){e.preventDefault();power(1);}else if(e.code==='KeyP'||e.key==='Escape')setPause(!B.paused);});
+addEventListener('keyup',e=>{if(!B)return;if(((e.key==='ArrowLeft'||e.code==='KeyA')&&B.heroIn===-1)||((e.key==='ArrowRight'||e.code==='KeyD')&&B.heroIn===1))B.heroIn=0;});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&B&&cur==='battle'&&!B.over)setPause(true);});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('click',e=>{const el=e.target.closest('.btn,.rtab,.lv,.iitem,.sbtn,#bSound');if(el&&!el.closest('#resActs')&&el.id!=='bSound'&&!el.classList.contains('dis')&&!el.classList.contains('lock'))SFX.click();},true);
@@ -1453,7 +1476,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('.btn,.rtab,.lv,
    Test ekibinin önerileri (Malazgirt Akıncıları 1.6 / Champion Battle Manager 4.4 ile aynı paket):
    ilk karşılaşmada kısa ipucu kartı, Nasıl Oynanır'da bütün ipuçları, uygulama içinden puan (mobil),
    arkadaşına öner, "Bize yaz" hazır e-postası, Verilerimi sil. Hiçbir veri toplanmaz. */
-const SURUM='1.2.0';
+const SURUM='1.3.7';
 const RKEY='hisar_rehber_v1',PKEY='hisar_puan_v1';
 const IOS_ID='';// App Store kimliği belli olunca yaz (ör. '6750000000'); boşken iOS'ta mağaza bağlantısı yerine site kullanılır
 const jOku=(k,v)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):v;}catch(e){return v;}};
@@ -1471,7 +1494,7 @@ const IPUCU=[
  ['sonsuz','Sonsuz Dalga','Kule yıkılmaz; dalgalar gittikçe güçlenir, her 5 dalgada bir dev gelir. Dayanabildiğin kadar dayan, her dalga hazineye akçe getirir.'],
  ['sur','Sur savunması','Ordugâh\'tan Sur Okçuları, Sur Mancınığı ve Hendek kurabilirsin: Hisar kendini de savunur. Silahhane Alp Er\'in silahını güçlendirir.'],
  ['battle','Erzak ve birlikler','Erzak zamanla dolar. Alttaki kartlara dokunarak birlik çıkar; her kartın bedeli ve bekleme süresi vardır. Önce ucuz Sekban ile safı tut, arkasına Okçu diz.'],
- ['alp','Alp Er','◀ ▶ düğmelerini basılı tut, Alp Er yürür ve yanındaki düşmana kendiliğinden kılıç sallar. Sağ üstte ×2 savaşı hızlandırır, ❚❚ mola verir.'],
+ ['alp','Alp Er','◀︎ ▶︎ düğmelerini basılı tut, Alp Er yürür ve yanındaki düşmana kendiliğinden kılıç sallar. Sağ üstte ×2 savaşı hızlandırır, ❚❚ mola verir.'],
  ['ates','Güç hazır','Ocak doldu. Sağ alttaki güç düğmelerinden birine dokun: Ateş Yağmuru kalabalığa ateş yağdırır, Ok Yağmuru öndekileri oklar. Devlere ve kalabalığa sakla.'],
  ['alpDustu','Alp Er yaralandı','Alp Er düşünce 10 saniye sonra Hisar\'dan yeniden çıkar. O sırada birliklerinle cepheyi tut; Ordugâh\'taki Alp Er\'in Kılıcı onu güçlendirir.'],
  ['camp','Ordugâh','Leşlerden ve zaferlerden gelen akçeyi burada harca. Geliştirmeler kalıcıdır; takıldığın bölümde önce Surlar ve Erzak Ambarı işe yarar.'],
@@ -1587,9 +1610,14 @@ function renderSettings(){
   const satir=(ad,acik,dug,cls,fn)=>{const tr=document.createElement('tr');tr.innerHTML='<td><div class="unm"></div><div class="ud"></div></td><td></td>';
     tr.querySelector('.unm').textContent=ad;tr.querySelector('.ud').textContent=acik;const b=document.createElement('div');b.className='btn '+(cls||'');b.textContent=dug;b.onclick=fn;tr.lastChild.appendChild(b);t.appendChild(tr);};
   satir('Ses','Savaş sesleri ve gece ambiyansı',S.sound?'Açık':'Kapalı',S.sound?'':'gray',()=>{S.sound=!S.sound;save();if(S.sound){unlockAudio();setTimeout(()=>SFX.click(),30);}else ambience(false);renderSettings();});
+  satir('Dil · Language','Şu an: '+(window.DIL?DIL.ad():'Türkçe'),'Değiştir','gray',()=>{if(window.DIL)DIL.degistir();});
   satir('Rehber ipuçları','Yeni bir şeyle ilk karşılaştığında kısa ipucu',d.kapali?'Kapalı':'Açık',d.kapali?'gray':'',()=>{const x=rhDurum();x.kapali=!x.kapali;rhKaydet(x);renderSettings();});
   satir('Nasıl Oynanır','Bütün ipuçları ve Divan\'ın talimatı','Aç','gray',()=>openHelp('settings'));
   if(mobil())satir('Oyunu puanla','Mağazanın kendi puan ekranı açılır','★ Puan ver','',puanVer);
+  if(window.BildirimOrtak&&BildirimOrtak.var()){const ba=BildirimOrtak.acikMi();satir('Bildirimler','Surlardan haber: gece baskınları, kervanlar, Divan',ba?'Açık':'Kapalı',ba?'':'gray',async()=>{await BildirimOrtak.degistir();renderSettings();});}
+  if(window.TamSurum&&TamSurum.satisVar()&&TamSurum.kilitVar()){satir('Tam Sürüm','Bütün bölgeler ve Kara Kule, tek seferlik '+TamSurum.fiyat(),'★ Tam Sürüm','',()=>TamSurum.ac(()=>renderSettings()));
+    satir('Satın alımı geri yükle','Bu hesapta daha önce alındıysa açar','Geri yükle','gray',()=>TamSurum.geriYukle().then(()=>renderSettings()));}
+  if(window.Vitrin&&Vitrin.liste().length)satir(Vitrin.yazi('satir'),Vitrin.yazi('alt'),Vitrin.yazi('git'),'gray',()=>Vitrin.ac());
   satir('Arkadaşına öner','Oyunu paylaş','Paylaş','gray',()=>paylas());
   satir('Görüş ve öneri','Hazır bir e-posta açılır; sürüm ve ilerlemen eklenir','Bize yaz','gray',bizeYaz);
   satir('Gizlilik politikası','Oyun hiçbir kişisel veri toplamaz','Oku','gray',()=>{try{window.open('https://emreanduv.github.io/hisar/','_blank');}catch(e){}});
@@ -1620,5 +1648,7 @@ window.HISAR={startLevel,step,trySpawn,fire,endGame,power,POWERS,PW,pwCost,UNIT_
   Promise.all([x.isSessionSupported('immersive-ar').catch(()=>false),x.isSessionSupported('immersive-vr').catch(()=>false)]).then(([ar,vr])=>{
     if(!ar&&!vr)return;window.HISAR.xrModes={ar,vr};document.body.classList.add('xr-ok');import('./vr.js').catch(e=>console.warn('VR yüklenemedi',e));});})();
 </script>
+<script>/* Ekran uyanık kalsın (web, PWA, VR tarayıcı): dokunulmasa da kararmasın */(function(){var k=null;function al(){try{if(!k&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(x){k=x;x.addEventListener('release',function(){k=null;});}).catch(function(){});}catch(e){}}['pointerdown','keydown','touchend'].forEach(function(e){addEventListener(e,al,{passive:true});});document.addEventListener('visibilitychange',al);al();})();</script>
+<script src="bildirim-ortak.js"></script><script src="tam-surum.js"></script><script src="vitrin.js"></script><script src="bildirim-paket.js"></script>
 </body>
 </html>

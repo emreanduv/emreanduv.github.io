@@ -2,16 +2,16 @@
    Bütün oyunlarımızdaki standart (CLAUDE.md "Test geri bildirim standardı"):
    rehber kartları, Nasıl Oynanır, Ayarlar (dil, müzik, ★ Puan ver, Bize yaz, Verilerimi sil),
    Arkadaşına öner / zafer paylaş, uygulama içi puan (en çok 2 kez, yalnız başarıdan sonra),
-   Tam Sürüm (G70: ilk sefer (4 bölüm) ücretsiz, devamı uygulama içi tek seferlik), ekran uyanık (G75), Esc/P mola.
+   Tam Sürüm (G70 + G142: ilk 23 bölüm ücretsiz, daha ilerdeki satın almamış oyuncu için bir sonraki 23 katında kilit; devamı uygulama içi tek seferlik), ekran uyanık (G75), Esc/P mola.
    Oyunun kendi değişkenlerine (state, lang, mi, P, V, prisoners, bossOn, cam) aynı sayfadaki betikten ulaşır.
-   Destek adresi derlemede GitHub değişkeni DESTEK_EPOSTA'dan yazılır (emreanduvart@gmail.com yer tutucusu). */
+   Destek adresi derlemede GitHub değişkeni DESTEK_EPOSTA'dan yazılır (__DESTEK_EPOSTA__ yer tutucusu). */
 (function () {
   'use strict';
   const CAP = window.Capacitor;
   const native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   const plat = native ? CAP.getPlatform() : (/Electron/i.test(navigator.userAgent) ? 'steam' : /OculusBrowser|Quest/i.test(navigator.userAgent) ? 'quest' : 'web');
   const APP_VER = '1.0.0';
-  const DESTEK = 'emreanduvart@gmail.com';
+  const DESTEK = '__DESTEK_EPOSTA__';
   const SHARE_URL = 'https://emreanduv.github.io/demir-kagni/';
   const TAM_URUN = 'com.anduv.demirkagni.tamsurum';
   const KEY = 'demirkagni_v1';
@@ -26,20 +26,21 @@
   /* ---------- metinler ---------- */
   const TX = {
     tr: {
-      set: 'Ayarlar', pause: 'Mola', resume: 'Devam', lang: 'Dil: Türkçe', music: 'Müzik', on: 'açık', off: 'kapalı',
+      set: 'Ayarlar', pause: 'Mola', resume: 'Devam', lang: 'Dil: Türkçe', music: 'Müzik', on: 'açık', off: 'kapalı', disMz: 'Kendi müziğim', mzOto: 'Otomatik', mzHep: 'Her zaman',
       help: 'Nasıl Oynanır', rate: '★ Puan ver', feed: 'Bize yaz', erase: 'Verilerimi sil', eraseSure: 'Emin misin? Bir daha dokun',
       home: 'Ana menü', ok: 'Tamam', share: 'Arkadaşına öner', winShare: 'Zaferi paylaş', copied: 'Bağlantı kopyalandı',
       shareText: 'Demir Kağnı: kağnıyla bozkırda aksiyon! Bir Mr. Anduv! yapımı.', guideReset: 'Rehber baştan gösterilecek',
       guideAgain: 'Rehberi baştan göster', tam: '★ Tam Sürüm', restore: 'Satın alımı geri yükle', later: 'Sonra',
-      tamTtl: 'Tam Sürüm', tamTxt: 'İlk sefer (4 bölüm) ve Serbest Savaş her zaman açık. 1923 bölümün kalanı, bütün seferler ve dünyalar Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
+      tamTtl: 'Tam Sürüm', tamTxt: 'İlk 23 bölüm ve Serbest Savaş her zaman açık. 1923 bölümün kalanı, bütün seferler ve dünyalar Tam Sürüm ile açılır. Tek sefer öde, hepsi senin.',
       tamBuy: 'Tam Sürümü al', tamOk: 'Tam Sürüm açıldı, teşekkürler!', tamNone: 'Satın alım bulunamadı', tamFail: 'Satın alım tamamlanmadı',
       rateTtl: 'Beğendin mi?', rateTxt: 'Demir Kağnı hoşuna gittiyse bir puan verir misin? Çok işimize yarar.', rateYes: '★ Puan ver', rateIdea: 'Önerim var', rateLater: 'Sonra',
       helpBody: `<h3>Amaç</h3><p>Kahramanını seç, kağnıyla ilerle, esirleri kurtar ve bölümün sonundaki büyük düşmanı yen.</p><h3>Serbest Savaş ve Seferler</h3><p>Serbest Savaş her girişte yeni bir yol kurar; en iyi puanın saklanır. Seferler'de 1923 bölüm sırayla açılır: her sefer 4 bölüm, sonunda dev bir düşman. Kapadokya'dan Van Gölü'ne, Ilgaz'dan Sarıkamış'a.</p>
 <h3>Dokunmatik</h3><p>Sol alttaki yön tuşlarıyla yürü ve nişan al (yukarı: yukarıya ateş, aşağı: çömel). Sağdaki tuşlar: <b>Ateş</b>, <b>Zıpla</b>, <b>Bomba</b>.</p>
 <h3>Klavye</h3><p><b>WASD</b> ya da <b>oklar</b>: yürü / nişan · <b>J</b> ya da <b>Z</b>: ateş · <b>K</b>, <b>X</b> ya da <b>Boşluk</b>: zıpla · <b>L</b> ya da <b>C</b>: bomba · <b>Enter</b>: onay · <b>Esc</b> ya da <b>P</b>: mola</p>
 <h3>Oyun kolu</h3><p>Sol çubuk ya da yön haçı: yürü / nişan · <b>A</b>: zıpla · <b>X</b> ya da <b>RT</b>: ateş · <b>B</b> ya da <b>LT</b>: bomba · <b>Start</b>: mola · <b>Select</b>: onay</p>
-<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p>`,
+<h3>İpuçları</h3><p>Kağnıya yaklaşıp <b>aşağı</b> bas: içine binersin; kağnının topu ağır vurur. Esirleri kurtarınca sana silah ya da bomba bırakırlar. Büyük düşmanın zayıf anını kolla.</p><h3>Kendi müziğin</h3><p>Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.</p>`,
       tips: {
+        muzik: 'Kendi müziğin: Spotify ya da YouTube’da müzik açıkken oyuna geç: müziğin durmaz. Oyunun ezgisi susar, top ve tüfek sesleri müziğinle birlikte çalar. Ayarlar › Kendi müziğim › Her zaman ile ezgi hep kapalı kalır.',
         kontrol: 'Sağa doğru yürü! Ateş ile vur, Zıpla ile engelleri aş.',
         esir: 'Bağlı bir esir! Yanına gidip ipini kes; sana bir armağan bırakır.',
         arac: 'Kağnı! Yanına git ve <b>aşağı</b> bas, içine bin. Topu ağır vurur.',
@@ -47,20 +48,21 @@
       },
     },
     en: {
-      set: 'Settings', pause: 'Paused', resume: 'Resume', lang: 'Language: English', music: 'Music', on: 'on', off: 'off',
+      set: 'Settings', pause: 'Paused', resume: 'Resume', lang: 'Language: English', music: 'Music', on: 'on', off: 'off', disMz: 'My own music', mzOto: 'Auto', mzHep: 'Always',
       help: 'How to Play', rate: '★ Rate', feed: 'Send feedback', erase: 'Delete my data', eraseSure: 'Sure? Tap again',
       home: 'Main menu', ok: 'OK', share: 'Tell a friend', winShare: 'Share victory', copied: 'Link copied',
       shareText: 'Demir Kağnı: steppe action with a war cart! Made by Mr. Anduv!.', guideReset: 'Tips will show again',
       guideAgain: 'Show tips again', tam: '★ Full Version', restore: 'Restore purchase', later: 'Later',
-      tamTtl: 'Full Version', tamTxt: 'The first mission (4 stages) and Free Battle are always open. The rest of the 1923 stages, every mission and every world come with the Full Version. Pay once, keep it all.',
+      tamTtl: 'Full Version', tamTxt: 'The first 23 stages and Free Battle are always open. The rest of the 1923 stages, every mission and every world come with the Full Version. Pay once, keep it all.',
       tamBuy: 'Get Full Version', tamOk: 'Full Version unlocked, thank you!', tamNone: 'No purchase found', tamFail: 'Purchase not completed',
       rateTtl: 'Enjoying it?', rateTxt: 'If you like Demir Kağnı, would you rate it? It helps us a lot.', rateYes: '★ Rate', rateIdea: 'I have an idea', rateLater: 'Later',
       helpBody: `<h3>Goal</h3><p>Pick your hero, push forward with the war cart, free the prisoners and beat the big enemy at the end.</p><h3>Free Battle and Campaign</h3><p>Free Battle builds a new road every time and keeps your best score. In Campaign, 1923 stages unlock in order: every mission has 4 stages and a giant foe at the end. From Cappadocia to Lake Van, from Ilgaz to Sarıkamış.</p>
 <h3>Touch</h3><p>Walk and aim with the pad at bottom left (up: shoot up, down: crouch). Right buttons: <b>Fire</b>, <b>Jump</b>, <b>Bomb</b>.</p>
 <h3>Keyboard</h3><p><b>WASD</b> or <b>arrows</b>: walk / aim · <b>J</b> or <b>Z</b>: fire · <b>K</b>, <b>X</b> or <b>Space</b>: jump · <b>L</b> or <b>C</b>: bomb · <b>Enter</b>: confirm · <b>Esc</b> or <b>P</b>: pause</p>
 <h3>Gamepad</h3><p>Left stick or d-pad: walk / aim · <b>A</b>: jump · <b>X</b> or <b>RT</b>: fire · <b>B</b> or <b>LT</b>: bomb · <b>Start</b>: pause · <b>Select</b>: confirm</p>
-<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p>`,
+<h3>Tips</h3><p>Walk up to the cart and press <b>down</b> to climb in; its cannon hits hard. Freed prisoners drop weapons or bombs. Watch the boss for an opening.</p><h3>Your own music</h3><p>Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.</p>`,
       tips: {
+        muzik: 'Your own music: Start music in Spotify or YouTube, then switch to the game: your music keeps playing. The game tune goes quiet while cannon and rifle sounds mix with yours. Settings › My own music › Always keeps the tune off for good.',
         kontrol: 'Walk to the right! Fire to shoot, Jump to clear obstacles.',
         esir: 'A captive! Walk up and cut the rope; they will leave you a gift.',
         arac: 'A war cart! Walk up and press <b>down</b> to climb in. Its cannon hits hard.',
@@ -105,7 +107,7 @@
 <div class="dk-ov" id="dkOvSet" hidden><div class="dk-p"><h2 id="dkSetTtl"></h2>
  <div class="dk-g">
   <button id="dkResume" type="button"></button><button id="dkHome" type="button" class="ikinci"></button>
-  <button id="setLang" type="button" class="ikinci"></button><button id="setMusic" type="button" class="ikinci"></button>
+  <button id="setLang" type="button" class="ikinci"></button><button id="setMusic" type="button" class="ikinci"></button><button id="setDisMz" type="button" class="ikinci"></button>
   <button id="setHelp" type="button" class="ikinci"></button><button id="setRate" type="button" class="ikinci"></button>
   <button id="setTam" type="button"></button><button id="setRestore" type="button" class="ikinci"></button>
   <button id="setFeed" type="button" class="ikinci"></button><button id="setErase" type="button" class="tehlike"></button>
@@ -134,13 +136,17 @@
   /* ---------- Tam Sürüm (G70) ---------- */
   const NP = () => CAP && CAP.Plugins && CAP.Plugins.NativePurchases;
   const satisVar = () => (native && (plat === 'ios' || plat === 'android')) || !!window.__TAM_TEST;
-  const tamMi = () => !satisVar() || !!save.tam;
+  // web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli; satın alma yok, kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js)
+  const webKilit = () => !!(window.WebKilit && WebKilit.var());
+  const tamMi = () => !(satisVar() || webKilit()) || !!save.tam;
+  // 23 kuralı (G142): sınır ilk hesaplandığında kaydedilir; h = ulaşılan en yüksek bölüm (1'den sayılır)
+  const tamSinir = () => { if (!save.sinir23) { const h = (typeof PROG !== 'undefined' ? PROG.acik : 0) + 1; save.sinir23 = 23 * Math.max(1, Math.ceil(h / 23)); persist(); } return save.sinir23; };
   let tamSonra = null, tamFiyat = '';
   function tamAc() { save.tam = true; persist(); refresh(); }
   async function tamFiyatOku() { if (!NP()) return ''; try { const r = await NP().getProducts({ productIdentifiers: [TAM_URUN], productType: 'inapp' }); return (r && r.products && r.products[0] && r.products[0].priceString) || ''; } catch (e) { return ''; } }
   async function tamSatinAl() { if (!NP()) return false; try { const r = await NP().purchaseProduct({ productIdentifier: TAM_URUN, productType: 'inapp', quantity: 1 }); if (r && r.transactionId) { tamAc(); return true; } } catch (e) {} return false; }
   async function tamGeriYukle() { if (!NP()) return false; try { try { await NP().restorePurchases(); } catch (e) {} const r = await NP().getPurchases({ productType: 'inapp' }); if (((r && r.purchases) || []).some(p => p.productIdentifier === TAM_URUN)) { tamAc(); return true; } } catch (e) {} return false; }
-  function tamEkrani(sonra) { tamSonra = sonra || null; refresh(); $('dkOvTam').hidden = false; tamFiyatOku().then(p => { if (p) { tamFiyat = p; refresh(); } }); }
+  function tamEkrani(sonra) { if (webKilit()) { WebKilit.ac({ n: tamSinir(), dil: lang, play: '' }); return; } tamSonra = sonra || null; refresh(); $('dkOvTam').hidden = false; tamFiyatOku().then(p => { if (p) { tamFiyat = p; refresh(); } }); }
   function tamKapat(acildi) { $('dkOvTam').hidden = true; const s = tamSonra; tamSonra = null; if (acildi && s) s(); }
 
   /* ---------- paylaş, puan, görüş ---------- */
@@ -168,6 +174,7 @@
     if (coachSoft) { if (P.x > kontrolX + 110) { coachSoft = false; coachHide(); markSeen('kontrol'); } return; }
     if (!seen('kontrol')) { coachSoft = true; kontrolX = P.x; $('dkCoachTxt').innerHTML = t('tips').kontrol; $('dkCoachOk').hidden = true; $('dkCoach').classList.add('soft'); $('dkCoach').hidden = false; return; }
     if (fr % 10) return;
+    if (!seen('muzik') && window.SesKurtarici && SesKurtarici.disMuzik && SesKurtarici.disMuzik()) return showTip('muzik');
     if (bossOn && !seen('boss')) return showTip('boss');
     if (V && !V.dead && !V.occ && !seen('arac') && ekranda(V.x)) return showTip('arac');
     if (!seen('esir') && prisoners && prisoners.some(p => !p.fr && ekranda(p.x))) return showTip('esir');
@@ -187,13 +194,17 @@
   const _menuAct = menuAct;
   menuAct = function (id) {
     const hedef = id === 'next' ? bol + 1 : id === 'cont2' ? PROG.acik : /^m\d+$/.test(id) ? +id.slice(1) : -1;
-    if (hedef >= 4 && !tamMi()) { btns = []; tamEkrani(() => _menuAct(id)); return; }
+    if (hedef >= 0 && !tamMi() && hedef + 1 > tamSinir()) { btns = []; tamEkrani(() => _menuAct(id)); return; }
     return _menuAct(id);
   };
   addEventListener('keydown', e => {
     if (e.code !== 'Escape' && e.code !== 'KeyP') return;
     if (ovOpen()) { OVS.forEach(id => $(id).hidden = true); return; }
     if (state !== 'lang') ayarAc();
+  });
+  /* Arka plana geçince oyun kendiliğinden molaya girer (G128) */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && (state === 'play' || state === 'intro' || state === 'card') && !ovOpen()) ayarAc();
   });
 
   /* ---------- görünürlük ---------- */
@@ -212,6 +223,7 @@
     $('dkHome').textContent = t('home'); $('dkHome').hidden = !playing;
     $('setLang').textContent = t('lang');
     $('setMusic').textContent = t('music') + ': ' + (MUS.on ? t('on') : t('off'));
+    { const k = window.SesKurtarici; $('setDisMz').hidden = !(k && k.disMuzikAyar); if (k && k.disMuzikAyar) $('setDisMz').textContent = t('disMz') + ': ' + (k.disMuzikAyar() === 'acik' ? t('mzHep') : t('mzOto')); }
     $('setHelp').textContent = t('help');
     $('setRate').textContent = t('rate'); $('setRate').hidden = !canRate();
     $('setTam').textContent = t('tam'); $('setTam').hidden = !satisVar() || save.tam;
@@ -241,6 +253,8 @@
   on('dkHome', () => { $('dkOvSet').hidden = true; coachHide(); coachSoft = false; state = 'title'; msel = 0; btns = []; });
   on('setLang', () => { lang = lang === 'tr' ? 'en' : 'tr'; try { applyLang(); HCS = {}; SIGN = null; } catch (e) {} refresh(); });
   on('setMusic', () => { toggleMusic(); refresh(); });
+  // Kendi müziğinle oyna (G140): Otomatik = Spotify/YouTube çalıyorsa ezgi susar; Her zaman = ezgi hiç çalmaz
+  on('setDisMz', () => { const k = window.SesKurtarici; if (k && k.disMuzikAyar) k.disMuzikAyar(k.disMuzikAyar() === 'acik' ? 'oto' : 'acik'); refresh(); });
   on('setHelp', () => { retSet = true; $('dkOvSet').hidden = true; refresh(); $('dkOvHelp').hidden = false; });
   on('setRate', () => askRate());
   on('setTam', () => { $('dkOvSet').hidden = true; tamEkrani(null); });
@@ -267,6 +281,6 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) uyanik(); });
   addEventListener('pointerdown', uyanik, { once: true, passive: true });
 
-  window.__kabuk = { save, tamMi, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
+  window.__kabuk = { save, tamMi, tamSinir, showTip, ayarAc, tamEkrani, get coachOn() { return coachOn; } };
   refresh(); gorunur();
 })();
