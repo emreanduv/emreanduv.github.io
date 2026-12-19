@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Aktarım</title>
+<body style="font:16px system-ui;padding:24px;background:#0b1630;color:#fff6e4">Aktarılıyor…
+<script>
+// Mr. Anduv! paylaşım yardımcısı: kendi GitHub depolarımızdaki tanıtım videosunu, bu sayfayı açan sekmeye
+// (LinkedIn, Instagram, X, YouTube…) sekmeler arası mesajla verir. Yalnız emreanduv depolarındaki dosyalar.
+(async()=>{const p=new URLSearchParams(location.search),u=p.get('u')||'',ad=p.get('ad')||'video.mp4';
+ const izin=/^https:\/\/raw\.githubusercontent\.com\/emreanduv\//.test(u)||/^https:\/\/emreanduv\.github\.io\//.test(u);
+ if(!izin||!window.opener){document.body.textContent=izin?'Açan sekme yok.':'İzin verilmeyen adres.';return}
+ try{const r=await fetch(u);if(!r.ok)throw r.status;const b=await r.arrayBuffer();
+  window.opener.postMessage({tip:'mranduv-aktar',ad,tur:p.get('tur')||'video/mp4',buf:b},'*',[b]);
+  document.body.textContent='Tamam ('+Math.round(b.byteLength/1e6)+' MB)';setTimeout(()=>window.close(),800)}
+ catch(e){document.body.textContent='Hata: '+e}})();
+</script></body></html>
