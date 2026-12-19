@@ -198,7 +198,7 @@ drawHUD=function(){g=ctx;postG(lvKey!=='co'&&lvKey!=='kp');g.fillStyle=lg(0,0,0,
  txt(t('hp'),5,3,'#fff');for(let i=0;i<6;i++)heartV(33+i*7,3.6,6.4,i<pl.hp);
  g.save();g.translate(W/2-26,7.6);drawYildizTozu({x:cam-5,y:-5});g.restore();txt(String(totalDust()+levelDust).padStart(4,'0')+' / 1923',W/2-18,3,'#ffd870');
  g.save();g.translate(W-30,13);g.scale(0.55,0.55);gkHead(-6);g.restore();txt('× '+Math.max(0,lives),W-18,3,'#fff');};
-drawWorld=function(){g=ctx;const c=cam,top=VH-H;g.save();g.translate(0,top);if(shake>0)g.translate((Math.random()-0.5)*4,(Math.random()-0.5)*3);
+drawWorld=function(){g=ctx;const c=cam,top=VH-H;g.save();g.translate(0,top);if(shake>0||His.travma()>0){const _o=His.ofsetDeger(shake,24,5);g.translate(_o.x,_o.y);}
  g.imageSmoothingEnabled=true;(bgV[lvKey]||bgV.ay)(c,top);g.imageSmoothingEnabled=false;
  drawWaterV(c,false);drawTilesV(c);drawCapsV(c);drawCrystalsV(c);drawHansV(c);drawGoalV(c);if(lvKey==='gg'&&boss&&boss.dead)drawVanKedisiV(c);drawCanavarV(c);drawMoversV(c);
  for(const s of stars)if(!s.got)drawYildizTozu(s);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script src="ses-kurtarici.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="muzik/mranduv-fm.js"></script>
+<head><script src="ses-kurtarici.js?v=5"></script><script src="web-kilit.js"></script><script src="titresim.js"></script><script src="oyun-kolu.js"></script><script src="muzik/mranduv-fm.js?v=4"></script>
 <meta charset="utf-8"><script src="esitle.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kervan Yolu</title>
@@ -25,6 +25,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1410;font-family:Ru
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--sat,env(safe-area-inset-top)) + 12px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 12px) calc(env(safe-area-inset-left) + 12px);z-index:20;background:radial-gradient(ellipse at 50% 0%,rgba(242,182,50,.16),transparent 60%),linear-gradient(180deg,rgba(10,20,14,.55),rgba(10,20,14,.93))}
 .scr.on{display:flex}
+/* Sinema menü arka planı (G133, 12 Ara 2026): Dell'de Blender ile oyunun kendi tır modelinden, gün batımında kanat taşıyan tır */
+#menu{background:linear-gradient(180deg,rgba(10,16,12,.55),rgba(10,16,12,.30) 40%,rgba(10,16,12,.78)),url(img/menu-genis.jpg) 68% 50%/cover no-repeat,#0b120d}
+@media (orientation:portrait){#menu{background:linear-gradient(180deg,rgba(10,16,12,.45),rgba(10,16,12,.25) 35%,rgba(10,16,12,.82)),url(img/menu-dikey.jpg) 70% 50%/cover no-repeat,#0b120d}}
+#menu .panel{background:linear-gradient(180deg,rgba(34,56,42,.72),rgba(21,34,25,.84));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .panel{width:min(460px,100%);max-height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#22382a,#152219);border:1px solid #3c5c45;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
 .phead{background:linear-gradient(180deg,#4b7a57,#2f523a);padding:10px 14px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;border-bottom:1px solid #1a2b20;display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
 .pbody{padding:14px;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -71,6 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1410;font-family:Ru
 #mini{left:calc(env(safe-area-inset-left) + 10px);top:calc(var(--sat,env(safe-area-inset-top)) + 58px);width:112px;height:112px;border-radius:50%;border:2px solid #3c5c45;background:rgba(15,26,19,.82);overflow:hidden}
 /* Geçici uyarılar tek yerden (toast): ekranın üst bölümünde, görev çubuğunun altında; yeri JS ile piksel olarak (toastYer) */#toast{position:fixed;z-index:25;top:calc(var(--sat,env(safe-area-inset-top)) + 60px);left:8px;width:calc(100vw - 16px);box-sizing:border-box;font-family:'Barlow Condensed';font-size:20px;line-height:1.12;font-weight:800;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.8);opacity:0;transition:opacity .3s;text-align:center;pointer-events:none;padding:6px 12px 7px;background:rgba(15,26,19,.86);border:1px solid #3c5c45;border-top:3px solid currentColor;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:translateX(-50%)}
 #coach{position:fixed;z-index:14;left:50%;transform:translateX(-50%);top:calc(var(--sat,env(safe-area-inset-top)) + 56px);width:min(380px,74vw);background:rgba(20,34,25,.94);border:1px solid #6b9a73;border-left:4px solid var(--acc);border-radius:6px;padding:9px 12px;font-size:13.5px;line-height:1.4;display:none;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#coach{pointer-events:auto}#coachAtla{display:block;text-align:right;margin-top:5px;font-size:12px;color:#9fb3a3;text-decoration:underline;cursor:pointer;padding:2px 0}
 #coach b{display:block;font-family:'Barlow Condensed';font-size:17px;letter-spacing:.04em;color:#ffe29a;margin-bottom:2px}
 .ctl{position:fixed;z-index:12;display:none;bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .ctl.on{display:flex}
@@ -209,6 +214,7 @@ body.fotom #speedo,body.fotom #cl,body.fotom #cr,body.fotom #bcam,body.fotom #hS
 <script src="iletisim.js"></script>
 <script src="veri/rota-hatay.js"></script><script src="veri/dem-hatay.js"></script><script src="veri/bina-hatay.js"></script><script src="veri/res-hatay.js"></script><script src="veri/rota-canakkale.js"></script><script src="veri/dem-canakkale.js"></script><script src="veri/bina-canakkale.js"></script><script src="veri/res-canakkale.js"></script><script src="veri/rota-trakya.js"></script><script src="veri/dem-trakya.js"></script><script src="veri/bina-trakya.js"></script><script src="veri/res-trakya.js"></script><script src="veri/rota-ege.js"></script><script src="veri/dem-ege.js"></script><script src="veri/bina-ege.js"></script><script src="veri/res-ege.js"></script><script src="veri/rota-marmara.js"></script><script src="veri/dem-marmara.js"></script><script src="veri/bina-marmara.js"></script><script src="veri/res-marmara.js"></script><script src="veri/rota-kapadokya1.js"></script><script src="veri/dem-kapadokya1.js"></script><script src="veri/bina-kapadokya1.js"></script><script src="veri/res-kapadokya1.js"></script><script src="veri/rota-kapadokya2.js"></script><script src="veri/dem-kapadokya2.js"></script><script src="veri/bina-kapadokya2.js"></script><script src="veri/res-kapadokya2.js"></script><script src="veri/otoyol-kapadokya.js"></script><script src="veri/rota-bolu1.js"></script><script src="veri/dem-bolu1.js"></script><script src="veri/bina-bolu1.js"></script><script src="veri/res-bolu1.js"></script><script src="veri/rota-bolu2.js"></script><script src="veri/dem-bolu2.js"></script><script src="veri/bina-bolu2.js"></script><script src="veri/res-bolu2.js"></script><script src="veri/otoyol-bolu.js"></script><script src="veri/poi-bolu1.js"></script><script src="veri/poi-bolu2.js"></script><script src="veri/poi-canakkale.js"></script><script src="veri/poi-ege.js"></script><script src="veri/poi-hatay.js"></script><script src="veri/poi-kapadokya1.js"></script><script src="veri/poi-kapadokya2.js"></script><script src="veri/poi-karadeniz1.js"></script><script src="veri/poi-karadeniz2.js"></script><script src="veri/poi-marmara.js"></script><script src="veri/poi-sivas1.js"></script><script src="veri/poi-sivas2.js"></script><script src="veri/poi-trakya.js"></script><script src="veri/rota-karadeniz1.js"></script><script src="veri/dem-karadeniz1.js"></script><script src="veri/bina-karadeniz1.js"></script><script src="veri/res-karadeniz1.js"></script><script src="veri/rota-karadeniz2.js"></script><script src="veri/dem-karadeniz2.js"></script><script src="veri/bina-karadeniz2.js"></script><script src="veri/res-karadeniz2.js"></script><script src="veri/otoyol-karadeniz.js"></script><script src="veri/rota-sivas1.js"></script><script src="veri/dem-sivas1.js"></script><script src="veri/bina-sivas1.js"></script><script src="veri/res-sivas1.js"></script><script src="veri/rota-sivas2.js"></script><script src="veri/dem-sivas2.js"></script><script src="veri/bina-sivas2.js"></script><script src="veri/res-sivas2.js"></script><script src="veri/otoyol-sivas.js"></script><script src="js/rota.js?v=2"></script><script src="veri/ufuk-bolu1.js"></script><script src="veri/ufuk-bolu2.js"></script><script src="veri/ufuk-canakkale.js"></script><script src="veri/ufuk-ege.js"></script><script src="veri/ufuk-hatay.js"></script><script src="veri/ufuk-kapadokya1.js"></script><script src="veri/ufuk-kapadokya2.js"></script><script src="veri/ufuk-karadeniz1.js"></script><script src="veri/ufuk-karadeniz2.js"></script><script src="veri/ufuk-marmara.js"></script><script src="veri/ufuk-sivas1.js"></script><script src="veri/ufuk-sivas2.js"></script><script src="veri/ufuk-trakya.js"></script>
 <script src="lib/three.min.js"></script><script src="lib/GLTFLoader.js"></script>
+<script src="js/agac.js?v=1"></script>
 <script>
 "use strict";
 const VERSION='1.0.0';
@@ -228,13 +234,13 @@ lift:"KALDIR",rescue:"ARACI YOLA ÇIKAR",t_rescued:"Araç yola çıkarıldı",re
 load:"Yük",time:"Süre",dist:"Hedef",pts:"Puan",
 cr1:"SCADA PANOSU",cr2:"KESİCİ",cr3:"YEDEK PARÇA",cr4:"ACİL YEDEK PARÇA",
 t_lift:"Kasa forkliftte",t_drop:"Kasa dorsede",t_strap:"Yük bağlandı",t_off:"Yol dışı! Yük sarsılıyor",t_hard:"Viraj çok hızlı, yük kayıyor! {v} altına yavaşla",t_brake:"Sert fren, yük öne kayıyor! Freni erken ve yumuşak bas",t_water:"Su! Geri dön",t_clean:"Temiz",t_dmg:"Hasar tespit edildi",t_arr:"Hedefe az kaldı",t_crash:"Çarpışma! Yük sarsıldı",t_scrape:"Kanat şeve sürtüyor!",t_strapFirst:"Önce yükü spanzetle bağla",t_cabRot:"Ön kamera: kabin içi için telefonu yan çevir",
-rTitle:"Sefer Raporu",r_freight:"Navlun bedeli",r_dmg:"Hasar kesintisi",r_ins:"Sigorta tazminatı",r_late:"Gecikme cezası",r_bonus:"Hasarsız teslim primi",r_net:"Net kazanç",r_time:"Teslim süresi",r_cond:"Yük durumu",
-r_note_ok:"Drone raporu temiz. Bir sonraki sefer seni bekliyor.",r_note_dmg:"Drone kayıtları hasarı belgeledi. Kesinti navlundan düşüldü; muafiyeti aşan kısmın bir bölümünü sigorta karşıladı.",
+rTitle:"Sefer Raporu",r_freight:"Navlun bedeli",r_dmg:"Hasar kesintisi",r_ins:"Sigorta tazminatı",r_late:"Gecikme cezası",r_bonus:"Kusursuz teslim primi (hasarsız, cezasız)",r_net:"Net kazanç",r_time:"Teslim süresi",r_cond:"Yük durumu",
+r_note_ok:"Drone raporu temiz. Bir sonraki sefer seni bekliyor.",r_note_dmg:"Drone kayıtları hasarı belgeledi. Kesinti navlundan düşüldü; muafiyeti aşan kısmın bir bölümünü sigorta karşıladı.",r_note_dmgMuaf:"Drone kayıtları hasarı belgeledi. Kesinti navlundan düşüldü; tutar sigorta muafiyetinin altında kaldığı için sigorta ödeme yapmadı.",
 next:"Sonraki Sefer",again:"Tekrar Dene",menu:"Ana Menü",shareRes:"Paylaş",
 fm:"Mr. Anduv! FM",fmVol:"Mr. Anduv! FM (radyo)",fmNow:"Çalıyor",pause:"Mola",resume:"Devam",retry:"Yeniden Başla",help:"Nasıl Oynanır",settings:"Ayarlar",
 language:"Dil",sound:"Ses",on:"Açık",off:"Kapalı",open:"Aç",rateL:"Oyunu beğendin mi?",rate:"Puan ver",feedL:"Görüşünü yaz",feed:"Bize yaz",eraseL:"Verilerimi sil",erase:"Sil",eraseSure:"Emin misin? Tekrar dokun",erased:"Veriler silindi",version:"Sürüm",
-resetTips:"Rehberi baştan göster",tipsReset:"Rehber baştan gösterilecek",keys:"Klavye",
-fullT:"Tam Sürüm",fullText:"İlk 3 sefer ücretsiz. Tam Sürüm tek seferlik ödemeyle 1923 seferin tamamını açar.",fullList:["Sefer 4'ten 1923'e kadar bütün seferler","Kule, kanat, acil yedek parça ve dönüş seferleri","Gece, sabah, öğle ve akşam yolculukları","Reklam yok, abonelik yok"],fullBuy:"Satın al",restore:"Satın alımı geri yükle",notNow:"Şimdi değil",noStore:"Mağaza bağlantısı yok",buying:"Mağazaya bağlanılıyor…",buyFail:"Satın alma tamamlanmadı",noPurchase:"Geri yüklenecek satın alım bulunamadı",fullOk:"Tam Sürüm açıldı, iyi yolculuklar!",
+resetTips:"Rehberi baştan göster",tipSkip:"Rehberi atla",tipSkipped:"Rehber kapatıldı. Yardım ekranından baştan açabilirsin.",tipsReset:"Rehber baştan gösterilecek",keys:"Klavye",
+fullT:"Tam Sürüm",fullText:"İlk {n} sefer ücretsiz. Tam Sürüm tek seferlik ödemeyle 1923 seferin tamamını açar.",fullList:["1923 seferin hepsi","Kule, kanat, acil yedek parça ve dönüş seferleri","Gece, sabah, öğle ve akşam yolculukları","Reklam yok, abonelik yok"],fullBuy:"Satın al",restore:"Satın alımı geri yükle",notNow:"Şimdi değil",noStore:"Mağaza bağlantısı yok",buying:"Mağazaya bağlanılıyor…",buyFail:"Satın alma tamamlanmadı",noPurchase:"Geri yüklenecek satın alım bulunamadı",fullOk:"Tam Sürüm açıldı, iyi yolculuklar!",
 rateQ:"Kervan Yolu hoşuna gitti mi?",rateYes:"Puan ver",rateFeed:"Önerim var",later:"Sonra",copied:"Bağlantı kopyalandı",shareText:"Kervan Yolu'nda rüzgâr türbini taşıyorum! Sefer ",
 c_hardT:"Yük kayıyor",t_oncoming:"Karşı şeritte araç var! Sağ şeride geç",t_crashCar:"Kaza! Karşıdan gelen {v} ile çarpıştın ({w} tarafta). Sağ şeritte kal",t_sweep:"Yük karşıdan gelen {v} aracına değdi ({w} tarafta, kırmızı işaretli). Virajı geniş al, yavaşla",vn_oto:"otomobil",vn_dolmus:"dolmuş",vn_otobus:"otobüs",vn_pikap:"pikap",vn_tir:"tır",vn_traktor:"traktör",w_sol:"sol",w_sag:"sağ",t_keepRight:"Sağ şeritte kal",t_speed:"Hız sınırı {l} km/sa! Yavaşla",t_eds:"EDS: {v} km/sa, sınır {l}. Ceza 2.500 ₺",t_edsFree:"EDS: {v} km/sa, sınır {l} (Serbest Sürüş'te ceza yok)",t_edsOk:"EDS: hız uygun",r_fine:"Trafik cezası",windL:"Rüzgâr",t_wind:"Yan rüzgâr {w} m/s, yük sallanıyor! {v} altına yavaşla",c_windT:"Yan rüzgâr",c_wind:"Trakya'nın açık ovasında rüzgâr hamle yapar; kanat ve kule yelken gibi rüzgârı tutar. Sağ üstteki rüzgâr göstergesine bak: rüzgâr turuncuya dönünce yavaşla ve direksiyonla tırı yolda tut.",ch_on:"ZİNCİR TAK",t_chFit:"Zincirler takılıyor…",t_chOn:"Zincirler takıldı. En çok 40 km/sa",t_snow:"Önde kar ve buz! {m} m ileride sağdaki cebe gir, mavi halkada dur, ZİNCİR TAK",t_ring:"Sağdaki cebe gir, mavi halkada dur ve ZİNCİR TAK",t_spin:"Patinaj! Buzda tırmanamazsın: dur ve ZİNCİR TAK",t_chSlow:"Zincirle en çok 40 km/sa",c_chainT:"Kar zinciri",c_chain:"Kar çizgisinin üstünde yol buz tutar: tır yokuşta patinaj yapar, fren tutmaz. Yolun üstünde ZİNCİR TAKMA ALANI tabelası ve yerde mavi halka var: halkada dur ve ZİNCİR TAK'a bas. Zincirle en çok 40 km/sa git.",region:"Bölge",bl_up:"KANADI KALDIR",bl_down:"KANADI İNDİR",t_blUp:"Kanat kalkıyor…",t_blDown:"Kanat iniyor…",t_village:"Önde dar köy sokağı! Dur ve KANADI KALDIR",t_wire:"Önde enerji hattı! Dur ve KANADI İNDİR",t_hitHouse:"Kanat evlere çarpıyor! Dur ve KANADI KALDIR",t_hitWire:"Kanat enerji hattına değiyor! Dur ve KANADI İNDİR",t_blSlow:"Kanat kalkıkken en çok 18 km/sa",c_liftT:"Kanat kaldırıcı",c_lift:"Dar köy sokağında 40 m kanat evlere çarpar. Dur ve KANADI KALDIR'a bas: kanat kökünden havaya dikilir, evlerin üstünden geçer. Kalkıkken yavaş git; enerji hattından önce yine dur ve indir.",c_hard:"Ağır yük virajda dışa doğru itilir. Viraja girmeden yavaşla, direksiyona kısa kısa dokun. Hız yazısı turuncuya dönerse hızını düşür.",c_gasT:"Yola çık",c_gas:"Sağdaki GAZ pedalına basılı tut; sol oklarla direksiyonu çevir.",c_forkT:"Forklift",c_fork:"Sarı ok hangi kasayı alacağını gösterir. Çatalı kasaya yanaştır ve KALDIR'a bas.",c_strapT:"Spanzet",c_strap:"Yük bağlanmadan yola çıkılmaz. Sarı düğmeyle yükü bağla.",c_droneT:"Drone kontrolü",c_drone:"Yükün üzerindeki işaretlere dokun. Ekranı sürükleyerek drone'u çevirebilirsin.",c_camT:"Kamera",c_cam:"Sağ üstteki kamera düğmesiyle dış kamera ve kabin içi arasında geçiş yap.",c_offT:"Yol dışı",c_off:"Yoldan çıkınca araç yavaşlar ve yük hasar alır. Asfalta dön.",c_kanatT:"Uzun yük",c_kanat:"Kanat dorsenin 30 m arkasına taşar. Virajları geniş al, kanadı şevlere sürtme.",c_nightT:"Gece sürüşü",c_night:"Farlar yolu aydınlatır; hızını görüşüne göre ayarla.",
 gas:"GAZ",brake:"FREN",late:"GEÇ"},
@@ -252,13 +258,13 @@ lift:"LIFT",rescue:"BACK TO ROAD",t_rescued:"Truck put back on the road",rescueP
 load:"Cargo",time:"Time",dist:"Target",pts:"Points",
 cr1:"SCADA PANEL",cr2:"SWITCHGEAR",cr3:"SPARE PARTS",cr4:"URGENT SPARE PART",
 t_lift:"Crate on the forks",t_drop:"Crate on the trailer",t_strap:"Cargo secured",t_off:"Off road! Cargo shaking",t_hard:"Too fast for this bend, cargo is shifting! Slow below {v}",t_brake:"Hard braking, cargo slides forward! Brake earlier and gently",t_water:"Water! Turn back",t_clean:"Clean",t_dmg:"Damage found",t_arr:"Almost there",t_crash:"Collision! Cargo jolted",t_scrape:"Blade scraping the slope!",t_strapFirst:"Strap down the cargo first",t_cabRot:"Front cam: rotate phone for cab view",
-rTitle:"Job Report",r_freight:"Freight fee",r_dmg:"Damage deduction",r_ins:"Insurance payout",r_late:"Late penalty",r_bonus:"Damage-free bonus",r_net:"Net earnings",r_time:"Delivery time",r_cond:"Cargo condition",
-r_note_ok:"Drone report is clean. The next job is waiting.",r_note_dmg:"The drone footage documented the damage. The deduction came off the freight; insurance covered part of the amount above the deductible.",
+rTitle:"Job Report",r_freight:"Freight fee",r_dmg:"Damage deduction",r_ins:"Insurance payout",r_late:"Late penalty",r_bonus:"Clean delivery bonus (no damage, no fines)",r_net:"Net earnings",r_time:"Delivery time",r_cond:"Cargo condition",
+r_note_ok:"Drone report is clean. The next job is waiting.",r_note_dmg:"The drone footage documented the damage. The deduction came off the freight; insurance covered part of the amount above the deductible.",r_note_dmgMuaf:"The drone footage documented the damage. The deduction came off the freight; the amount stayed below the insurance deductible, so insurance paid nothing.",
 next:"Next Job",again:"Try Again",menu:"Main Menu",shareRes:"Share",
 fm:"Mr. Anduv! FM",fmVol:"Mr. Anduv! FM (radio)",fmNow:"Now playing",pause:"Paused",resume:"Resume",retry:"Restart",help:"How to Play",settings:"Settings",
 language:"Language",sound:"Sound",on:"On",off:"Off",open:"Open",rateL:"Enjoying the game?",rate:"Rate",feedL:"Send feedback",feed:"Write to us",eraseL:"Delete my data",erase:"Delete",eraseSure:"Sure? Tap again",erased:"Data deleted",version:"Version",
-resetTips:"Show tips again",tipsReset:"Tips will be shown again",keys:"Keyboard",
-fullT:"Full Version",fullText:"The first 3 jobs are free. The Full Version unlocks all 1923 jobs with a one-time payment.",fullList:["Every job from 4 to 1923","Tower, blade, urgent spare part and return jobs","Night, morning, noon and evening drives","No ads, no subscription"],fullBuy:"Buy",restore:"Restore purchase",notNow:"Not now",noStore:"No store connection",buying:"Connecting to the store…",buyFail:"Purchase not completed",noPurchase:"No purchase found to restore",fullOk:"Full Version unlocked. Safe travels!",
+resetTips:"Show tips again",tipSkip:"Skip the tips",tipSkipped:"Tips turned off. You can turn them back on from How to Play.",tipsReset:"Tips will be shown again",keys:"Keyboard",
+fullT:"Full Version",fullText:"The first {n} jobs are free. The Full Version unlocks all 1923 jobs with a one-time payment.",fullList:["All 1923 jobs","Tower, blade, urgent spare part and return jobs","Night, morning, noon and evening drives","No ads, no subscription"],fullBuy:"Buy",restore:"Restore purchase",notNow:"Not now",noStore:"No store connection",buying:"Connecting to the store…",buyFail:"Purchase not completed",noPurchase:"No purchase found to restore",fullOk:"Full Version unlocked. Safe travels!",
 rateQ:"Enjoying Kervan Yolu?",rateYes:"Rate",rateFeed:"I have an idea",later:"Later",copied:"Link copied",shareText:"I'm hauling wind turbines in Kervan Yolu! Job ",
 c_hardT:"Cargo shifting",t_oncoming:"Oncoming traffic! Move back to the right lane",t_crashCar:"Crash! You hit an oncoming {v} ({w} side). Keep right",t_sweep:"Your load hit an oncoming {v} ({w} side, marked red). Take bends wide and slow down",vn_oto:"car",vn_dolmus:"minibus",vn_otobus:"coach",vn_pikap:"pickup",vn_tir:"truck",vn_traktor:"tractor",w_sol:"left",w_sag:"right",t_keepRight:"Keep to the right lane",t_speed:"Speed limit {l} km/h! Slow down",t_eds:"Speed camera: {v} km/h, limit {l}. Fine 2,500 ₺",t_edsFree:"Speed camera: {v} km/h, limit {l} (no fines in Free Drive)",t_edsOk:"Speed camera: OK",r_fine:"Traffic fine",windL:"Wind",t_wind:"Crosswind {w} m/s, the cargo is swaying! Slow below {v}",c_windT:"Crosswind",c_wind:"On the open plains of Thrace the wind gusts and a blade or tower catches it like a sail. Watch the wind gauge at the top right: when it turns orange, slow down and keep the truck on the road with the steering.",ch_on:"FIT CHAINS",t_chFit:"Fitting the chains…",t_chOn:"Chains on. Max 40 km/h",t_snow:"Snow and ice ahead! Pull into the lay-by {m} m ahead, stop in the blue ring and FIT CHAINS",t_ring:"Pull into the lay-by on the right, stop in the blue ring and FIT CHAINS",t_spin:"Wheel spin! You can't climb on ice: stop and FIT CHAINS",t_chSlow:"Max 40 km/h with chains",c_chainT:"Snow chains",c_chain:"Above the snow line the road is icy: the truck spins on climbs and the brakes barely hold. A CHAIN-UP AREA gantry spans the road with a blue ring under it: stop in the ring and tap FIT CHAINS. Keep under 40 km/h with chains.",region:"Region",bl_up:"RAISE BLADE",bl_down:"LOWER BLADE",t_blUp:"Raising the blade…",t_blDown:"Lowering the blade…",t_village:"Narrow village street ahead! Stop and RAISE BLADE",t_wire:"Power line ahead! Stop and LOWER BLADE",t_hitHouse:"The blade is hitting the houses! Stop and RAISE BLADE",t_hitWire:"The blade is touching the power line! Stop and LOWER BLADE",t_blSlow:"Max 18 km/h with the blade raised",c_liftT:"Blade lifter",c_lift:"In a narrow village street a 40 m blade hits the houses. Stop and tap RAISE BLADE: the blade tilts up from its root and passes over the roofs. Drive slowly while it is up; stop and lower it again before the power line.",c_hard:"A heavy load is pushed outward in bends. Slow down before the turn and tap the steering gently. If the speed turns orange, ease off.",c_gasT:"Hit the road",c_gas:"Hold the GAS pedal on the right; steer with the arrows on the left.",c_forkT:"Forklift",c_fork:"The yellow arrow shows which crate to take. Bring the forks to it and tap LIFT.",c_strapT:"Straps",c_strap:"You can't leave until the cargo is strapped. Use the yellow button.",c_droneT:"Drone check",c_drone:"Tap the markers on the cargo. Drag the screen to orbit the drone.",c_camT:"Camera",c_cam:"Use the camera button (top right) to switch between chase and cab views.",c_offT:"Off road",c_off:"Off the asphalt the truck slows down and the cargo takes damage.",c_kanatT:"Long load",c_kanat:"The blade sticks out 30 m behind the trailer. Take corners wide and keep it off the slopes.",c_nightT:"Night drive",c_night:"Headlights light the road; match your speed to what you can see.",
 gas:"GAS",brake:"BRAKE",late:"LATE"}};
@@ -334,11 +340,15 @@ function updEnv(){const es=new THREE.Scene();const g=new THREE.SphereGeometry(50
    (q: 2B bağlam, x0,y0: sol üst köşe, G: en (piksel), hem: uçkurluk çizilsin mi). Döndürdüğü: toplam boy (piksel). */
 function turkBayragi(q,x0,y0,G,hem){const M=hem?G/30:0,Lb=G*1.5;if(hem){q.fillStyle='#ffffff';q.fillRect(x0,y0,M,G)}q.fillStyle='#E30A17';q.fillRect(x0+M,y0,Lb,G);
  const cy=y0+G/2,ax=x0+M+G/2;q.fillStyle='#ffffff';q.beginPath();q.arc(ax,cy,G/4,0,Math.PI*2);q.fill();q.fillStyle='#E30A17';q.beginPath();q.arc(ax+G/16,cy,G*.2,0,Math.PI*2);q.fill();
- /* E (⅓G): iç dairenin gönder yanı kenarından (2893 cetveli) */const R=G/8,sx=ax+G/16-G*.2+G/3+R,ri=R*Math.sin(Math.PI/10)/Math.sin(Math.PI*.7);q.fillStyle='#ffffff';q.beginPath();for(let k=0;k<10;k++){const a=Math.PI+k*Math.PI/5,rr=k%2?ri:R;q.lineTo(sx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}q.closePath();q.fill();return M+Lb}
+ /* E (⅓G): hilal iç dairesinin gönder yanındaki kenarından yıldız çevrel dairesinin gönder yanındaki kenarına (Emre, 18 Ara 2026: yıldız 0,4G sağa kaymıştı; iç dairenin uç kenarından ölçülüyordu) */const R=G/8,sx=ax+G/16-G*.2+G/3+R,ri=R*Math.sin(Math.PI/10)/Math.sin(Math.PI*.7);q.fillStyle='#ffffff';q.beginPath();for(let k=0;k<10;k++){const a=Math.PI+k*Math.PI/5,rr=k%2?ri:R;q.lineTo(sx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}q.closePath();q.fill();return M+Lb}
 function ctex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;if(rep){tx.wrapS=tx.wrapT=THREE.RepeatWrapping}return tx}
 function speck(g,w,h,n,cols){for(let i=0;i<n;i++){g.fillStyle=cols[(Math.random()*cols.length)|0];g.fillRect(Math.random()*w,Math.random()*h,1+Math.random()*2,1+Math.random()*2)}}
 const TEX={};
 TEX.road=ctex(256,512,(g,w,h)=>{g.fillStyle='#46484b';g.fillRect(0,0,w,h);speck(g,w,h,9000,['#3a3c3f','#55575a','#4e5053','#38393b']);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(52,0,40,h);g.fillRect(164,0,40,h);g.fillStyle='#e9e6dc';g.fillRect(8,0,7,h);g.fillRect(w-15,0,7,h);for(let y=0;y<h;y+=128)g.fillRect(w/2-4,y,8,72)},true);
+/* Gerçek fotoğraf dokusu (App Store yorumu "oyun kalitesi"; Emre 12 Ara 2026: mevcut oyunları daha gerçekçi yap): asfalt ve zemin Poly Haven CC0
+ fotoğraf taramasından (doku/LISANS.md). Yüklenince aynı tuval yeniden çizilir, şerit çizgileri üstüne konur; yüklenmezse eski çizim kalır. */
+function fotoDoku(url,tx,ciz){const im=new Image();im.onload=()=>{try{const c=tx.image,g=c.getContext('2d');ciz(g,c.width,c.height,im);tx.needsUpdate=true}catch(e){}};im.src=url}
+fotoDoku('doku/asfalt.jpg',TEX.road,(g,w,h,im)=>{for(let y=0;y<h;y+=w)g.drawImage(im,0,y,w,w);g.fillStyle='rgba(0,0,0,.10)';g.fillRect(52,0,40,h);g.fillRect(164,0,40,h);g.fillStyle='#e9e6dc';g.fillRect(8,0,7,h);g.fillRect(w-15,0,7,h);for(let y=0;y<h;y+=128)g.fillRect(w/2-4,y,8,72)});
 TEX.soft=ctex(64,64,(g)=>{const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)});
 TEX.cloud=ctex(256,128,(g,w,h)=>{for(let i=0;i<26;i++){const x=40+Math.random()*176,y=50+Math.random()*40,r=18+Math.random()*30;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,248,238,.9)');gr.addColorStop(1,'rgba(255,240,225,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}});
 TEX.corr=ctex(256,128,(g,w,h)=>{g.fillStyle='#b9bcbd';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=8){g.fillStyle='rgba(0,0,0,.13)';g.fillRect(x,0,3,h);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x+4,0,2,h)}g.fillStyle='rgba(90,60,30,.08)';g.fillRect(0,h-16,w,16)},true);
@@ -416,7 +426,7 @@ function stPlan(sabit){const avoid=[];if(RG().village){let best=-1,bi=300;for(le
  const egim=i=>Math.abs(RY[Math.min(NS-1,i+25)]-RY[Math.max(0,i-25)])+Math.abs(RY[Math.min(NS-1,i+12)]-2*RY[i]+RY[Math.max(0,i-12)])*4;const free=(i,m)=>avoid.every(a=>Math.abs(a-i)>m)&&!otoyolda(i,m+40)&&i>70&&i<NS-70;/* tesis ve kantar düzce yerde: önce 1,5 m'den az eğimli ilk yer, yoksa aralıktaki en düz yer */const pick=(f,m)=>{const c=Math.round(NS*f),W=Math.max(160,Math.round(NS*.12));let en=null;for(let k=0;k<W;k+=6)for(const q of[c+k,c-k]){if(!free(q,m))continue;const e=egim(q);if(e<1.5)return q;if(!en||e<en[1])en=[q,e]}return en?en[0]:c};
  /* bölge tesisin yerini seçebilir (dağ yolunda yamaç dik: tesis düz kıyı yoluna) */const ri=sabit?sabit.ri:pick(RG().molaF||.5,48);avoid.push(ri);const ki=sabit?sabit.ki:pick(RG().kantarF||.22,36);PLAN={ri,ki};PADS=[];
  const pm=sideAt(ri,26);PADS.push({x:pm.x,z:pm.z,y:RY[ri]+.02,r0:36,r1:56});const pk=sideAt(ki,10.5);PADS.push({x:pk.x,z:pk.z,y:RY[ki]+.02,r0:17,r1:30})}
-function groundTex(){if(!TEX.ground){TEX.ground=ctex(256,256,(g,w,h)=>{g.fillStyle='#e9e9e4';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const x=Math.random()*w,y=Math.random()*h,l=150+Math.random()*105|0;g.fillStyle=`rgba(${l},${l},${l-12},${.25+Math.random()*.35})`;g.fillRect(x,y,1+Math.random()*2,1+Math.random()*2)}g.lineWidth=1;for(let i=0;i<900;i++){const x=Math.random()*w,y=Math.random()*h,l=Math.random()<.5?205:255;g.strokeStyle=`rgba(${l},${l},${l-20},.35)`;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*3,y-3-Math.random()*5);g.stroke()}for(let i=0;i<40;i++){const x=Math.random()*w,y=Math.random()*h,r=6+Math.random()*16;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(160,150,130,.28)');gr.addColorStop(1,'rgba(160,150,130,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}},true);TEX.ground.anisotropy=8}}
+function groundTex(){if(!TEX.ground){TEX.ground=ctex(256,256,(g,w,h)=>{g.fillStyle='#e9e9e4';g.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const x=Math.random()*w,y=Math.random()*h,l=150+Math.random()*105|0;g.fillStyle=`rgba(${l},${l},${l-12},${.25+Math.random()*.35})`;g.fillRect(x,y,1+Math.random()*2,1+Math.random()*2)}g.lineWidth=1;for(let i=0;i<900;i++){const x=Math.random()*w,y=Math.random()*h,l=Math.random()<.5?205:255;g.strokeStyle=`rgba(${l},${l},${l-20},.35)`;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*3,y-3-Math.random()*5);g.stroke()}for(let i=0;i<40;i++){const x=Math.random()*w,y=Math.random()*h,r=6+Math.random()*16;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(160,150,130,.28)');gr.addColorStop(1,'rgba(160,150,130,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}},true);TEX.ground.anisotropy=8;fotoDoku('doku/zemin.jpg',TEX.ground,(g,w,h,im)=>g.drawImage(im,0,0,w,h))}}
 /* Düşey kıvrım (Emre'nin Zemin kuralı, 28 Kasım 2026): yolun her tepe ve çukuru en az DIKEY_R yarıçaplı yaydır (otoyol K değeri mantığı:
  eğim değişimi metre başına en çok 1/DIKEY_R). Eskiden eğim sınırı (EGIM) dikliği kesip köşe bırakıyor, liman ve saha düzlemesi yolu kısa mesafede
  kırıyordu; uzun dorse (kanatta 56 m dingil arası, 17 m arka çıkıntı) tepede ortasından, çukurda arkasından yola giriyordu.
@@ -599,19 +609,32 @@ function worker(par,x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.
  addBox(.22,.85,.22,dk,-.13,.43,0,g);addBox(.22,.85,.22,dk,.13,.43,0,g);addBox(.55,.7,.32,vest,0,1.2,0,g);addBox(.6,.08,.34,P('#e8f0a0'),0,1.1,0,g);addBox(.16,.62,.16,vest,-.36,1.2,0,g);addBox(.16,.62,.16,vest,.36,1.2,0,g);
  addCyl(.15,.15,.26,10,sk,0,1.7,0,g);addCyl(.19,.21,.12,12,MAT.yellow,0,1.86,0,g);return g}
 function coneAt(par,x,y,z){addCyl(.05,.25,.75,10,P('#ff6a13'),x,y+.38,z,par);addCyl(.12,.17,.12,10,MAT.white,x,y+.45,z,par)}
+/* Liman kulübesi Blender modeli (araclar/kulube/kulube.py → www/model/kulube.glb; kalite taraması 15 Ara 2026): sandviç panel, alüminyum doğrama,
+   yola bakan kapı ve geniş cam, renkli saçak, klima, lamba, çarpma direkleri. Model gelince eski kutular gizlenir; gelmezse kutular kalır. */
+/* Yalnız örnekli ağlardan (InstancedMesh) oluşan grup bütün olarak ölçülmez, taşınmaz: Box3.setFromObject örneklerin yerini değil, ham geometriyi dünya
+   merkezinde görür. Blender bina modeli (~15 m) gelince Çanakkale'de bütün bir kasaba parçası 10 m yola kaydırılıyordu (kenar denetimi, 16 Ara 2026).
+   Örnekler kendi kurallarıyla tek tek sınanır (kenar serbestliği, katı dünya). */
+window.yalnizOrnek=g=>!!(g&&g.isGroup&&g.children.length&&g.children.every(c=>c.isInstancedMesh));
+function kulubeTak(par,x,sx,sy,sz,renk,eski){const tak=()=>{if(!par.parent&&par!==scene)return;const m=window.KULUBE_GLB.clone(true);
+  m.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;if(o.material&&o.material.name==='boya'){o.material=o.material.clone();o.material.color.set(renk)}});
+  m.position.set(x,0,0);m.scale.set(sx/2.6,sy/2.8,sz/2.6);par.add(m);for(const b of eski)if(b.parent)b.parent.remove(b)};/* eski kutular sahneden çıkar: gizlemek yetmiyordu, kamera örtüsü (ortuGuncelle) onları yeniden görünür yapıyordu (ChatGPT incelemesi, PR #13) */
+ if(window.KULUBE_GLB)tak();else(window.KULUBE_BEKLE=window.KULUBE_BEKLE||[]).push(tak)}
+try{if(THREE.GLTFLoader)new THREE.GLTFLoader().load('model/kulube.glb?v=1',gl=>{window.KULUBE_GLB=gl.scene;const b=window.KULUBE_BEKLE||[];window.KULUBE_BEKLE=[];for(const f of b)try{f()}catch(e){}
+   /* model bölge kurulduktan sonra geldiyse katı dünya ve kamera örtüsü yeniden kurulur: yeni gövde (çarpma direkleri dahil) katı sayılsın, eski kutu listeden düşsün */
+   if(b.length&&window._katiN!==undefined){/* önce kamera örtüsü sıfırlanır (saydamlaşmış yapı asıl malzemesine döner), sonra katı dünya: yoksa o an %22 saydam yapı katı listeden düşüyordu (ChatGPT incelemesi, PR #18) */try{window.ORTU_KUR&&ORTU_KUR()}catch(e){}try{window._katiN=katiDunyaKur()}catch(e){}}},undefined,()=>{window.KULUBE_BEKLE=[]})}catch(e){}
 function buildPortOps(){const g=new THREE.Group();scene.add(g);
  // Gümrük muayene kanopisi (yolun üstünde) ve kulübe
  let s0=0,sd=1e9;for(let i=0;i<80;i++){const d=Math.hypot(RS[i].x,RS[i].z-2);if(d<sd){sd=d;s0=i}}const fw=Math.hypot(RS[s0+3].x,RS[s0+3].z-2)>Math.hypot(RS[Math.max(0,s0-3)].x,RS[Math.max(0,s0-3)].z-2)?1:1;let ci=s0+4;for(let i=s0;i<s0+60;i++)if(Math.hypot(RS[i].x,RS[i].z-2)>24){ci=i;break}
  const cp=sideAt(ci,0),cy=getH(cp.x,cp.z);const can=new THREE.Group();can.userData.yolYapisi=1;can.position.set(cp.x,cy,cp.z);can.rotation.y=cp.ang;g.add(can);
  for(const s of[-1,1])for(const z of[-4,4])addBox(.5,9.2,.5,MAT.steel,s*7,4.6,z,can);can.roof=[addBox(15,.7,10,P('#e9ecef',{shininess:30,transparent:true}),0,9.4,0,can),addBox(15.2,.25,10.2,P('#1f5aa6',{transparent:true}),0,9.85,0,can)];
  const gs=new THREE.Mesh(new THREE.PlaneGeometry(9,1.3),new THREE.MeshBasicMaterial({map:ctex(512,74,(q,w,h)=>{q.fillStyle='#1f5aa6';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='800 50px "Barlow Condensed",sans-serif';q.textAlign='center';q.fillText(L==='tr'?'GÜMRÜK MUAYENE':'CUSTOMS INSPECTION',w/2,56)}),side:THREE.DoubleSide}));gs.position.set(0,8.55,-5.06);gs.rotation.y=Math.PI;can.add(gs);
- addBox(3,3,3.4,P('#dfe3e6'),9.2,1.5,0,can);addBox(3.2,.3,3.6,P('#1f5aa6'),9.2,3.15,0,can);addBox(2.2,1,.1,MAT.glass,9.2,1.9,-1.72,can);
+ kulubeTak(can,9.2,3,3,3.4,'#1f5aa6',[addBox(3,3,3.4,P('#dfe3e6'),9.2,1.5,0,can),addBox(3.2,.3,3.6,P('#1f5aa6'),9.2,3.15,0,can),addBox(2.2,1,.1,MAT.glass,9.2,1.9,-1.72,can)]);
  const off=worker(can,5.2,0,-Math.PI/2);obsC(sideAt(ci,9.2).x,sideAt(ci,9.2).z,2.4);
  PORTOPS.ci=ci;PORTOPS.off=off;PORTOPS.can=can;
  // Liman çıkış kapısı: bariyer + kulübe
  let gi=ci+8;for(let i=ci+4;i<ci+120;i++)if(Math.hypot(RS[i].x,RS[i].z-2)>52){gi=i;break}PORTOPS.s0=s0;
  const gp=sideAt(gi,0),gy=getH(gp.x,gp.z);const gate=new THREE.Group();gate.userData.yolYapisi=1;/* yolun üstüne bilerek kurulan yapı: zarf temizliği itmez (bariyer kolu yola değil kenara gidiyordu) */gate.position.set(gp.x,gy,gp.z);gate.rotation.y=gp.ang;g.add(gate);
- addBox(2.6,2.8,2.6,P('#dfe3e6'),6.6,1.4,0,gate);addBox(2.8,.3,2.8,P('#c0392b'),6.6,2.95,0,gate);addBox(.6,1.1,.6,MAT.dark2,5,.55,0,gate);
+ kulubeTak(gate,6.6,2.6,2.8,2.6,'#c0392b',[addBox(2.6,2.8,2.6,P('#dfe3e6'),6.6,1.4,0,gate),addBox(2.8,.3,2.8,P('#c0392b'),6.6,2.95,0,gate)]);addBox(.6,1.1,.6,MAT.dark2,5,.55,0,gate);
  const arm=new THREE.Group();arm.userData.gecirgen=1;arm.position.set(5,1.05,0);gate.add(arm);for(let k=0;k<9;k++)addBox(1.1,.16,.16,k%2?MAT.white:P('#d32f2a'),-.55-k*1.1,0,0,arm);
  const gt=new THREE.Mesh(new THREE.PlaneGeometry(4.2,.9),new THREE.MeshBasicMaterial({map:ctex(256,56,(q,w,h)=>{q.fillStyle='#c0392b';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.font='800 36px "Barlow Condensed",sans-serif';q.textAlign='center';q.fillText(L==='tr'?'LİMAN ÇIKIŞ':'PORT EXIT',w/2,41)}),side:THREE.DoubleSide}));gt.position.set(7.4,3.7,0);gate.add(gt);
  worker(gate,4.4,1.6,Math.PI);obsC(sideAt(gi,6.6).x,sideAt(gi,6.6).z,2);
@@ -639,7 +662,7 @@ function buildAktarma(){if(!VZ)return;const ai=Math.max(60,VZ.v0-48);const p=sid
 function buildDuzenleme(){const f=DUZ_REG[REG];if(f==null){PORTOPS.dz=null;return}let i=Math.round(NS*f);if(otoyolda(i,80))i=AKT.b+120;if(VZ&&Math.abs(i-VZ.v0)<40)i=VZ.v0-90;
  // en keskin viraj (yakın çevrede)
  let best=i,bk=0;for(let k=i-30;k<=i+30;k++){const a=sideAt(k-6,0).ang,b=sideAt(k+6,0).ang;const d=Math.abs(angDiff(a,b));if(d>bk){bk=d;best=k}}i=best;
- const g=new THREE.Group();scene.add(g);for(let k=-10;k<=10;k+=2){const s=sideAt(i+k,-8.2),y=getH(s.x,s.z);coneAt(g,s.x,y,s.z)}
+ const g=new THREE.Group();g.userData.kenarSabit=1;/* özel yük için bilerek kurulan geçici yol düzenlemesi (koni, işçi, levha): kenar serbestliği taşımaz, yol zarfı yine sınar */scene.add(g);for(let k=-10;k<=10;k+=2){const s=sideAt(i+k,-8.2),y=getH(s.x,s.z);coneAt(g,s.x,y,s.z)}
  for(const k of[-4,3]){const s=sideAt(i+k,-10.5);const w=worker(g,s.x,s.z,s.ang);w.position.y=getH(s.x,s.z)}
  const s=sideAt(i-16,7.5),y=getH(s.x,s.z);const sg=new THREE.Group();sg.position.set(s.x,y,s.z);sg.rotation.y=s.ang+Math.PI;g.add(sg);addBox(.15,3.4,.15,MAT.steel,-2.2,1.7,0,sg);addBox(.15,3.4,.15,MAT.steel,2.2,1.7,0,sg);
  const m=new THREE.Mesh(new THREE.PlaneGeometry(5,1.5),new THREE.MeshBasicMaterial({map:ctex(320,96,(q,w,h)=>{q.fillStyle='#f2c230';q.fillRect(0,0,w,h);q.strokeStyle='#111';q.lineWidth=6;q.strokeRect(3,3,w-6,h-6);q.fillStyle='#111';q.textAlign='center';q.font='800 34px "Barlow Condensed",sans-serif';q.fillText(L==='tr'?'GEÇİCİ YOL DÜZENLEMESİ':'TEMPORARY ROAD WORKS',w/2,42);q.font='600 26px "Barlow Condensed",sans-serif';q.fillText(L==='tr'?'Özel yük geçişi':'Abnormal load route',w/2,76)}),side:THREE.DoubleSide}));m.position.set(0,3.2,0);sg.add(m);
@@ -731,7 +754,18 @@ function buildMola(){const ri=PLAN.ri||Math.round(NS*.5);const pd=PADS[0];const 
  for(const z of[13,17])for(const x of[-9,-5]){addCyl(.6,.6,.08,12,P('#7a5a3a'),x,.85,z,g);addCyl(.06,.06,.85,6,MAT.dark,x,.42,z,g)}addBox(9,.12,8,P('#c8423a'),-7,3.1,15,g);for(const x of[-11,-3])for(const z of[11.5,18.5])addCyl(.06,.06,3.1,6,MAT.steel,x,1.55,z,g);
  worker(g,-6,-10,0.4);worker(g,10.4,-6,1.5);
  // park etmiş tırlar
- for(const z of[8,13.2]){const pt=new THREE.Group();pt.position.set(-11,0,z);pt.rotation.y=Math.PI/2;g.add(pt);rbox(2.4,2.6,2.2,.2,P(z>10?'#2f62b3':'#e9e9e6',{shininess:60}),0,2.2,-5.2,pt);addBox(2.5,1.2,12,P('#7c8288'),0,1.6,1.8,pt);rbox(2.5,2.6,11.5,.1,P(z>10?'#d9dbd6':'#3d7d4a',{shininess:30}),0,3.4,2,pt);for(const zz of[-5.2,0,4,5.4])for(const s of[-1,1]){const w=addCyl(.5,.5,.35,12,MAT.tyre,s*1.05,.5,zz,pt);w.rotation.z=Math.PI/2}}
+ for(const z of[8,13.2]){const pt=new THREE.Group();pt.position.set(-11,0,z);pt.rotation.y=Math.PI/2;g.add(pt);const TM=window.TRAFIK_TIR;/* çekici: oyuncunun tırıyla aynı Blender modeli (G137); yoksa eski kutu kabin */
+  if(TM){const m=TM.clone(true);m.position.z=.6;m.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;if(o.material&&o.material.name==='boya'){o.material=o.material.clone();o.material.color.set(z>10?'#2f62b3':'#e9e9e6')}});pt.add(m)}
+  else rbox(2.4,2.6,2.2,.2,P(z>10?'#2f62b3':'#e9e9e6',{shininess:60}),0,2.2,-5.2,pt);
+  if(TM){/* tenteli dorse (G137): perde gibi dikey kayışlı branda, alüminyum çerçeve, şasi, ayaklar, üç dingil, arka kapı ve lambalar */
+   const bc=z>10?'#d9dbd6':'#3d7d4a',tt=ctex(512,128,(q,w,h)=>{q.fillStyle=bc;q.fillRect(0,0,w,h);for(let x=0;x<w;x+=20){const gr=q.createLinearGradient(x,0,x+20,0);gr.addColorStop(0,'rgba(0,0,0,.10)');gr.addColorStop(.5,'rgba(255,255,255,.07)');gr.addColorStop(1,'rgba(0,0,0,.12)');q.fillStyle=gr;q.fillRect(x,0,20,h)}
+    q.fillStyle='rgba(30,30,30,.55)';for(let x=10;x<w;x+=42)q.fillRect(x,0,3,h);q.fillStyle='rgba(0,0,0,.18)';q.fillRect(0,h-10,w,10)});tt.wrapS=THREE.RepeatWrapping;
+   const yan=P('#ffffff',{map:tt,shininess:18}),al=P('#b9bdc0',{shininess:70});const bd=new THREE.Mesh(new THREE.BoxGeometry(2.48,2.7,10.4),[yan,yan,P(bc,{shininess:20}),al,al,al]);bd.position.set(0,3.0,3.6);bd.castShadow=true;pt.add(bd);
+   addBox(2.52,.12,10.5,al,0,4.4,3.6,pt);addBox(2.52,.18,10.5,al,0,1.62,3.6,pt);addBox(1.0,.3,10.2,MAT.dark2,0,1.35,3.6,pt);
+   for(const s of[-1,1]){addBox(.1,.9,.1,MAT.dark2,s*.8,.9,.5,pt);addBox(.25,.06,.4,MAT.dark2,s*.8,.45,.5,pt);addBox(.04,.8,4.2,MAT.dark2,s*1.15,1.0,4.5,pt)}
+   for(const zz of[5.9,7.2,8.5])for(const s of[-1,1]){const w=addCyl(.5,.5,.35,14,MAT.tyre,s*1.02,.5,zz,pt);w.rotation.z=Math.PI/2;const j=addCyl(.3,.3,.36,12,MAT.steel,s*1.03,.5,zz,pt);j.rotation.z=Math.PI/2}
+   addBox(2.4,.5,.06,MAT.dark2,0,1.2,8.85,pt);for(const s of[-1,1])addBox(.36,.14,.05,P('#c0221c',{emissive:0x400000}),s*.9,1.25,8.9,pt);addBox(.04,2.6,.06,MAT.dark2,0,3.0,8.82,pt)}
+  else{addBox(2.5,1.2,12,P('#7c8288'),0,1.6,1.8,pt);rbox(2.5,2.6,11.5,.1,P(z>10?'#d9dbd6':'#3d7d4a',{shininess:30}),0,3.4,2,pt);for(const zz of[-5.2,0,4,5.4])for(const s of[-1,1]){const w=addCyl(.5,.5,.35,12,MAT.tyre,s*1.05,.5,zz,pt);w.rotation.z=Math.PI/2}}}
  // yüksek fiyat direği (uzaktan görünür, gece ışıklı)
  const pl=new THREE.Group();pl.position.set(11,0,-30);g.add(pl);addBox(.7,13,.7,MAT.steel,0,6.5,0,pl);
  const ptx=ctex(256,512,(q,w,hh)=>{q.fillStyle=B.c1;q.fillRect(0,0,w,hh);q.fillStyle='#fff';q.fillRect(14,170,w-28,320);q.fillStyle=B.c2;q.font='800 '+(B.ad.length>6?46:58)+'px "Barlow Condensed",sans-serif';q.textAlign='center';q.fillText(B.ad,w/2,70);q.font='700 40px "Barlow Condensed",sans-serif';q.fillText(L==='tr'?'24 SAAT':'24 H',w/2,128);
@@ -739,7 +773,7 @@ function buildMola(){const ri=PLAN.ri||Math.round(NS*.5);const pd=PADS[0];const 
  for(const s of[-1,1]){const pm=new THREE.Mesh(new THREE.PlaneGeometry(3.2,6.4),new THREE.MeshBasicMaterial({map:ptx}));pm.position.set(0,12.2,s*.36);pm.rotation.y=s>0?0:Math.PI;pl.add(pm)}addBox(3.3,6.5,.66,P(B.c3===B.c2?B.c1:B.c3),0,12.2,0,pl);
  // yol üstü yön levhaları (mavi hizmet levhası): 500 m ve 200 m önce
  const st=(m)=>ctex(256,256,(q,w,hh)=>{q.fillStyle='#1f5aa6';q.fillRect(0,0,w,hh);q.strokeStyle='#fff';q.lineWidth=8;q.strokeRect(8,8,w-16,hh-16);q.fillStyle='#fff';q.fillRect(78,46,64,100);q.fillRect(150,70,14,8);q.fillRect(160,70,8,70);q.fillStyle='#1f5aa6';q.fillRect(90,60,40,28);q.fillStyle='#fff';q.fillRect(64,146,92,14);q.font='800 50px "Barlow Condensed",sans-serif';q.textAlign='center';q.fillText(m,w/2,222)});
- const dsm=ROADLEN/(NS-1);for(const m of[500,200]){const si=Math.max(4,ri-Math.round(m/dsm)-10);const sp=sideAt(si,7.5),sy=getH(sp.x,sp.z);const sg=new THREE.Group();sg.position.set(sp.x,sy,sp.z);sg.rotation.y=sp.ang+Math.PI;scene.add(sg);addBox(.12,3.4,.12,MAT.steel,0,1.7,0,sg);const pn=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:st(m+' m'),side:THREE.DoubleSide}));pn.position.set(0,3.9,.08);sg.add(pn)}
+ const dsm=ROADLEN/(NS-1);for(const m of[500,200]){const si=Math.max(4,ri-Math.round(m/dsm)-10);const sp=sideAt(si,7.5),sy=getH(sp.x,sp.z);const sg=new THREE.Group();sg.position.set(sp.x,sy,sp.z);sg.rotation.y=sp.ang+Math.PI;scene.add(sg);const pn=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.9),new THREE.MeshBasicMaterial({map:st(m+' m'),side:THREE.DoubleSide}));pn.position.set(0,3.9,.08);sg.add(pn);if(window.levhaDirek)levhaDirek(sg,2.95,1.9,1.9,pn,false);else addBox(.12,3.4,.12,MAT.steel,0,1.7,0,sg)}
 
  PORTOPS.mola={ri,g,ring:stopRing(0xff9a1f,L==='tr'?'⛽︎ YAKIT':'⛽︎ FUEL')};ringAt(PORTOPS.mola.ring,ri,CEP.yakit)}
 // ===== YAKIT VE KANTAR (1.1) =====
@@ -752,7 +786,7 @@ const TON={nasel:90,hub:38,aktarma:56,ankraj:24,konteyner:24,kasa:12,kule:64,kan
 function lPerKm(){const t=G&&G.job?G.job.type:'donus';return t==='donus'?.32:HEAVY.includes(t)?.6:.42}
 function routeKm(){return REAL_KM[REG]||80}
 function fuelNeed(i){/* iki ayaklı seferde gişeden önce otoyolun yakıtı da hesaba girer */return Math.max(0,(NS-1-i)/(NS-1))*routeKm()*lPerKm()+(AKT&&AKT.oto&&i<AKT.a?AKT.oto.km*lPerKm():0)}
-function fuelInit(){const need=fuelNeed(0),r=hash2((G.job&&G.job.n)||7,REG.length*13);G.fuel=mode==='free'?TANK_L/2:Math.min(TANK_L,Math.round(need*(.45+r*.45)+30));G.fuelTL=0;G.fuelW=0;G.fuelOut=null;G.kantarOk=false;G.kantarF=0;G.kantarH=0;G.fuelHint=0;G.fuelT=null}
+function fuelInit(){const need=fuelNeed(0),r=hash2((G.job&&G.job.n)||7,REG.length*13);G.fuel=mode==='free'?TANK_L/2:Math.min(TANK_L,Math.round(need*(.45+r*.45)+30));G.fuelTL=0;G.fuelBas=G.fuel;G.fuelSrv=0;G.fuelW=0;G.fuelOut=null;G.kantarOk=false;G.kantarF=0;G.kantarH=0;G.fuelHint=0;G.fuelT=null}
 function stopRing(col,txt){const g=new THREE.Group();const rm=new THREE.Mesh(new THREE.RingGeometry(3.4,4.1,40),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:THREE.DoubleSide}));rm.rotation.x=-Math.PI/2;rm.position.y=.3;g.add(rm);
  const bm=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,9,10,1,true),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.35,depthWrite:false}));bm.position.y=4.8;g.add(bm);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ctex(256,96,(q,w,hh)=>{q.fillStyle='rgba(15,20,18,.82)';q.fillRect(0,0,w,hh);q.strokeStyle='#'+col.toString(16).padStart(6,'0');q.lineWidth=6;q.strokeRect(3,3,w-6,hh-6);q.fillStyle='#fff';q.font='800 52px "Barlow Condensed",sans-serif';q.textAlign='center';q.fillText(txt,w/2,66)}),depthTest:false}));sp.scale.set(5,1.9,1);sp.position.y=9.8;g.add(sp);g.visible=false;scene.add(g);return g}
@@ -770,7 +804,7 @@ function yakitLogic(dt){if(!G||!G.job||phase!=='drive'||(G.pst!=='yolda'&&G.pst!
  // tüketim: gerçek güzergâh km'si oyun yoluna oranlanır
  if(sp>.3){G.fuel=Math.max(0,G.fuel-sp*dt/ROADLEN*routeKm()*lPerKm()*(input.gas?1.15:.75))}
  const need=fuelNeed(i);const M=PORTOPS.mola;
- if(G.fuel<=0){if(G.fuelOut==null){G.fuelOut=0;toast(T('t_yakitBitti'),'#ff8a5c',3.4)}v.speed*=.96;G.fuelOut+=dt;if(G.fuelOut>4&&sp<.4){G.fuelOut=null;G.fuel=60;const c=3500+60*DIZEL_TL;G.fuelTL+=c;toast(T('t_yakitServis').replace('{tl}',fmt(c)),'#ffe08a',3.6)}return true}
+ if(G.fuel<=0){if(G.fuelOut==null){G.fuelOut=0;toast(T('t_yakitBitti'),'#ff8a5c',3.4)}v.speed*=.96;G.fuelOut+=dt;if(G.fuelOut>4&&sp<.4){G.fuelOut=null;G.fuel=60;const c=3500+60*DIZEL_TL;G.fuelTL+=c;G.fuelSrv=(G.fuelSrv||0)+3500;toast(T('t_yakitServis').replace('{tl}',fmt(c)),'#ffe08a',3.6)}return true}
  if(!G.fuelW&&G.fuel<need*1.05&&M&&i<M.ri-10){G.fuelW=1;toast(T('t_yakitAz').replace('{l}',Math.round(G.fuel)).replace('{m}',Math.round((M.ri-i)*ROADLEN/(NS-1)/10)*10),'#ffe08a',3.6);G.warnT=4}
  if(!G.fuelW2&&G.fuel<35&&G.fuel<need){G.fuelW2=1;toast(T('t_yakitRez'),'#ffb36b',3)}
  // akaryakıt pompası (dinlenme tesisi)
@@ -790,10 +824,10 @@ function yakitLogic(dt){if(!G||!G.job||phase!=='drive'||(G.pst!=='yolda'&&G.pst!
 let HAZ=false,_sigT=0,_sigD=0,_hornT=0;
 function korna(){if(!AC||SAVE.muted||_hornT>0)return;_hornT=.5;try{const t=AC.currentTime,g=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.04);g.gain.setValueAtTime(.16,t+.55);g.gain.linearRampToValueAtTime(0,t+.7);lp.connect(g);g.connect(AC.destination);for(const f of[185,233,277]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp);o.start(t);o.stop(t+.72)}}catch(e){}}
 function dortlu(){HAZ=!HAZ;$('bHaz').classList.toggle('act',HAZ);blip(HAZ?900:600,HAZ?600:900,.08)}
-function sinyalStep(dt,now){if(_hornT>0)_hornT-=dt;if(!truck||!truck.sig)return;let d=0;if(phase==='drive'&&state==='play'){const st=(input.left?-1:0)+(input.right?1:0);const sp=Math.abs(truck.v.speed);if(st&&sp<9){_sigT+=dt;if(_sigT>.35)_sigD=st}else if(!st){_sigT=Math.max(0,_sigT-dt*2);if(_sigT<=0)_sigD=0}d=_sigD}
+function sinyalStep(dt,now){if(_hornT>0)_hornT-=dt;if(!truck||!truck.sig)return;let d=0;if(phase==='drive'&&state==='play'){const st=(input.left?-1:0)+(input.right?1:0)||(input.dir!=null&&Math.abs(input.dir)>.35?(input.dir>0?-1:1):0);const sp=Math.abs(truck.v.speed);if(st&&sp<9){_sigT+=dt;if(_sigT>.35)_sigD=st}else if(!st){_sigT=Math.max(0,_sigT-dt*2);if(_sigT<=0)_sigD=0}d=_sigD}
  const on=Math.floor(now/380)%2===0;const lit=c=>c?0xffa31a:0x3a2606;const Lf=HAZ||d<0,Rf=HAZ||d>0;
  for(const m of truck.sig.L)m.material.color.setHex(lit(Lf&&on));for(const m of truck.sig.R)m.material.color.setHex(lit(Rf&&on));const b=trailer&&trailer.bog;if(b){for(const m of b.sigL||[])m.material.color.setHex(lit(Lf&&on));for(const m of b.sigR||[])m.material.color.setHex(lit(Rf&&on))}
- if((Lf||Rf)&&AC&&!SAVE.muted&&state==='play'){const k=Math.floor(now/380);if(k!==sinyalStep._k){sinyalStep._k=k;try{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=on?1800:1300;g.gain.setValueAtTime(.025,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.03);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.035)}catch(e){}}}}
+ if((Lf||Rf)&&AC&&!SAVE.muted&&state==='play'){const k=Math.floor(now/380);if(k!==sinyalStep._k){sinyalStep._k=k;if(window.SESTIR&&SESTIR.tik(on))return;try{const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=on?1800:1300;g.gain.setValueAtTime(.025,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.03);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.035)}catch(e){}}}}
 // Telsiz: eskortlar ileriyi okur (keskin viraj, köy, saha girişi); cızırtı + kısa anons
 function cizirti(){if(!AC||SAVE.muted)return;try{const n=AC.createBufferSource(),b=AC.createBuffer(1,Math.floor(AC.sampleRate*.22),AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=b;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=AC.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(AC.destination);n.start()}catch(e){}}
 function telsiz(s){cizirti();toast('📻 '+s,'#c9f2ff',3.4)}
@@ -834,9 +868,9 @@ function windHoldLogic(dt){// limanda, kapıdan önce: rüzgâr sınırın üst�
 // Tır (çekici): şehirlerarası iki yönlü yolda 80, köy/yerleşim 50, liman ve şantiye 30; özel izinli ağır/geniş yük 60; zincirle 40.
 const HEAVY=['kanat','nasel','kule','aktarma','hub'];
 function baseLimit(i){if(i<45||i>NS-45)return 30;if(VZ&&i>=VZ.v0-8&&i<=VZ.v1+8)return 50;return 80}
-function curLimit(){if(!G)return 80;let l=baseLimit(G.ri||0);if(HEAVY.includes(G.job.type))l=l<=50?30:50;if(G.alcak)l=Math.min(l,40);if(G.chain)l=Math.min(l,40);if(G.bl>.03)l=Math.min(l,18);return l}
+function curLimit(){if(!G)return 80;let l=baseLimit(G.ri||0);if(HEAVY.includes(G.job.type))l=l<=50?30:50;if(G.alcak)l=Math.min(l,40);if(G.chain)l=Math.min(l,40);if(G.bl>.03)l=Math.min(l,window.blHiz?Math.round(blHiz()*3.6):18);return l}
 function limTex(n){return ctex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.beginPath();g.arc(64,64,62,0,7);g.fill();g.strokeStyle='#d0141a';g.lineWidth=16;g.beginPath();g.arc(64,64,52,0,7);g.stroke();g.fillStyle='#111';g.font='800 56px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(n,64,84)})}
-function buildTrafficSigns(){CAMS.length=0;const post=(i,off,mat,w,h,y)=>{const p=sideAt(i,off);const g=new THREE.Group();g.position.set(p.x,getH(p.x,p.z),p.z);g.rotation.y=p.ang+Math.PI;scene.add(g);addBox(.12,y,.12,MAT.steel,0,y/2,0,g);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.y=y+h/2-.1;g.add(m);obsC(p.x,p.z,.5);return g};
+function buildTrafficSigns(){CAMS.length=0;const post=(i,off,mat,w,h,y)=>{const p=sideAt(i,off);const g=new THREE.Group();g.position.set(p.x,getH(p.x,p.z),p.z);g.rotation.y=p.ang+Math.PI;scene.add(g);const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.y=y+h/2-.1;/* yol kenarı model seti: galvaniz boru direk, levha arkası sac (js/yolkenari.js) */if(window.levhaDirek){m.position.z=.02;g.add(m);levhaDirek(g,y-.1,w,h,m,!!mat.transparent)}else{addBox(.12,y,.12,MAT.steel,0,y/2,0,g);g.add(m)}obsC(p.x,p.z,.5);return g};
  let prev=null;for(let i=2;i<NS-2;i++){const l=baseLimit(i);if(l!==prev){if(prev!==null||i<5){const n=l;post(Math.max(3,i),6.4,new THREE.MeshBasicMaterial({map:limTex(n),transparent:true,side:THREE.DoubleSide}),1.2,1.2,2.4)}prev=l}}
  // EDS (elektronik denetleme) kameraları: tabela + direk
  /* firketeli dağ yolunda (bölge edsDuz) EDS kamerası düz kesime alınır: firketede direk, kanadın savrulduğu yere düşer; ±400 örnek içinde en düz yer */const duzluk=i=>{let k=0;for(let q=-40;q<=40;q+=8){const a=RS[Math.max(0,i+q-12)],b=RS[Math.max(0,Math.min(NS-1,i+q))],c=RS[Math.min(NS-1,i+q+12)];k=Math.max(k,Math.abs(angDiff(Math.atan2(c.x-b.x,c.z-b.z),Math.atan2(b.x-a.x,b.z-a.z))))}return k};
@@ -873,8 +907,26 @@ function titre(g){try{if(window.Titresim){g>1?Titresim.agir():Titresim.orta()}el
 let HMK=null;function hitMark(c){if(!HMK){const t=ctex(128,128,(q,w,h)=>{q.fillStyle='#e0262b';q.beginPath();q.arc(64,64,58,0,7);q.fill();q.strokeStyle='#fff';q.lineWidth=8;q.stroke();q.fillStyle='#fff';q.font='900 86px sans-serif';q.textAlign='center';q.fillText('!',64,94)});HMK=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,sizeAttenuation:false}));HMK.scale.set(.07,.07,1);HMK.renderOrder=999;scene.add(HMK)}
  if(HMK.parent!==scene)scene.add(HMK);HMK.visible=!!c;if(c){HMK.userData.c=c}}
 function roadF(v){const i=roadIdx(v);const j=i<NS-1?i+1:i-1;const ax=RS[i].x,az=RS[i].z,bx=RS[j].x-ax,bz=RS[j].z-az;let t=((v.x-ax)*bx+(v.z-az)*bz)/(bx*bx+bz*bz||1);if(t<0&&i>0){const k=i-1,cx=RS[k].x-ax,cz=RS[k].z-az;const u=((v.x-ax)*cx+(v.z-az)*cz)/(cx*cx+cz*cz||1);return i-clamp(u,0,1)}return i+(j>i?1:-1)*clamp(t,0,1)}
-function onRoad(o,fi,off,dirS,dt){fi=clamp(fi,1,NS-2);if(o.fi===undefined||Math.abs(o.fi-fi)>8){o.fi=fi;o._y=o._eg=undefined}else o.fi+=(fi-o.fi)*Math.min(1,dt*8);
- /* akıcı: eğri üstünde konum, teğetten yön; kayma (şerit/park) da yumuşak değişir */o.of=(o.of===undefined||Math.abs(o.of-off)>12)?off:o.of+clamp(off-o.of,-3*dt,3*dt);const h=yolAracKoy(o,o.fi,o.of,dirS,dt,4.8);o.hh=h;o.g.rotation.x=o._eg||0}
+/* refakat araçları (eskort, polis) yolda gerçek araç gibi yürür (Emre, 16 Aralık 2026: "kaya kaya yola çıkıyor, tekerin üstünden giderek çıkmalı").
+   Yana geçiş yalnız ileri giderken olur: yanal yol ≤ ileri yol × tan(28°); gövde gidiş yönüne döner, ön tekerler kırılır, tekerler gidilen yola göre döner.
+   Durmuşken yana geçmesi gerekirse (sefer başında banketten çıkış, sonunda bankete çekiliş) kendisi ≈2,5 m/s ilerleyerek manevra yapar (o.ek, en çok 14 m). Denetim: eskort-denetimi.py. */
+function onRoad(o,fi,off,dirS,dt){fi=clamp(fi,1,NS-2);const ds=ROADLEN/(NS-1),TAN=.53;
+ if(o.fi===undefined||Math.abs(o.fi-fi)>8){o.fi=fi;o.ek=0;o.of=undefined;o.yaw=0;o.vl=0;o.hp=undefined;o._y=o._eg=undefined}
+ const f0=o.fi;o.fi+=(fi-o.fi)*Math.min(1,dt*8);let ileri=(o.fi-f0)*dirS*ds,lat=0;o.ek=o.ek||0;
+ if(o.of===undefined||Math.abs(o.of-off)>12)o.of=off;
+ else{const kalan=off-o.of;if(Math.abs(kalan)>.005){const gerek=Math.min(Math.abs(kalan),(.25+.9*Math.abs(kalan))*dt,3*dt);let izin=Math.max(0,ileri)*TAN;
+  if(izin<gerek&&o.ek<14){const ek=Math.min((gerek-izin)/TAN,2.5*dt,14-o.ek);o.ek+=ek;ileri+=ek;izin=Math.max(0,ileri)*TAN}
+  /* yanal hız birden değil yavaşça artar (direksiyon kırılırken): ≤1,4 m/s² */const ist=Math.sign(kalan)*Math.min(izin,gerek)/dt;o.vl=(o.vl||0)+clamp(ist-(o.vl||0),-1.4*dt,1.4*dt);if(Math.abs(o.vl*dt)>Math.abs(kalan)||o.vl*kalan<0)o.vl=ist;
+  lat=clamp(o.vl*dt,-Math.min(izin,gerek),Math.min(izin,gerek));o.of+=lat}
+  else{o.vl=0;if(ileri>0&&o.ek>0){const em=Math.min(o.ek,ileri*.4);o.ek-=em;ileri-=em}}}
+ const fe=clamp(o.fi+dirS*o.ek/ds,1,NS-2);
+ /* gövde gidiş yönüne: yanal hızın ileri hıza oranı kadar döner; durunca yavaşça düzelir */
+ if(ileri>1e-4){const hedef=clamp(Math.atan2(lat,ileri),-.5,.5);o.yaw+=(hedef-o.yaw)*Math.min(1,dt*14)}else o.yaw*=1-Math.min(1,dt*1.5);
+ const h=yolAracKoy(o,fe,o.of,dirS,dt,4.8)-dirS*o.yaw;o.g.rotation.y=h;o.hh=h;o.g.rotation.x=o._eg||0;
+ /* tekerler: gidilen yol kadar döner; öndekiler dönüş hızına göre kırılır */
+ const yol=Math.max(0,ileri);let dh=o.hp===undefined?0:h-o.hp;dh=Math.atan2(Math.sin(dh),Math.cos(dh));o.hp=h;
+ const kir=yol>.002?clamp(dh/yol*2.7,-.55,.55):0;o.kir=(o.kir||0)+(kir-(o.kir||0))*Math.min(1,dt*8);
+ if(o.W)for(const w of o.W){w.g.rotation.x-=yol/(w.r||.36);if(w.g.position.z<0)w.g.rotation.y=o.kir}}
 /* refakat araçları raya park etmez: geçit kapalıyken yaklaşan dur çizgisinde bekler, raya çok yakın olan karşıya geçer */
 function gecitKis(ei,sgn,ds){const gr=window.GECIT?GECIT():null;if(gr===null)return ei;const dm=(ei-gr)*sgn*ds;if(dm>=8||dm<=-9*ds)return ei;return dm>-12?gr+sgn*8/ds:gr-sgn*9}
 function trafficStep(dt){if(!G||!TRAF.length)return;const v=truck.v;const ti=roadIdx(v);const tf=roadF(v);const ds=ROADLEN/(NS-1);
@@ -888,7 +940,10 @@ function trafficStep(dt){if(!G||!TRAF.length)return;const v=truck.v;const ti=roa
   /* karşıdan gelen araç tıra yol verir (Emre, 1.3.1, 6 Ara 2026: keskin virajda karşı araç frene basmadan dorseye çarptı, sonra yoluna devam etti).
      Tırımız her yükte dorseli uzun araçtır; virajda dorse içe ve orta çizgiye taşar. Karşı araç tırı görünce (170 m) sağa çekilir ve yavaşlar;
      ağır yükte ya da araçla tır arasında viraj varken durur, tır geçince yoluna devam eder. */
-  if(ahead>0&&ahead<170&&!c.cift&&!c.ayni){if(!c.yield){c.yield=true;c.vir=undefined}c.agir=heavy||(()=>{const st=-c.dir;for(let k=0;k<=Math.min(60,ahead/ds);k+=3){const j=clamp(Math.round(c.i)+st*k,6,NS-7);const a2=RS[j-6],b2=RS[j],d2=RS[j+6];if(Math.abs(Math.atan2((b2.x-a2.x)*(d2.z-b2.z)-(b2.z-a2.z)*(d2.x-b2.x),(b2.x-a2.x)*(d2.x-b2.x)+(b2.z-a2.z)*(d2.z-b2.z)))>.16)return true}return false})()}else if(ahead<-25){c.yield=false;c.agir=false}
+  /* Emre (8 Ara 2026): "karşıdan gelenlerin durduk yere geçmemizi beklemesi gerçekçi değil": yol vermek yalnız dorseli tırda ve sireni açık acil araçta; otomobil ve sirensiz acil aracında karşı araç kendi şeridinde yoluna devam eder */
+  const kisaArac=(window.OTO&&OTO.aktif())||(window.ACIL&&ACIL.aktif()&&!ACIL.siren());
+  if(kisaArac&&c.yield&&!c.crashT){c.yield=false;c.agir=false;c.vir=undefined}
+  if(!kisaArac&&ahead>0&&ahead<170&&!c.cift&&!c.ayni){if(!c.yield){c.yield=true;c.vir=undefined}c.agir=heavy||(()=>{const st=-c.dir;for(let k=0;k<=Math.min(60,ahead/ds);k+=3){const j=clamp(Math.round(c.i)+st*k,6,NS-7);const a2=RS[j-6],b2=RS[j],d2=RS[j+6];if(Math.abs(Math.atan2((b2.x-a2.x)*(d2.z-b2.z)-(b2.z-a2.z)*(d2.x-b2.x),(b2.x-a2.x)*(d2.x-b2.x)+(b2.z-a2.z)*(d2.z-b2.z)))>.16)return true}return false})()}else if(ahead<-25){c.yield=false;c.agir=false}
   if(c.yield&&c.vir===undefined){c.vir=0;const st=c.dir;for(let k=0;k<=24;k+=2){const j=clamp(Math.round(c.i)+st*k,6,NS-7);const a=RS[j-6],b=RS[j],d=RS[j+6];const an=Math.abs(Math.atan2((b.x-a.x)*(d.z-b.z)-(b.z-a.z)*(d.x-b.x),(b.x-a.x)*(d.x-b.x)+(b.z-a.z)*(d.z-b.z)));if(an>.16){c.vir=k<=4?2:1;break}}}
   if(!c.yield)c.vir=undefined;
   const offT=c.cift||c.ayni?c.off:c.yield?-(c.vir===2&&G.job.type==='kanat'?6.6:LANE+1.9)*sgn:-LANE*sgn;{/* araç yerinde yana kaymaz: yana çekilme hızı ileri hızla sınırlı (direksiyon, en çok hızın %30'u) ve yumuşak başlar/biter; durmuş araç sağa kaymaz */const cv=Math.max(0,c.cur===undefined?c.spd:c.cur),lm=Math.min(2.5,.3*cv);const hd=clamp((offT-c.off)*.8,-lm,lm);c.offV=c.offV||0;c.offV+=clamp(hd-c.offV,-1.2*dt,1.2*dt);c.offV=clamp(c.offV,-lm,lm);c.off+=c.offV*dt}
@@ -901,7 +956,7 @@ function trafficStep(dt){if(!G||!TRAF.length)return;const v=truck.v;const ti=roa
   const gr=window.GECIT?GECIT():null;let gStop=null;if(gr===null)c.gb=false;else{const sI=gr-c.dir*9;const rem=(sI-c.i)*c.dir*ds;const cc=c.cur===undefined?c.spd:c.cur;if(c.gb||(rem>-.5&&rem<140&&rem>cc*cc/12-1)){c.gb=true;gStop=sI}}
   /* rayda durmaz: ağır yüke yol verirken ya da frenlerken duruş yeri hemzemin geçide düşecekse araç geçidi geçip öyle durur */
   const gd=gr===null?null:(gr-c.i)*c.dir*ds,ccr=c.cur===undefined?c.spd:c.cur,rayda=gStop===null&&gd!==null&&gd<ccr*ccr/12+3&&gd>-(c.len||5)-4;
-  let target=c.izle?Math.max(0,Math.abs(v.speed)-.5):(gStop!==null||c.brake||(c.yield&&ahead>0&&(c.agir!==false||ahead<45)&&(ahead<130||c.vir===1)))?(c.yield&&!c.cift&&!c.ayni&&Math.abs(c.off-offT)>.35?Math.min(c.spd,2.5):0):(c.yield?c.spd*.45:c.spd);if(rayda&&!c.izle)target=Math.max(target,c.spd*.45);/* Kazanımlar korunur: öndeki araca (aynı yön, aynı şerit) en az 9 m + hızla orantılı ara bırakır, iki araç iç içe girmez */{let gap=1e9,lc=null;for(const o of TRAF){if(o===c||!o.on||o.dir!==c.dir||Math.abs(o.off-c.off)>2.6)continue;const g2=(o.i-c.i)*c.dir*ds-((o.len||5)+(c.len||5))/2;if(g2>-2&&g2<gap){gap=g2;lc=o}}if(lc){const oc=lc.cur===undefined?lc.spd:lc.cur;const hedefAra=4+Math.max(0,c.cur||0)*1.2;if(gap<hedefAra+25){target=Math.min(target,Math.max(0,oc+(gap-hedefAra)*.35))}if(gap<1.5){c.cur=Math.min(c.cur===undefined?0:c.cur,Math.max(0,oc-1))}}}c.cur=(c.cur===undefined?c.spd:c.cur);if(gStop!==null){const rem=(gStop-c.i)*c.dir*ds;c.cur=Math.min(c.cur,Math.sqrt(Math.max(0,12*rem)))}c.cur+=clamp(target-c.cur,-6*dt,2*dt);/* gerçek şerit uzunluğuyla: hız göstergedeki hızla aynı (dış şeritte de) */c.i+=c.dir*c.cur*dt/yolAdim(c.i,c.off);if(gStop!==null&&(c.i-gStop)*c.dir>0)c.i=gStop;
+  let target=c.izle?Math.max(0,Math.abs(v.speed)-.5):(gStop!==null||c.brake||(c.yield&&ahead>0&&(c.agir!==false||ahead<45)&&(ahead<130||c.vir===1)))?(c.yield&&!c.cift&&!c.ayni&&!c.brake&&gStop===null?/* Emre, 11 Aralık 2026: "sap gibi durmasınlar": yol veren araç durmaz, kenara çekilip yavaşça geçer (ağır yükte ve virajda daha yavaş) */Math.min(c.spd,Math.abs(c.off-offT)>.35?2.5:(c.agir?2.8:4.2)):0):(c.yield?c.spd*.45:c.spd);if(rayda&&!c.izle)target=Math.max(target,c.spd*.45);/* Kazanımlar korunur: öndeki araca (aynı yön, aynı şerit) en az 9 m + hızla orantılı ara bırakır, iki araç iç içe girmez */{let gap=1e9,lc=null;for(const o of TRAF){if(o===c||!o.on||o.dir!==c.dir||Math.abs(o.off-c.off)>2.6)continue;const g2=(o.i-c.i)*c.dir*ds-((o.len||5)+(c.len||5))/2;if(g2>-2&&g2<gap){gap=g2;lc=o}}if(lc){const oc=lc.cur===undefined?lc.spd:lc.cur;const hedefAra=4+Math.max(0,c.cur||0)*1.2;if(gap<hedefAra+25){target=Math.min(target,Math.max(0,oc+(gap-hedefAra)*.35))}if(gap<1.5){c.cur=Math.min(c.cur===undefined?0:c.cur,Math.max(0,oc-1))}}}c.cur=(c.cur===undefined?c.spd:c.cur);if(gStop!==null){const rem=(gStop-c.i)*c.dir*ds;c.cur=Math.min(c.cur,Math.sqrt(Math.max(0,12*rem)))}c.cur+=clamp(target-c.cur,-6*dt,2*dt);/* gerçek şerit uzunluğuyla: hız göstergedeki hızla aynı (dış şeritte de) */c.i+=c.dir*c.cur*dt/yolAdim(c.i,c.off);if(gStop!==null&&(c.i-gStop)*c.dir>0)c.i=gStop;
   if(c.i<40||c.i>NS-40||(c.ayni?ahead<-220||ahead>420:ahead<-60)){c.on=false;c.g.visible=false;continue}
   const h=yolAracKoy(c,c.i,c.off,c.dir,dt,c.len);const x=c.g.position.x,z=c.g.position.z;if(window.vehAnim)vehAnim(c,dt,h);c.g.rotation.x+=c._eg||0;for(const w of c.W)w.g.rotation.x-=c.cur/0.4*dt;
   // çarpışma: çekici ya da dorse/yük
@@ -909,9 +964,9 @@ function trafficStep(dt){if(!G||!TRAF.length)return;const v=truck.v;const ti=roa
   let hitTr=false;if(!hitCab&&!c.hit){const kan=G.job.type==='kanat'&&CARGO.kanat.visible;const M=kan?(CARGO.kanat.updateMatrixWorld(true),CARGO.kanat.matrixWorld):(trailer.g.updateMatrixWorld(),trailer.g.matrixWorld);const zs=kan?(G.job.kl80?[6,14,24,34,44,54,62,70,78]:[6,14,24,34,44,54,62,70]):G.job.type==='kule'?[3,8,13,18,22]:[3,7,11];const ch=c.type==='otobus'?3.6:c.type==='tir'?4:c.type==='traktor'?2.9:2.3;for(const zz of zs){_v.set(0,kan?-1:0,zz).applyMatrix4(M);if(_v.y>getH(_v.x,_v.z)+ch+.4)continue;const rr=kan?(zz<16?1.7:zz<40?1.1:.6):1.4;if(Math.hypot(x-_v.x,z-_v.z)<c.wid/2+rr){hitTr=true;break}}}
   if(hitCab||hitTr){c.crashT=3;c.hit=1;c.cur=0;c.yield=true;hitMark(c);titre(2);const imp=Math.abs(v.speed)+c.spd*.5;v.speed*=-.15;if(mode==='career'){G.dmg=Math.min(100,G.dmg+6+imp*.6);G.fines=(G.fines||0)+(hitCab?4000:0);G.tickets=(G.tickets||0)+(hitCab?1:0)}toast(T(hitCab?'t_crashCar':'t_sweep').replace('{v}',T('vn_'+c.type)).replace('{w}',T(((x-v.x)*Math.cos(v.h)-(z-v.z)*Math.sin(v.h))<0?'w_sol':'w_sag')),'#ff8a7f',3.2);G.warnT=3;blip(120,60,.4)}}
  if(HMK&&HMK.visible&&HMK.userData.c){const P=HMK.userData.c.g.position;HMK.position.set(P.x,P.y+3.6,P.z);HMK.material.opacity=Math.sin(G.t*12)>0?1:.35}
- if(ESC){const on=HEAVY.includes(G.job.type);ESC.g.visible=on;if(on){const raw=tf+sgn*26,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(ESC,ei,(park?9:LANE)*sgn,sgn,dt);for(const w of ESC.W)w.g.rotation.x-=(park?0:v.speed)/.38*dt;const bl=Math.sin(G.t*9)>0;ESC.beac[0].visible=bl;ESC.beac[1].visible=!bl}}
- if(ESC2){const on=['kanat','kule'].includes(G.job.type);ESC2.g.visible=on;if(on){const back=Math.ceil(((G.job.type==='kanat'?20+trailer.ext:22)+14)/ds);const raw=tf-sgn*back,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(ESC2,ei,(park?9:LANE)*sgn,sgn,dt);for(const w of ESC2.W)w.g.rotation.x-=(park?0:v.speed)/.38*dt;const bl=Math.sin(G.t*9+1)>0;ESC2.beac[0].visible=bl;ESC2.beac[1].visible=!bl}}
- if(POL){const kind=mode==='career'?G.job.refakat:null;POL.g.visible=!!kind&&phase==='drive'&&(G.pst==='yolda'||G.pst==='serbest');if(POL.g.visible){if(POL.kind!==kind)polKur(kind);const raw=tf+sgn*50,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(POL,ei,(park?9:LANE)*sgn,sgn,dt);for(const w of POL.W)w.g.rotation.x-=(park?0:v.speed)/.33*dt;const f=Math.floor(G.t*7)%2;POL.lb[0].visible=!!f;POL.lb[1].visible=!f}}
+ if(ESC){const on=HEAVY.includes(G.job.type);ESC.g.visible=on;if(on){const raw=tf+sgn*26,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(ESC,ei,(park?9:LANE)*sgn,sgn,dt);const bl=Math.sin(G.t*9)>0;ESC.beac[0].visible=bl;ESC.beac[1].visible=!bl}}
+ if(ESC2){const on=['kanat','kule'].includes(G.job.type);ESC2.g.visible=on;if(on){const back=Math.ceil(((G.job.type==='kanat'?20+trailer.ext:22)+14)/ds);const raw=tf-sgn*back,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(ESC2,ei,(park?9:LANE)*sgn,sgn,dt);const bl=Math.sin(G.t*9+1)>0;ESC2.beac[0].visible=bl;ESC2.beac[1].visible=!bl}}
+ if(POL){const kind=mode==='career'?G.job.refakat:null;POL.g.visible=!!kind&&phase==='drive'&&(G.pst==='yolda'||G.pst==='serbest');if(POL.g.visible){if(POL.kind!==kind)polKur(kind);const raw=tf+sgn*50,ei0=clamp(raw,46,NS-46);const park=raw!==ei0;const ei=park?ei0:gecitKis(ei0,sgn,ds);onRoad(POL,ei,(park?9:LANE)*sgn,sgn,dt);const f=Math.floor(G.t*7)%2;POL.lb[0].visible=!!f;POL.lb[1].visible=!f}}
  // sağ şerit kuralı (geniş yük virajda yolu kullanabilir)
  const wrong=tOff*sgn< -0.6;if(wrong&&Math.abs(v.speed)>3&&!HEAVY.includes(G.job.type)){G.leftT=(G.leftT||0)+dt;if(G.leftT>4&&G.warnT<=0){toast(T('t_keepRight'),'#ffe08a',2);G.warnT=3;G.leftT=0}}else G.leftT=0}
 function trafficRules(dt){if(!G)return;const v=truck.v,kmh=Math.abs(v.speed)*3.6;const i=roadIdx(v);const lim=curLimit();
@@ -1043,6 +1098,10 @@ function buildPort(){forkParkCiz();
  if(window.GEMI)GEMI.kur();
  // mobil liman vinci (rüzgâr türbini parçaları gemiden böyle indirilir): portal yok, yük kaldırılır, vinç döner, dorseye indirilir
  {const cm=P('#c7362b',{shininess:50}),cd=P('#8f241c',{shininess:30});const LV=vincYap(scene,cm,cd,64);LV.cg.position.set(-70.5,YARD_Y,-40);LV.cg.rotation.y=0;LV.bm.rotation.z=.5;obsC(-70.5,-40,5);PORTOPS.lv=LV;sahaVincHal(LV)}
+ // liman sahası beton döşeme (G136, 12 Ara 2026): Poly Haven CC0 beton taraması, 6 m'de bir derz; arazinin üstünde, yolun altında (polygonOffset)
+ {const tx=new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=c.height=8;const q=c.getContext('2d');q.fillStyle='#777774';q.fillRect(0,0,8,8);return c})());tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(124/6,100/6);tx.anisotropy=8;
+  fotoDoku('doku/beton.jpg',tx,(q,w,h,im)=>{const k=q.canvas;k.width=k.height=512;k.getContext('2d').drawImage(im,0,0,512,512)});
+  const bm=new THREE.Mesh(new THREE.PlaneGeometry(124,100),new THREE.MeshLambertMaterial({map:tx,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2}));bm.rotation.x=-Math.PI/2;bm.position.set(-5,YARD_Y+.01,5);bm.receiveShadow=true;bm.userData.zemin=1;bm.userData.gecirgen=1;scene.add(bm)}
  // depot teslim alanı işareti (dönüş seferleri)
  const pad=new THREE.Mesh(new THREE.PlaneGeometry(14,18),new THREE.MeshLambertMaterial({color:0x6a6a62}));pad.rotation.x=-Math.PI/2;pad.position.set(DEPOT.x,YARD_Y+.05,DEPOT.z);pad.receiveShadow=true;scene.add(pad);
 }
@@ -1157,14 +1216,18 @@ function mergeGeos(list){const parts=list.map(g=>g.index?g.toNonIndexed():g);let
 function pineGeo(){const a=new THREE.ConeGeometry(2.3,3.6,9);a.translate(0,-1.6,0);const b=new THREE.ConeGeometry(1.8,3.2,9);b.translate(0,.2,0);const c=new THREE.ConeGeometry(1.2,2.8,9);c.translate(0,1.9,0);return mergeGeos([a,b,c])}
 function leafGeo(){const parts=[[0,0,0,2.4],[1.3,-.5,.4,1.6],[-1.1,-.3,-.6,1.7],[.2,1.1,-.3,1.5],[-.4,-.6,1.2,1.5]].map(([x,y,z,r])=>{const g=new THREE.IcosahedronGeometry(r,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){const k=1+(Math.sin(p.getX(i)*3.1+p.getY(i)*2.3)+Math.cos(p.getZ(i)*2.7))*.06;p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,p.getZ(i)*k)}g.computeVertexNormals();g.translate(x,y,z);return g});return mergeGeos(parts)}
 function buildTrees(){const N=MOBILE?900:1500;const crown=new THREE.InstancedMesh(pineGeo(),P('#2f5a2c',{shininess:8}),N);const crown2=new THREE.InstancedMesh(leafGeo(),P('#3f6b30',{shininess:8}),N);const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.32,2.4,5),P('#5a4128'),N*2);
- const d=new THREE.Object3D(),col=new THREE.Color();let c1=0,c2=0,ct=0,tries=0;
+ const d=new THREE.Object3D(),col=new THREE.Color();let c1=0,c2=0,ct=0,tries=0;const K1=[],K2=[];
  while((c1+c2)<N&&tries<N*12){tries++;const x=TX0+60+rnd()*(TX1-TX0-120),z=TZ0+60+rnd()*(TZ1-TZ0-120);const h=getH(x,z);if(h<3.5)continue;const rd=getRD(x,z);if(rd<12)continue;if(rd>240&&rnd()<.75)continue;if(yardMask(x,z)>0.01||siteMask(x,z)>0.01||onPad(x,z))continue;if(world.turbines.some(p=>Math.hypot(p.x-x,p.z-z)<12))continue;if(fbm(x*.01+9,z*.01,3)<-.05&&rnd()<.8)continue;
   const s=.7+rnd()*.7;const pine=x<coastX(z)+260||rnd()<.45;
-  if(pine&&c1<N){d.position.set(x,h+2.4*s+3.2*s,z);d.scale.set(s,s,s);d.rotation.set(0,rnd()*6,0);d.updateMatrix();crown.setMatrixAt(c1,d.matrix);col.setHSL(.27+rnd()*.06,.45,.22+rnd()*.08);crown.setColorAt(c1,col);c1++}
-  else if(c2<N){d.position.set(x,h+2.4*s+1.8*s,z);d.scale.set(s*.95,s*.85,s*.95);d.rotation.set(0,rnd()*6,0);d.updateMatrix();crown2.setMatrixAt(c2,d.matrix);col.setHSL(.2+rnd()*.08,.5,.24+rnd()*.1);{const ay=new Date().getMonth();if(ay>=8&&ay<=10&&Math.random()<(ay===10?.75:ay===9?.55:.25))col.setHSL(.02+Math.random()*.11,.62+Math.random()*.15,.34+Math.random()*.14)}crown2.setColorAt(c2,col);c2++}else continue;
+  if(pine&&c1<N){d.position.set(x,h+2.4*s+3.2*s,z);d.scale.set(s,s,s);d.rotation.set(0,rnd()*6,0);d.updateMatrix();crown.setMatrixAt(c1,d.matrix);col.setHSL(.27+rnd()*.06,.45,.22+rnd()*.08);crown.setColorAt(c1,col);K1.push({x,h,z,s,r:d.rotation.y,col:new THREE.Color().setHSL(.28+rnd()*.04,.3,.84+rnd()*.12)});c1++}
+  else if(c2<N){d.position.set(x,h+2.4*s+1.8*s,z);d.scale.set(s*.95,s*.85,s*.95);d.rotation.set(0,rnd()*6,0);d.updateMatrix();crown2.setMatrixAt(c2,d.matrix);col.setHSL(.2+rnd()*.08,.5,.24+rnd()*.1);{const ay=new Date().getMonth();if(ay>=8&&ay<=10&&Math.random()<(ay===10?.75:ay===9?.55:.25))col.setHSL(.02+Math.random()*.11,.62+Math.random()*.15,.34+Math.random()*.14)}crown2.setColorAt(c2,col);{const kc=new THREE.Color().setHSL(.27+rnd()*.05,.34,.86+rnd()*.1);const ay=new Date().getMonth();if(ay>=8&&ay<=10&&col.getHSL({}).h<.15)kc.setRGB(1,.72,.42);K2.push({x,h,z,s,r:d.rotation.y,col:kc})}c2++}else continue;
   d.position.set(x,h+1.2*s,z);d.scale.set(s,s,s);d.rotation.set(0,0,0);d.updateMatrix();trunk.setMatrixAt(ct++,d.matrix)}
  if(RG().snow){const cap=new THREE.InstancedMesh(new THREE.ConeGeometry(1.5,3.2,7),P('#f4f7fa',{shininess:20}),c1);const m4=new THREE.Matrix4(),q=new THREE.Vector3(),qs=new THREE.Vector3(),qr=new THREE.Quaternion();let cc=0;
   for(let k=0;k<c1;k++){crown.getMatrixAt(k,m4);m4.decompose(q,qr,qs);if(getH(q.x,q.z)<RG().snowLine-6)continue;d.position.set(q.x,q.y+1.9*qs.y,q.z);d.scale.copy(qs);d.rotation.set(0,0,0);d.updateMatrix();cap.setMatrixAt(cc++,d.matrix)}cap.count=cc;cap.castShadow=true;scene.add(cap)}
+ /* gerçek ağaç kartları (js/agac.js): yüklendiyse koni/küre ağaçların yerini alır; gövde yalnız kartı olmayan türe kalır */
+ if(window.AGAC&&!RG().snow){const kY=AGAC.kur('yaprak',K2),kC=AGAC.kur('cam',K1);
+  if(kY){scene.add(kY);c2=0}if(kC){scene.add(kC);c1=0}
+  if(kY||kC){ct=0;for(const p of(kC?[]:K1).concat(kY?[]:K2)){d.position.set(p.x,p.h+1.2*p.s,p.z);d.scale.set(p.s,p.s,p.s);d.rotation.set(0,0,0);d.updateMatrix();trunk.setMatrixAt(ct++,d.matrix)}}}
  crown.count=c1;crown2.count=c2;trunk.count=ct;for(const m of[crown,crown2,trunk]){m.castShadow=true;m.receiveShadow=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;scene.add(m)}}
 /* Akıcı yol konumu (Emre, 1.1.8: trafik araçları "kare kare donarak" gidiyordu: konum 2,2 m'lik yol parçaları arasında düz çizgiyle,
    yön her parçada sıçrayarak değişiyordu). Yol ekseni Catmull-Rom eğrisiyle (konum ve teğet sürekli); şerit kayması eğrinin normaliyle.
@@ -1298,7 +1361,7 @@ function buildCab(){const g=new THREE.Group();g.visible=false;
 function drawGauges(cab,v,dmg){const x=cab.gx,W=512,H=192;
  /* gösterge paneli: iki büyük kadran (hız, devir) ve ortada renkli dijital ekran. Sürücü gözünden okunacak büyüklükte rakamlar. */
  const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#141619');bg.addColorStop(1,'#060708');x.fillStyle=bg;x.fillRect(0,0,W,H);
- const kmh=Math.abs(v.speed)*3.6,gear=v.speed<-.2?'R':Math.abs(v.speed)<.3?'N':String(clamp(Math.floor(kmh/9)+1,1,12)),rpm=v.speed<-.2?900:650+((kmh%9)/9)*1000+(input.gas?220:0);
+ const SZ=window.SESTIR&&SESTIR.gosterge(),kmh=Math.abs(v.speed)*3.6,gear=SZ?SZ.vites:v.speed<-.2?'R':Math.abs(v.speed)<.3?'N':String(clamp(Math.floor(kmh/9)+1,1,12)),rpm=SZ?SZ.rpm:v.speed<-.2?900:650+((kmh%9)/9)*1000+(input.gas?220:0);
  const F='"Barlow Condensed", Arial Narrow, sans-serif';
  const dial=(cx,val,max,label,ticks,step,red,fmt)=>{x.save();x.translate(cx,96);
   const rg=x.createRadialGradient(0,-20,10,0,0,92);rg.addColorStop(0,'#1c2024');rg.addColorStop(1,'#0a0b0d');x.fillStyle=rg;x.beginPath();x.arc(0,0,90,0,7);x.fill();
@@ -1385,10 +1448,10 @@ function setupVehicles(){MAT.blade.map=bladeTex();MAT.blade.needsUpdate=true;set
  // gerçekçi bağlama: kutu yüklere sarılan spanzet + güverteye zincir; yuvarlak yüklere çapraz zincir
  const LSM=P('#ff8c1a',{shininess:30,emissive:0x2a1000}),CHM=P('#3a3d40',{shininess:90});
  function chain(gp,a,b){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),L=A.distanceTo(B);const m=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,L,6),CHM);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());gp.add(m);const bx=addBox(.12,.32,.1,MAT.yellow,b[0],b[1]+.16,b[2],gp);return m}
- function lash(cg,items){const gp=new THREE.Group();gp.visible=false;cg.add(gp);cg.straps=gp;for(const it of items){if(it[0]==='band'){const[,w,hh,z,y0]=it;addBox(w+.06,.04,.12,LSM,0,y0+hh+.02,z,gp);for(const s of[-1,1]){addBox(.04,hh,.12,LSM,s*(w/2+.02),y0+hh/2,z,gp);chain(gp,[s*(w/2+.02),y0+.05,z],[s*1.22,-.02,z+(z>0?.9:-.9)])}addBox(.1,.22,.16,MAT.dark,w/2+.05,y0+hh*.55,z,gp)}else chain(gp,it.slice(1,4),it.slice(4,7))}}
+ function lash(cg,items){const gp=new THREE.Group();gp.visible=false;cg.add(gp);cg.straps=gp;for(const it of items){if(it[0]==='band'){const[,w,hh,z,y0]=it;addBox(w+.06,.04,.12,LSM,0,y0+hh+.02,z,gp);for(const s of[-1,1]){addBox(.04,hh,.12,LSM,s*(w/2+.02),y0+hh/2,z,gp);chain(gp,[s*(w/2+.02),y0+.05,z],[s*1.22,-.02,z+(z>0?.9:-.9)])}addBox(.1,.22,.16,MAT.dark,w/2+.05,y0+hh*.55,z,gp)}else if(it[0]==='sar'){/* silindir yük (dişli kutusu): spanzet gövdenin üstünden yarım çember sarar, yanlardan dorse kenarına iner; düz çerçeve gövdenin içinden geçiyordu (Emre, 8 Aralık 2026) */const[,r,cy,z]=it;const a=new THREE.Mesh(new THREE.TorusGeometry(r,.035,6,40,Math.PI),LSM);a.position.set(0,cy,z);gp.add(a);for(const s of[-1,1])chain(gp,[s*r,cy,z],[s*1.22,-.02,z+(z>0?.9:-.9)]);addBox(.1,.22,.16,MAT.dark,r+.06,cy-.25,z,gp)}else chain(gp,it.slice(1,4),it.slice(4,7))}}
  lash(nasel,[['band',3.9,3.9,-3.4,.2],['band',3.9,3.9,-.4,.2],['band',3.9,3.9,2.2,.2]]);
  lash(hub,[['c',1.4,3.6,1.2,1.22,-.02,2.6],['c',-1.4,3.6,1.2,-1.22,-.02,2.6],['c',1.4,3.6,-1.2,1.22,-.02,-2.6],['c',-1.4,3.6,-1.2,-1.22,-.02,-2.6]]);
- lash(akt,[['band',3.0,3.0,1.4,.55],['band',3.0,3.0,2.8,.55],['c',.7,2.4,-3.6,1.22,-.02,-4.8],['c',-.7,2.4,-3.6,-1.22,-.02,-4.8]]);
+ lash(akt,[['sar',1.74,2.1,.75],['sar',1.59,2.1,3.3],['c',.7,2.4,-3.6,1.22,-.02,-4.8],['c',-.7,2.4,-3.6,-1.22,-.02,-4.8]]);
  lash(ank,[['c',2,3.1,0,1.22,-.02,2.4],['c',-2,3.1,0,-1.22,-.02,2.4],['c',2,3.1,0,1.22,-.02,-2.4],['c',-2,3.1,0,-1.22,-.02,-2.4],['c',0,3.1,2,1.22,-.02,3.2],['c',0,3.1,-2,-1.22,-.02,-3.2]]);
  lash(kon,[['c',1.15,.15,2.9,1.22,-.02,3.4],['c',-1.15,.15,2.9,-1.22,-.02,3.4],['c',1.15,.15,-2.9,1.22,-.02,-3.4],['c',-1.15,.15,-2.9,-1.22,-.02,-3.4]]);
  for(const m of[nasel,hub,akt,ank,kon])m.traverse(o=>{if(o.isMesh)o.castShadow=true});
@@ -1419,7 +1482,7 @@ function resetGame(m,n){katiSifirla();katiSifirla2();if(trailer){trailer.ext=0;t
  if(start==='site'){const i=NS-14;const a=RS[i+1],b=RS[i];truck.v=newVeh(RS[i].x,RS[i].z,Math.atan2(-(b.x-a.x),-(b.z-a.z)),TRUCKP);const a2=RS[i-3];truck.v.h=Math.atan2(-(a2.x-RS[i].x),-(a2.z-RS[i].z))}else truck.v=newVeh(0,2,0,TRUCKP);
  trailer.th=truck.v.h;fork.v=newVeh(FPARK.x,FPARK.z,FPARK.h,FORKP);G.fpark=null;fork.car.position.y=.12;
  pickRing.visible=pickBeam.visible=false;const showRing=m==='career';ring.visible=ringBeam.visible=showRing;const ty=getH(G.target.x,G.target.z);ring.position.set(G.target.x,ty+.35,G.target.z);ringBeam.position.set(G.target.x,ty+13,G.target.z);
- if(m==='career'){if(t==='kasa'){phase='fork';setObj(T('o_fork')+' (0/3)')}else{phase='drive';setObj(T('o_prep'))}}else{phase='drive';G.strapped=false;G.fj=0;freeJob()}
+ if(m==='career'){if(t==='kasa'){/* Emre, 12 Aralık 2026: "forkliftle başlamasın, direkt tır sürelim": kasalar dorsede hazır, forklift gizli (ileride ayrıca değerlendirilecek) */crates.forEach((c,i)=>{trailer.g.add(c);c.position.copy(trailer.slots[i]);c.rotation.set(0,0,0);c.visible=true});G.loaded=3;G.carry=-1;fork.g.visible=false;arrow.visible=false}phase='drive';setObj(T('o_prep'))}else{phase='drive';G.strapped=false;G.fj=0;freeJob()}
  trailer.cargo.position.set(0,0,0);if(PORTOPS.rope)PORTOPS.rope.visible=false;G.thCam=false;portSetup();
  TRAF.forEach(c=>{c.on=false;c.g.visible=false;c.cur=undefined;c.yield=false});if(ESC)ESC.g.visible=false;if(ESC2)ESC2.g.visible=false;G.trT=3;$('limB').hidden=true;
  G.oem=job.oem||OEMS[Math.floor(Math.random()*OEMS.length)];G.inv=job.inv||INV[REG][0];drawOem(G.oem);drawSiteSign(G.inv,G.oem);
@@ -1429,7 +1492,7 @@ function setObj(s){$('obj').innerHTML=s}
 /* Uyarı yeri (Emre, 1.1.8: uyarılar ekranın ortasında yolu kapatıyordu): görev çubuğunun altında; mini harita ile hız panelinin arasında yer
    varsa (yan ekran) oraya, yoksa (dik ekran) iki panelin altına. Yazı en çok iki satır: sığmazsa yazı boyu 20 px'ten 14 px'e kadar küçülür. */
 function toastYer(e){e=e||$('toast');const vw=innerWidth,R=(id)=>{const x=$(id);if(!x)return null;const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden'?r:null};
- const ob=(()=>{const x=$('obj');if(!x)return null;const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).display!=='none'?r:null})()/* görev çubuğu: uyarı onu gizlemiş olsa da yeri ölçülür */,mi=R('mini'),sp=R('speedo'),pa=R('hPause');const ust=Math.max(ob?ob.bottom:0,pa?pa.bottom:0,8)+8;const sol=(mi?mi.right:0)+8,sag=(sp?sp.left:vw)-8;let top,left,w;
+ const ob=(()=>{const x=$('obj');if(!x)return null;const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).display!=='none'?r:null})()/* görev çubuğu: uyarı onu gizlemiş olsa da yeri ölçülür */,mi=R('mini'),sp=R('speedo'),pa=R('hPause');/* çentik/saat şeridinin altı: HUD gizliyken (sefer raporu) de uyarı saatin üstüne binmez */const gu=(()=>{let p=$('satProbe');if(!p){p=document.createElement('div');p.id='satProbe';p.style.cssText='position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:var(--sat,env(safe-area-inset-top))';document.body.appendChild(p)}return p.getBoundingClientRect().height||0})();const ust=Math.max(ob?ob.bottom:0,pa?pa.bottom:0,gu+8)+8;const sol=(mi?mi.right:0)+8,sag=(sp?sp.left:vw)-8;let top,left,w;
  let ustte=false;if(sag-sol>=300){top=ust;left=sol;w=sag-sol}else if(ob){/* dik ekran (Emre, 1 Aralık 2026: uyarı aracın üstüne düşüyordu): uyarı görev çubuğunun yerine geçer, görev çubuğu o süre gizlenir */top=ob.top;left=ob.left;w=ob.width;ustte=true}else{top=Math.max(ust,mi?mi.bottom+6:0,sp?sp.bottom+6:0);left=8;w=vw-16}
  {const o=$('obj');if(o)o.style.visibility=ustte?'hidden':''}
  /* rehber kartı aynı yere düşerse uyarı süresince kartı bekletir (üst üste binmez; uyarı geçince kart geri gelir) */{const c=$('coach');if(c){c.style.visibility='';const co=R('coach');if(co&&co.left<left+w&&co.right>left&&co.bottom>top&&co.top<top+50)c.style.visibility='hidden'}}
@@ -1452,7 +1515,7 @@ function vehStep(v,dt,inp,load){const p=v.p;let acc=0;const af=load||1;
  const rd=getRD(v.x,v.z);v.off=rd>6.2&&yardMask(v.x,v.z)<.5&&siteMask(v.x,v.z)<.5&&!onPad(v.x,v.z);if(v.off)acc-=v.speed*.35;
  /* sürünme cebe giriş-çıkışta da (yol kenarından 16 m'ye kadar: yakıt, kantar, zincir cebi) yol dışı frenlemesine yenilmez */if(v.off&&rd<16&&v===truck.v&&inp.gas&&!inp.brake&&!v.ice&&!(window.EXT&&EXT.inMud(v))&&v.speed<1.6&&v.speed>-.6)acc=Math.max(acc,.4*(1-Math.max(0,v.speed)/1.6)+.06);
  v.speed+=acc*dt;if(v.speed<-p.vrev)v.speed=-p.vrev;
- const tgt=(inp.left?1:0)-(inp.right?1:0);const ms=p.steer/(1+Math.abs(v.speed)*p.steerFall)*(v.ice?.72:1);v.steer+=(tgt*ms-v.steer)*Math.min(1,dt*(tgt?3.2:4.5)*(v.ice?.6:1));
+ const tgt=(inp.dir!=null&&!inp.left&&!inp.right)?inp.dir:(inp.left?1:0)-(inp.right?1:0);/* dokunmatik direksiyon analog (js/direksiyon.js) */const ms=p.steer/(1+Math.abs(v.speed)*p.steerFall)*(v.ice?.72:1);v.steer+=(tgt*ms-v.steer)*Math.min(1,dt*(tgt?3.2:4.5)*(v.ice?.6:1));
  const yaw=v.speed*Math.tan(v.steer)/p.wb;v.lat=v.speed*yaw;v.h+=yaw*dt;
  if(v===truck.v&&G&&G.wind>11&&Math.abs(v.speed)>2){v.h+=Math.sin(G.t*1.3+Math.sin(G.t*.7))*(G.wind-11)*.0016*(.4+windArea())*Math.min(1,Math.abs(v.speed)/10)*dt*10}
  const nx=v.x-Math.sin(v.h)*v.speed*dt,nz=v.z-Math.cos(v.h)*v.speed*dt;
@@ -1466,7 +1529,7 @@ function vehStep(v,dt,inp,load){const p=v.p;let acc=0;const af=load||1;
 /* Takılma yok (Emre, 6 Aralık 2026, ankraj seferi Trakya: virajda dorse iç yandaki etüt kayalarına değdi, tır kalıcı durdu): düzenlenmemiş etüt engeli bir HASAR noktasıdır, duvar değil.
    Hasarı etüt modülü yazar (js/etut.js, geçerken bir kez); "dur" türleri (yol kapalı) orada durdurur ve acil ekip düğmesini çıkarır. Tır etüt nesnesine çarpınca hasar alır ama sıkışmaz. */
 const _etutMu=k=>{let o=k&&(k.o||k);while(o){if(o.userData&&o.userData.etutKotu)return true;o=o.parent}return false};
-function engel(v,nx,nz){const N=collides(v,nx,nz,true);if(!N.size)return false;const O=collides(v,v.x,v.z,true);for(const k of N)if(!O.has(k)&&!(v===truck.v&&_etutMu(k)))return true;return false}
+function engel(v,nx,nz){if(TILED&&window.bariyerVar&&bariyerVar(v,nx,nz))return true;/* orta refüj bariyeri: collides(…,true) onu atlıyordu, tır refüjü aşabiliyordu (ChatGPT incelemesi, #24) */const N=collides(v,nx,nz,true);if(!N.size)return false;const O=collides(v,v.x,v.z,true);for(const k of N)if(!O.has(k)&&!(v===truck.v&&_etutMu(k)))return true;return false}
 // Gövde dış çizgisi: tırın, dorsenin (yük hariç şasi) ve yükün (kanat hariç; kanadın taşan ucu ayrı hasar kuralıyla) yerel kutularının
 // çevresinden 2 m aralıkla iki yükseklikte noktalar. Katı dünya ızgarası, araçlar, tren, kasalar ve statik engeller bu noktalarla sınanır.
 let _cevC=new WeakMap();
@@ -1500,8 +1563,17 @@ function orient(obj,v,fz,rz,half){const fx=-Math.sin(v.h),fzz=-Math.cos(v.h),rx=
 function placeVehicles(dt){const v=truck.v;orient(truck.g,v,-4.1,.1,1.1);
  for(const w of truck.W)w.g.rotation.x-=v.speed/w.r*dt;for(const w of truck.F){w.g.rotation.x-=v.speed/w.r*dt;w.g.rotation.y=v.steer}
  trailer.th+=(v.speed/trailer.L)*Math.sin(v.h-trailer.th)*dt;const dth=angDiff(trailer.th,v.h);if(Math.abs(dth)>1.25)trailer.th=v.h+Math.sign(dth)*1.25;
- const hx=v.x,hz=v.z;const bx=Math.sin(trailer.th),bz=Math.cos(trailer.th);/* eğim gerçek arka bojinin yerinden (uzayan dorsede 56 m geride); trailer.L yalnız dümen kinematiği */const LB=trailer.bog.position.z,ax=hx+bx*LB,az=hz+bz*LB;
- const hH=truck.g.position.y,hA=getH(ax,az)+.2;const tp=Math.atan2(hH-hA,LB);const rx=Math.cos(trailer.th),rz=-Math.sin(trailer.th);const tr=Math.atan2(getH(ax+rx,az+rz)-getH(ax-rx,az-rz),2);
+ /* Uzayan dorse (kanat 56 m, kule 21 m): arka boji dümenlidir, tırın geçtiği izi izler. Düz çizgiyle 56 m geride sayılınca serpantinde boji yoldan çıkıp
+    yamaca/vadiye düşüyor, dorse havaya dikiliyordu (Emre, 14 Aralık 2026). Bağlantı noktasının izi tutulur; boji izde LB geride, yön bojiden bağlantıya. */
+ const LB0=trailer.bog.position.z;let izA=null;const izli=LB0>=12||!!(typeof G!=='undefined'&&G&&G.job&&(G.job.type==='kanat'||G.job.type==='kule')&&phase==='drive');
+ {const iz=trailer.iz||(trailer.iz=[]);const son=iz[iz.length-1];const kop=!son||Math.hypot(v.x-son[0],v.z-son[1])>6;
+  if(!izli||v.speed<-.05||kop){iz.length=0;const bx0=Math.sin(trailer.th),bz0=Math.cos(trailer.th);for(let d=LB0+12;d>=0;d-=2)iz.push([v.x+bx0*d,v.z+bz0*d])}
+  else if(Math.hypot(v.x-son[0],v.z-son[1])>.5)iz.push([v.x,v.z]);
+  if(izli&&v.speed>=-.05){/* boji izin üstünde, bağlantıya kirişle tam LB uzaklıkta: dorse katı bir kiriştir, iki ucu da yolda */const L2=LB0*LB0;for(let k=iz.length-1;k>0;k--){const q=iz[k-1],r=iz[k];const dq=(q[0]-v.x)**2+(q[1]-v.z)**2;if(dq>=L2){const dr=(r[0]-v.x)**2+(r[1]-v.z)**2;let lo=0,hi=1;for(let n=0;n<14;n++){const m=(lo+hi)/2;const x=r[0]+(q[0]-r[0])*m,z=r[1]+(q[1]-r[1])*m;if((x-v.x)**2+(z-v.z)**2<L2)lo=m;else hi=m}izA=[r[0]+(q[0]-r[0])*hi,r[1]+(q[1]-r[1])*hi];break}}
+   if(izA){const thP=Math.atan2(izA[0]-v.x,izA[1]-v.z);/* izdeki nokta makas sınırının dışındaysa (firkete) iz bırakılır, kinematik kalır */if(Math.abs(angDiff(thP,v.h))>1.25){izA=null}else trailer.th=thP}
+   if(izA){const n=iz.length;let top=0,k=n-1,px2=v.x,pz2=v.z;for(;k>0&&top<3*LB0+40;k--){top+=Math.hypot(iz[k][0]-px2,iz[k][1]-pz2);px2=iz[k][0];pz2=iz[k][1]}if(k>0)iz.splice(0,k)}}}
+ const hx=v.x,hz=v.z;const bx=Math.sin(trailer.th),bz=Math.cos(trailer.th);/* eğim gerçek arka bojinin yerinden (uzayan dorsede izdeki noktadan, yol üstünde); trailer.L yalnız dümen kinematiği */const LB=LB0,ax=izA?izA[0]:hx+bx*LB,az=izA?izA[1]:hz+bz*LB;
+ const hH=truck.g.position.y,hA=getH(ax,az)+.2;/* izdeki noktada kiriş LB'den kısadır; eğim o noktanın gerçek uzaklığıyla */const LK=izA?Math.max(1,Math.hypot(ax-hx,az-hz)):LB;const tp=Math.atan2(hH-hA,LK);const rx=Math.cos(trailer.th),rz=-Math.sin(trailer.th);const tr=Math.atan2(getH(ax+rx,az+rz)-getH(ax-rx,az-rz),2);
  trailerExt(dt);trailer.g.position.set(hx,hH,hz);trailer.g.rotation.set(tp,trailer.th,tr*.7);for(const w of trailer.W)w.g.rotation.x-=v.speed/w.r*dt;
  const f=fork.v;orient(fork.g,f,0,1.55,.6);for(const w of fork.W)w.g.rotation.x-=f.speed/w.r*dt;for(const w of fork.F){w.g.rotation.x-=f.speed/w.r*dt;w.g.rotation.y=-f.steer}}
 const _v=new THREE.Vector3();
@@ -1512,15 +1584,25 @@ function slotWorld(i){trailer.g.updateMatrixWorld();return trailer.slots[i].clon
 const camPos=new THREE.Vector3(),camLook=new THREE.Vector3();
 function camTarget(){let v,dist,hgt,ahead,obj;const por=innerWidth<innerHeight;const kanat=G&&G.job.type==='kanat';
  if(phase==='fork'){v=fork.v;obj=fork.g;dist=9;hgt=5;ahead=2}else{v=truck.v;obj=truck.g;const kule=G&&['kule','nasel','hub','aktarma','ankraj'].includes(G.job.type);dist=(por?25:19)+(kanat?16:0)+(G.job.type==='kule'?11:kule?4:0);hgt=(por?9.5:7.2)+(kanat?6:0)+(G.job.type==='kule'?7:kule?3.5:0);ahead=6}
- const h=v.h+camYaw;const p=new THREE.Vector3(v.x+Math.sin(h)*dist,0,v.z+Math.cos(h)*dist);p.y=Math.max(getH(p.x,p.z)+2,obj.position.y+hgt);
+ const h=v.h+camYaw;const p=new THREE.Vector3(v.x+Math.sin(h)*dist,0,v.z+Math.cos(h)*dist);
+ /* Kanat seferi (vitrin turu, 16 Ara 2026): kamera tam arkada kalınca 70 m'lik kanadın ortasının üstüne düşüyor, ekranın altını kanat kaplıyor,
+    ileri yol görünmüyordu. Uzun yük çekimi gibi: kamera yola doğru (sol) yana ve yukarı çıkar, bakış ileri kayar; yol, tır ve çapraz uzanan kanat birlikte görünür.
+    Yana kayma arazi örneklemesinden önce yapılır (ChatGPT incelemesi, kervan-yolu #23): şev ve yarma gerçek görüş hattında sınanır. */
+ const kk=kanat&&phase!=='fork'&&!KANAT_KAM_ESKI;if(kk){const yan=por?7:11;p.x+=-Math.cos(h)*yan;p.z+=Math.sin(h)*yan}
+ p.y=Math.max(getH(p.x,p.z)+2,obj.position.y+hgt);
  for(let k=1;k<=6;k++){const q=k/6,sx=lerp(v.x,p.x,q),sz=lerp(v.z,p.z,q);p.y=Math.max(p.y,getH(sx,sz)+2.5+q*1.5)}
- const l=new THREE.Vector3(v.x-Math.sin(v.h)*ahead,obj.position.y+2.2,v.z-Math.cos(v.h)*ahead);return{p,l}}
+ const l=new THREE.Vector3(v.x-Math.sin(v.h)*ahead,obj.position.y+2.2,v.z-Math.cos(v.h)*ahead);
+ /* Ek ileri bakış oyuncu kamerayı yana çevirdikçe söner (dikey ekranda yatay görüş ≈±22°; tam yanda 14 m ileri bakış tırı kadrajdan çıkarıyordu). */
+ if(kk){p.y+=por?4:3.5;const on=14*Math.max(0,Math.cos(camYaw));l.x-=Math.sin(v.h)*on;l.z-=Math.cos(v.h)*on;
+  const gm=getH(p.x,p.z)+3;if(p.y<gm)p.y=gm}
+ return{p,l}}
+let KANAT_KAM_ESKI=false;
 function snapCam(){const c=camTarget();camPos.copy(c.p);camLook.copy(c.l)}
 function setFov(f){if(Math.abs(camera.fov-f)>.1){camera.fov=f;camera.updateProjectionMatrix()}}
 function updCamera(dt){
  if(FOTO.on){const c=FOTO.c;const r=FOTO.d,pt=FOTO.p;camera.position.set(c.x+Math.sin(FOTO.y)*Math.cos(pt)*r,c.y+Math.sin(pt)*r,c.z+Math.cos(FOTO.y)*Math.cos(pt)*r);if(world.terrain){const dir=camera.position.clone().sub(c);const L=dir.length();dir.normalize();_fray.set(c,dir);_fray.far=L;const hit=_fray.intersectObject(world.terrain,false)[0];if(hit)camera.position.copy(c).addScaledVector(dir,Math.max(4,hit.distance-1.5))}camera.lookAt(c);if(truck.cab&&truck.cab.g)truck.cab.g.visible=false;return}
  if(phase==='tahliye'){const k=G.th?G.th.t:0;camera.position.set(-34-k*1.2,YARD_Y+20-k*.8,-54+k*2);camera.lookAt(-66,YARD_Y+7+Math.max(0,10-k*2),-16);truck.cab.g.visible=false;return}
- if(phase==='drone'){G.orb+=dt*(dragging?0:.3);const c=G.orbC;const r=G.orbR,hh=5+Math.sin(G.t*.5)*1.5;camera.position.set(c.x+Math.cos(G.orb)*r,c.y+hh,c.z+Math.sin(G.orb)*r);camera.lookAt(c);
+ if(phase==='drone'){G.orb+=dt*(dragging?0:.3);const c=G.orbC;const r=G.orbR,hh=5+Math.sin(G.t*.5)*1.5;{const dx=c.x+Math.cos(G.orb)*r,dz=c.z+Math.sin(G.orb)*r;/* yamaçta yörünge noktası yükün merkezinden yüksek kalabiliyordu: kamera toprağın içine girip ekranın yarısı boş görünüyordu (16 Ara 2026). Drone her an yerden en az 4 m yukarıda. */camera.position.set(dx,Math.max(c.y+hh,getH(dx,dz)+4),dz)}camera.lookAt(c);
   drone.g.position.copy(camera.position).lerp(c,.22);drone.g.position.y+=.9+Math.sin(G.t*3)*.08;drone.g.rotation.y=-G.orb-Math.PI/2;for(const p of drone.props)p.rotation.z+=dt*40;truck.cab.g.visible=false;return}
  const por=innerWidth<innerHeight,inDrive=phase==='drive';
  if(camMode===1&&inDrive&&por&&!(window.KABIN&&KABIN.durum()===2)){truck.cab.g.visible=false;setFov(camera.userData.baseFov);truck.g.updateMatrixWorld();const p=new THREE.Vector3(0,4.15,-5.62).applyMatrix4(truck.g.matrixWorld);const l=new THREE.Vector3(-Math.sin(camYaw)*14,3.2,-5.62-Math.cos(camYaw)*14).applyMatrix4(truck.g.matrixWorld);camera.position.copy(p);camera.lookAt(l);if(!dragging)camYaw*=Math.exp(-dt*1.5);return}
@@ -1554,7 +1636,8 @@ function katiSifirla(){_fkB=new WeakMap()}
 // araç boyunun üstünde kalan (köprü, enerji hattı, kanopi çatısı; bunlar yük yüksekliği sınamasında), userData.gecirgen (etüt engeli, bariyer kolu)
 // ve userData.dinamik (araçlar, tren, köpek: bunlar katiListe ile her karede sınanır).
 const KD={h:new Map(),n:0,cs:16};let _kdO=null;
-function kdGorunur(o){let n=0;while(o&&n<12){if(!o.visible)return false;o=o.parent;n++}return true}
+/* kamera örtüsünün o an gizlediği yapı (ORTU_GIZ) yine katıdır: kamera açısı fiziği değiştirmez (ChatGPT incelemesi, PR #18) */
+function kdGorunur(o){const G=window.ORTU_GIZ&&window.ORTU_GIZ();let n=0;while(o&&n<12){if(!o.visible&&!(G&&G.has(o)))return false;o=o.parent;n++}return true}
 function yaprakMi(o){const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m||!m.color)return false;const c=m.color;if(!(c.g>c.r*1.12&&c.g>c.b*1.12&&c.g>.12))return false;
  const t=o.geometry.type;if(!/Icosahedron|Cone|Sphere|Dodecahedron|Octahedron|Tetrahedron|^BufferGeometry$/.test(t))return false;if(o.isInstancedMesh)return true;
  const b=new THREE.Box3().setFromObject(o);if(b.isEmpty())return false;const gh=zeminY((b.min.x+b.max.x)/2,(b.min.z+b.max.z)/2);return b.min.y>gh+1.2||/Icosahedron|Dodecahedron|Sphere/.test(t)&&b.min.y>gh+.6}
@@ -1578,7 +1661,7 @@ function katiDunyaVar(x,y,z){const a=KD.h.get(Math.floor(x/KD.cs)+','+Math.floor
 // Modüller kendi katı cisimlerini buraya ekler (ör. hemzemin geçitteki tren): window.KATI_EK.push(grup)
 window.KATI_EK=window.KATI_EK||[];
 // tesis zemini (akaryakıt asfaltı, kantar pedi) düz levha değil, araziye serilir: tır tekerleği (getH+0,2) ile aynı yüzeyde. Denetim: zemin-denetimi.py
-function zemineSer(m,dy){const pr=m.geometry.parameters;const w=pr.width,h=pr.height;m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(w,h,Math.ceil(w/2),Math.ceil(h/2));m.updateWorldMatrix(true,false);
+function zemineSer(m,dy){m.userData.zemin=1;/* yer yüzeyi (tesis asfaltı, kantar pedi): kenar serbestliği taşımaz */const pr=m.geometry.parameters;const w=pr.width,h=pr.height;m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(w,h,Math.ceil(w/2),Math.ceil(h/2));m.updateWorldMatrix(true,false);
  const pos=m.geometry.attributes.position,v=new THREE.Vector3(),inv=new THREE.Matrix4().copy(m.matrixWorld).invert();for(let k=0;k<pos.count;k++){v.fromBufferAttribute(pos,k).applyMatrix4(m.matrixWorld);v.y=getH(v.x,v.z)+(dy||.2);v.applyMatrix4(inv);pos.setXYZ(k,v.x,v.y,v.z)}pos.needsUpdate=true;m.geometry.computeVertexNormals();m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere()}
 // zemin: arazi, limanda rıhtım üstü (rıhtım kutusu x -75..-65, z -47..57, üstü YARD_Y)
 function zeminY(x,z){const h=getH(x,z);return(x>-75.2&&x<-64.8&&z>-47.2&&z<57.2)?Math.max(h,YARD_Y):h}
@@ -1602,7 +1685,7 @@ function yolZarfDisi(g,i,sd){const B=new THREE.Box3(),w=new THREE.Vector3();cons
 // yol zarfına giriyorsa dışarı itilir. Büyük tesisler (liman, akaryakıt, kantar) kendi ölçüsüyle kurulur ve ust-aciklik-denetimi.py ile sınanır.
 function yolZarfiTemizle(){const B=new THREE.Box3(),S=new THREE.Vector3();let say=0;try{_cepN=cepNoktalari()}catch(e){_cepN=null}const birim=[];
  const bak=(o)=>{for(const c of o.children){if(!c.isGroup&&!c.isMesh)continue;const u=c.userData||{};if(u.dinamik||u.gecirgen||u.etutKotu||u.yolYapisi||(typeof truck!=='undefined'&&truck&&c===truck.g)||(typeof trailer!=='undefined'&&trailer&&c===trailer.g)||(typeof fork!=='undefined'&&fork&&c===fork.g))continue;
-   if(!c.isGroup)continue;B.setFromObject(c);if(B.isEmpty())continue;B.getSize(S);if(Math.max(S.x,S.z)<25)birim.push(c);else bak(c)}};bak(scene);
+   if(!c.isGroup||yalnizOrnek(c))continue;B.setFromObject(c);if(B.isEmpty())continue;B.getSize(S);if(Math.max(S.x,S.z)<25)birim.push(c);else bak(c)}};bak(scene);
  for(const g of birim){const c=B.setFromObject(g).getCenter(S);let bi=1,bd=1e9;for(let i=1;i<NS-1;i++){const d=(RS[i].x-c.x)**2+(RS[i].z-c.z)**2;if(d<bd){bd=d;bi=i}}if(bd>40*40)continue;
   const a=sideAt(bi,0),b=sideAt(bi,1);const sd=((c.x-a.x)*(b.x-a.x)+(c.z-a.z)*(b.z-a.z))>=0?1:-1;
   if(yolZarfDisi(g,bi,sd))say++}
@@ -1616,7 +1699,7 @@ function kanatSupur(birim){const ds=ROADLEN/(NS-1),nB=Math.max(10,Math.round(56.
  const bin=new Map(),C=40;for(const c of K){const m=Math.floor(((c.x0+c.x1)/2)/C)*100003+Math.floor(((c.z0+c.z1)/2)/C);(bin.get(m)||bin.set(m,[]).get(m)).push(c)}
  const sd2=(px,pz,c)=>{const vx=c.x1-c.x0,vz=c.z1-c.z0,t=clamp(((px-c.x0)*vx+(pz-c.z0)*vz)/(vx*vx+vz*vz||1),0,1),dx=px-c.x0-vx*t,dz=pz-c.z0-vz*t;return dx*dx+dz*dz};
  const B=new THREE.Box3(),S=new THREE.Vector3(),M=new THREE.Vector3();let n=0;
- /* 16 m'den büyük birimin içindeki küçük gruplar da (ör. etütte kenara alınmış kaya kümesi) ayrı ayrı bakılır */const L=[];const ekle=(g,d)=>{const u=g.userData||{};if(u.dinamik||u.gecirgen||u.etutKotu||u.yolYapisi)return;B.setFromObject(g);if(B.isEmpty())return;B.getSize(S);if(Math.max(S.x,S.z)<=16){L.push(g);return}if(d<3)for(const c of g.children)if(c.isGroup)ekle(c,d+1)};for(const g of birim)ekle(g,0);birim=L;
+ /* 16 m'den büyük birimin içindeki küçük gruplar da (ör. etütte kenara alınmış kaya kümesi) ayrı ayrı bakılır */const L=[];const ekle=(g,d)=>{const u=g.userData||{};if(u.dinamik||u.gecirgen||u.etutKotu||u.yolYapisi||yalnizOrnek(g))return;B.setFromObject(g);if(B.isEmpty())return;B.getSize(S);if(Math.max(S.x,S.z)<=16){L.push(g);return}if(d<3)for(const c of g.children)if(c.isGroup)ekle(c,d+1)};for(const g of birim)ekle(g,0);birim=L;
  const ic=(x,z,r)=>{const cx=Math.floor(x/C),cz=Math.floor(z/C);for(let a=cx-1;a<=cx+1;a++)for(let b=cz-1;b<=cz+1;b++)for(const c of bin.get(a*100003+b)||[])if(sd2(x,z,c)<(2.2+r)**2)return true;return false};
  for(const g of birim){if(!g.parent)continue;B.setFromObject(g);if(B.isEmpty())continue;B.getSize(S);if(Math.max(S.x,S.z)>16)continue;B.getCenter(M);const r=Math.hypot(S.x,S.z)/2;
   let bi=yakinRS(M.x,M.z);/* Ege köyünün dar sokağı bilerek dar (kanat kaldırıcı ister) */if(typeof VZ!=='undefined'&&VZ&&bi>VZ.v0-30&&bi<VZ.v1+30)continue;const ry=RY[bi];if(B.max.y<ry+.9||B.min.y>ry+9)continue;if(!ic(M.x,M.z,r))continue;
@@ -1694,12 +1777,17 @@ function placeRing(r,b,p){const y=getH(p.x,p.z);r.position.set(p.x,y+.35,p.z);b.
 function freeJob(){FPTS.site={x:SITE.x,z:SITE.z};if(G.fj%2===0){G.oem=OEMS[Math.floor(hash2(G.fj+7,REG.length)*OEMS.length)];drawOem(G.oem);drawSiteSign(G.inv||INV[REG][0],G.oem)}const back=G.fj%2===1;const types=back?['raf']:['kule','kanat','nasel','kasa','hub','aktarma','ankraj','konteyner'];const cg=types[G.fj%2===1?0:(Math.floor(G.fj/2)+((REG==='ege'||REG==='trakya')?1:0))%types.length];
  G.fr={from:back?'site':'port',to:back?'port':'site',cargo:cg,loaded:false};for(const k in CARGO)CARGO[k].visible=false;crates.forEach(c=>{if(c.parent===trailer.g){scene.add(c)}c.visible=false});world.straps.forEach(s=>s.visible=false);
  placeRing(pickRing,pickBeam,FPTS[G.fr.from]);ring.visible=ringBeam.visible=false;G.target=FPTS[G.fr.from];
- setObj(T('fo_pick').replace('{from}',T(G.fr.from==='port'?'fp_port':'fp_site')))}
-function freeCargoName(c){return c==='raf'?T('j_donus'):T('j_'+c)}
-function freeLogic(){const v=truck.v,sp=Math.abs(v.speed),f=G.fr;if(!f){if(actFn&&actFn!==rescue&&!actFn.kantar&&!actFn.yakit&&!actFn.dozer)setAct(null);return}const p=f.loaded?FPTS[f.to]:FPTS[f.from];const d=Math.hypot(v.x-p.x,v.z-p.z);
- if(d<12&&sp<.8){if(!f.loaded)setAct(T('fpick'),()=>{f.loaded=true;const c=f.cargo;if(c==='kasa'){crates.forEach((cr,i)=>{trailer.g.add(cr);cr.position.copy(trailer.slots[i]);cr.rotation.set(0,0,0);labelCrate(cr,G.oem+'|'+T(['cr1','cr2','cr3'][i]));cr.visible=true})}else CARGO[c==='raf'?'raf':c].visible=true;
+ setObj(T('fo_pick').replace('{from}',T(G.fr.from==='port'?'fp_port':'fp_site')))
+ /* Emre, 12 Aralık 2026: serbest modda oyuncular yükünü almadan limandan çıkıyordu (çok şikâyet). Tır yükleme noktasının yakınındaysa
+    (açılışta limanda, teslimden sonra aynı yerde) yük vinçle kendiliğinden dorseye konur; oyuncu boş dorseyle yola çıkamaz. */
+ G.otoYuk=1}
+function freePick(){const f=G&&G.fr;if(!f)return;if(f.loaded)return;f.loaded=true;const c=f.cargo;if(c==='kasa'){crates.forEach((cr,i)=>{trailer.g.add(cr);cr.position.copy(trailer.slots[i]);cr.rotation.set(0,0,0);labelCrate(cr,G.oem+'|'+T(['cr1','cr2','cr3'][i]));cr.visible=true})}else CARGO[c==='raf'?'raf':c].visible=true;
    G.job={type:c==='raf'?'donus':c};doStrapFree();if(f.from==='port')freePortExit(G.job.type);pickRing.visible=pickBeam.visible=false;placeRing(ring,ringBeam,FPTS[f.to]);G.target=FPTS[f.to];setAct(null);toast(T('ft_loaded'),'#ffe08a',2);blip(400,700,.2);
-   G.frObj=T('fo_drop').replace('{cargo}',freeCargoName(c)).replace('{to}',T(f.to==='port'?'fp_port':'fp_site'));setObj(G.frObj)});
+   G.frObj=T('fo_drop').replace('{cargo}',freeCargoName(c)).replace('{to}',T(f.to==='port'?'fp_port':'fp_site'));setObj(G.frObj)}
+function freeOtoYukle(){const f=G&&G.fr,v=truck&&truck.v;if(!f||f.loaded||!v)return;const p=FPTS[f.from];if(p&&Math.hypot(v.x-p.x,v.z-p.z)<90)freePick()}
+function freeCargoName(c){return c==='raf'?T('j_donus'):T('j_'+c)}
+function freeLogic(){const v=truck.v,sp=Math.abs(v.speed),f=G.fr;if(G.otoYuk&&f){G.otoYuk=0;freeOtoYukle()}if(!f){if(actFn&&actFn!==rescue&&!actFn.kantar&&!actFn.yakit&&!actFn.dozer)setAct(null);return}const p=f.loaded?FPTS[f.to]:FPTS[f.from];const d=Math.hypot(v.x-p.x,v.z-p.z);
+ if(d<12&&sp<.8){if(!f.loaded)setAct(T('fpick'),freePick);
   else setAct(T('fdrop'),()=>{G.bl=G.blT=0;CARGO.kanat.rotation.x=0;const pts=150+Math.round(ROADLEN/20);G.bonus=(G.bonus||0)+pts;for(const k in CARGO)CARGO[k].visible=false;crates.forEach(c=>{scene.add(c);c.visible=false});world.straps.forEach(s=>s.visible=false);
    setAct(null);toast(T('ft_done').replace('{p}',pts),'#8ff0a4',2.2);blip(523,784,.3);G.job={type:'free'};G.fj++;const gg=G;setTimeout(()=>{if(mode==='free'&&G===gg&&!G.fr){freeJob();toast(T('fnext'),'#ffe08a',1.6)}},1600);G.fr=null})}
  else bladeAct()}
@@ -1728,7 +1816,7 @@ function chainLogic(dt){if(!CZ)return;const v=truck.v,sp=Math.abs(v.speed);
  if(G.chain&&v.speed>10.5&&G.warnT<=0){toast(T('t_chSlow'),'#ffe08a',1.6);G.warnT=3}}
 function bladeLogic(dt){chainLogic(dt);if(aktarmaLogic(dt))return;if(!bladeOn()){G.bl=G.blT=0;if(CARGO.kanat)CARGO.kanat.rotation.x=0;return}
  const v=truck.v,sp=Math.abs(v.speed);G.bl+=clamp(G.blT-G.bl,-dt/2.6,dt/2.6);CARGO.kanat.rotation.x=-G.bl*BL_ANG;
- if(G.bl>.03&&v.speed>BL_VMAX){v.speed=Math.max(BL_VMAX,v.speed-5*dt);if(G.warnT<=0){toast(T('t_blSlow'),'#ffe08a',1.6);G.warnT=2.5}}
+ const blV=window.blHiz?blHiz():BL_VMAX;if(G.bl>.03&&v.speed>blV){v.speed=Math.max(blV,v.speed-5*dt);if(G.warnT<=0){toast(T('t_blSlow').replace('18',Math.round(blV*3.6)),'#ffe08a',1.6);G.warnT=2.5}}
  if(VZ){const i=roadIdx(v);
   if(G.blT<.5&&(G.lifter||!needLift())&&i>VZ.v0-60&&i<VZ.v0+2&&G.warnT<=0){toast(T('t_village'),'#ffe08a',2.4);G.warnT=3;coach('lifter')}
   if(G.blT>.5&&i>VZ.v1&&i<VZ.wi-2&&G.warnT<=0){toast(T('t_wire'),'#ffe08a',2.4);G.warnT=3}}}
@@ -1736,7 +1824,7 @@ function driveLogic(dt){const v=truck.v;forkParkAdim(dt);const sp=Math.abs(v.spe
  if(G.bhitT>0||(v.ice&&!G.chain)||G.chT>0){if(G.bhitT>0)G.bhitT-=dt;G.stuckT=0;if(actFn===rescue&&v.ice)setAct(null)}else if((mode==='free'||G.strapped)&&(input.gas||input.brake)&&sp<.3)G.stuckT=(G.stuckT||0)+dt;else if(sp>1)G.stuckT=0;if(G.stuckT===0&&actFn===rescue)setAct(null);
  if(G.stuckT>2.5&&(!actFn||actFn.blade&&!actFn.dozer&&!actFn.chain&&!actFn.man)){setAct(T('rescue'),rescue);return}/* dozer, zincir ve manevra düğmesinin üstüne kurtarma yazılmaz: o yerin kendi çözümü öndedir */
  if(mode==='free'){portLogic(dt);if(yakitLogic(dt))return;G.score=Math.floor(G.dist/100)+(G.bonus||0);freeLogic();return}
- if(!G.strapped){if(sp<.5&&G.job.type!=='kasa'){setAct(T('strap'),doStrap);coach('strap')}if(input.gas&&G.warnT<=0){toast(T('t_strapFirst'),'#ffe08a');G.warnT=2}return}
+ if(!G.strapped){if(sp<.5){setAct(T('strap'),doStrap);coach('strap')}if(input.gas&&G.warnT<=0){toast(T('t_strapFirst'),'#ffe08a');G.warnT=2}return}
  if(portLogic(dt))return;if(yakitLogic(dt))return;if(takoLogic(dt))return;
  let add=0;if(v.off&&sp>2){/* acil araç yük taşımaz: toprak yolda gövdesi çok az yıpranır, uyarı yük için değil */const ac=G.job.type==='acil';add+=sp*.045*dt*(ac?.06:1);if(!ac){coach('off');if(G.warnT<=0){toast(T('t_off'),'#ffb36b');G.warnT=2.5;titre(1)}}}
  // Yanal ivme: kısa direksiyon dokunuşları sayılmaz (süzülmüş değer); sınır gerçek tır yükü için ~3.2-3.6 m/s²
@@ -1752,7 +1840,7 @@ function driveLogic(dt){const v=truck.v;forkParkAdim(dt);const sp=Math.abs(v.spe
 function startDrone(){setAct(null);phase='drone';G.deliverT=G.t-G.t0;showCtl(false);coach('drone');
  trailer.g.updateMatrixWorld();const kanat=G.job.type==='kanat';G.orbC=new THREE.Vector3(0,2.4,kanat?34:6).applyMatrix4(trailer.g.matrixWorld);G.orbR=kanat?42:11.5;G.orb=0;drone.g.visible=true;
  const pts=[];const cm=cargoMarkers(G.job.type);if(cm){for(const p of cm)pts.push(new THREE.Vector3(...p).applyMatrix4(trailer.g.matrixWorld))}else{for(const c of crates){if(!c.visible||c.parent!==trailer.g)continue;c.updateMatrixWorld();for(const lp of[[.8,.9,0],[0,1.5,0]])pts.push(new THREE.Vector3(...lp).applyMatrix4(c.matrixWorld))}}
- for(const p of pts){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.marker,transparent:true,depthTest:false,depthWrite:false}));m.scale.set(kanat?1.8:.95,kanat?1.8:.95,1);m.renderOrder=11;m.position.copy(p);m.userData={scanned:false,bad:false};scene.add(m);world.markers.push(m)}
+ for(const p of pts){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX.marker,transparent:true,depthTest:false,depthWrite:false}));m.scale.set(kanat?2.6:.95,kanat?2.6:.95,1);m.renderOrder=11;m.position.copy(p);m.userData={scanned:false,bad:false};scene.add(m);world.markers.push(m)}
  const nb=Math.min(world.markers.length,G.dmg<4?0:G.dmg<22?1:G.dmg<50?2:3);const idx=world.markers.map((_,i)=>i).sort(()=>Math.random()-.5);for(let i=0;i<nb;i++)world.markers[idx[i]].userData.bad=true;G.nbad=nb;
  setObj(T('o_drone')+` (0/${world.markers.length})`)}
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
@@ -1764,11 +1852,11 @@ function tapScene(cx,cy){if(phase!=='drone')return;ndc.set(cx/innerWidth*2-1,-(c
 // ---- rapor
 function showReport(){phase='report';state='over';showHud(false);$('toast').style.opacity=0;$('obj').style.visibility='';clearTimeout(toast._t);const job=G.job,F=job.fee;const nd=G.nbad;
  const dmgCut=nd?F*(.06*nd+G.dmg/100*.35):0;const ded=Math.round(F*.12/50)*50;const ins=dmgCut>ded?Math.round((dmgCut-ded)*.6):0;
- const late=Math.max(0,G.deliverT-G.deadline);const lateCut=Math.min(F*.3,Math.ceil(late/10)*F*.02);const bonus=nd===0&&!G.tickets?F*.1:0;const fines=G.fines||0;const ck=(G.costs||[]).filter(c=>G.lifter||!['k_lifterGelir','k_vinc','k_lifter'].includes(c[0])).concat(G.fuelTL?[['k_yakit',-Math.round(G.fuelTL/50)*50]]:[]).concat(G.ext||[]);const csum=ck.reduce((a,c)=>a+c[1],0);const net=Math.max(0,F-dmgCut+ins-lateCut+bonus-fines+csum);
+ const late=Math.max(0,G.deliverT-G.deadline);const lateCut=Math.min(F*.3,Math.ceil(late/10)*F*.02);const bonus=nd===0&&!G.tickets?F*.1:0;const fines=G.fines||0;const ck=(G.costs||[]).filter(c=>G.lifter||!['k_lifterGelir','k_vinc','k_lifter'].includes(c[0]))/* Emre, 13 Aralık 2026: "gene bedavaya taşıttın": sefere alınan motorinin hepsi değil, yolda yakılan kısmı (+ yol yardımı ücreti) yazılır; depoda kalan bir sonraki seferin */.concat(G.fuelBas!=null?(()=>{const lt=Math.max(0,G.fuelBas+((G.fuelTL||0)-(G.fuelSrv||0))/DIZEL_TL-(G.fuel||0)),tl=Math.round((lt*DIZEL_TL+(G.fuelSrv||0))/50)*50;return tl?[['k_yakit',-tl]]:[]})():G.fuelTL?[['k_yakit',-Math.round(G.fuelTL/50)*50]]:[]).concat(G.ext||[]);const csum=ck.reduce((a,c)=>a+c[1],0);const net=Math.round(F-dmgCut+ins-lateCut+bonus-fines+csum);/* zarar da olduğu gibi yazılır (0'a yuvarlanıp gizlenmez) */
  $('rTitle').textContent=T('rTitle');$('rSefer').textContent=T('seferN').replace('{n}',job.n);
- const rows=[[T('r_time'),mmss(G.deliverT)+' / '+mmss(G.deadline),late>0?'neg':''],[T('r_cond'),Math.round(100-G.dmg)+'%',G.dmg>4?'neg':'pos'],[T('r_freight'),fmt(F),''],...ck.map(c=>[T(c[0]),(c[1]>0?'+':'−')+fmt(Math.abs(c[1])),c[1]>0?'pos':'neg']),[T('r_dmg'),dmgCut?'−'+fmt(dmgCut):'0 ₺',dmgCut?'neg':''],[T('r_ins'),ins?'+'+fmt(ins):'—',ins?'pos':''],[T('r_late'),lateCut?'−'+fmt(lateCut):'0 ₺',lateCut?'neg':''],[T('r_fine'),fines?'−'+fmt(fines)+' ('+G.tickets+')':'0 ₺',fines?'neg':''],[T('r_bonus'),bonus?'+'+fmt(bonus):'—',bonus?'pos':''],[T('r_net'),fmt(net),'pos']];
+ const rows=[[T('r_time'),mmss(G.deliverT)+' / '+mmss(G.deadline),late>0?'neg':''],[T('r_cond'),Math.round(100-G.dmg)+'%',G.dmg>4?'neg':'pos'],[T('r_freight'),fmt(F),''],...ck.map(c=>[T(c[0]),(c[1]>0?'+':'−')+fmt(Math.abs(c[1])),c[1]>0?'pos':'neg']),[T('r_dmg'),dmgCut?'−'+fmt(dmgCut):'0 ₺',dmgCut?'neg':''],[T('r_ins'),ins?'+'+fmt(ins):'—',ins?'pos':''],[T('r_late'),lateCut?'−'+fmt(lateCut):'0 ₺',lateCut?'neg':''],[T('r_fine'),fines?'−'+fmt(fines)+' ('+G.tickets+')':'0 ₺',fines?'neg':''],[T('r_bonus'),bonus?'+'+fmt(bonus):'—',bonus?'pos':''],[T('r_net'),(net<0?'−':'')+fmt(Math.abs(net)),net<0?'neg':'pos']];
  $('rRows').innerHTML=rows.map(r=>`<div class="kv"><span>${r[0]}</span><b class="${r[2]}">${r[1]}</b></div>`).join('');
- const st=net>(F+csum)*1.05?3:net>(F+csum)*.8?2:1;$('rStars').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('rNote').textContent=nd?T('r_note_dmg'):T('r_note_ok');
+ const bek=Math.max(F*.3,F+csum);/* beklenen net: navlun − sefer giderleri */const st=net>bek*1.05?3:net>bek*.8?2:1;$('rStars').textContent='★'.repeat(st)+'☆'.repeat(3-st);/* not satırdaki sigorta tutarıyla çelişmez: sigorta ödemediyse 'karşıladı' denmez */$('rNote').textContent=nd?T(ins?'r_note_dmg':'r_note_dmgMuaf'):T('r_note_ok');
  SAVE.done[job.n]=Math.max(SAVE.done[job.n]||0,st);SAVE.money+=net;SAVE.km+=G.dist/1000;SAVE.best=Math.max(SAVE.best,net);save();G.lastStars=st;
  $('rNext').textContent=T('next');$('rAgain').textContent=T('again');$('rMenu').textContent=T('menu');$('oShare').textContent=T('shareRes');$('rNext').hidden=job.n>=BOLUM_N;
  show('over');maybeAskRate(st===3);blip(523,784,.3)}
@@ -1834,14 +1922,16 @@ let px=0,py=0,pd=0;canvas.addEventListener('pointerdown',e=>{dragging=true;px=e.
 addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-px,dy=e.clientY-py;pd+=Math.abs(dx)+Math.abs(e.clientY-py);px=e.clientX;py=e.clientY;if(FOTO.on){FOTO.y-=dx*.008;FOTO.p=clamp(FOTO.p+dy*.006,.04,1.35)}else if(phase==='drone')G.orb+=dx*.008;else camYaw=clamp(camYaw-dx*.006,-Math.PI,Math.PI)});
 addEventListener('pointerup',e=>{if(dragging&&pd<10)tapScene(e.clientX,e.clientY);dragging=false});
 
-// ================= TAM SÜRÜM (ilk 3 sefer ücretsiz; devamı tek seferlik 1,99 $) =================
-const FREE_LIMIT=3;
+// ================= TAM SÜRÜM (G142 23 kuralı: ilk 23 sefer ücretsiz; 23'ü geçmiş, satın almamış oyuncuya bir sonraki 23 katında kilit; devamı tek seferlik 1,99 $) =================
+const freeLimit=()=>{if(!SAVE.sinir23){let h=1;while(h<=BOLUM_N&&SAVE.done&&SAVE.done[h])h++;SAVE.sinir23=23*Math.max(1,Math.ceil(h/23));save()}return SAVE.sinir23};
 const PRODUCT='com.anduv.kervanyolu.tamsurum';
 const IAP=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.NativePurchases;
-const PAID=()=>{if(window.KY_MAGAZA)return false;try{const p=window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform();return p==='ios'||p==='android'}catch(e){return false}};
-const needFull=n=>PAID()&&!SAVE.full&&n>FREE_LIMIT;
+/* web (başka bilgisayar): 23 kuralı geçerli, kilit ekranı mağaza ve MrAnduvOS bağlantılı (ortak/web-kilit.js) */
+const WEBKILIT=()=>!!(window.WebKilit&&WebKilit.var());
+const PAID=()=>{if(window.KY_MAGAZA)return false;if(WEBKILIT())return true;try{const p=window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform();return p==='ios'||p==='android'}catch(e){return false}};
+const needFull=n=>PAID()&&!SAVE.full&&n>freeLimit();
 let fullFor=null;
-function openFull(n){fullFor=n||null;$('fH').textContent=T('fullT');$('fText').textContent=T('fullText');$('fList').innerHTML=T('fullList').map(x=>`<li>${x}</li>`).join('');
+function openFull(n){if(WEBKILIT()){WebKilit.ac({n:freeLimit(),dil:SAVE.lang,ios:APPSTORE_ID,sonra:()=>toMenu()});return}fullFor=n||null;$('fH').textContent=T('fullT');$('fText').textContent=T('fullText').replace('{n}',freeLimit());$('fList').innerHTML=T('fullList').map(x=>`<li>${x}</li>`).join('');
  $('fBuy').textContent=T('fullBuy');$('fRestore').textContent=T('restore');$('fLater').textContent=T('notNow');$('fMsg').textContent='';$('fPrice').textContent='';showHud(false);show('fullp');loadPrice()}
 async function loadPrice(){const Pp=IAP();if(!Pp)return;try{const r=await Pp.getProducts({productIdentifiers:[PRODUCT],productType:'inapp'});const pr=r&&r.products&&r.products[0];if(pr)$('fPrice').textContent=pr.priceString||''}catch(e){}}
 async function buyFull(){const Pp=IAP();if(!Pp){$('fMsg').textContent=T('noStore');return false}
@@ -1864,7 +1954,9 @@ const APPSTORE_ID='6837800818';
 const STORE_URL=()=>window.KY_MAGAZA?'https://emreanduv.github.io/kervan-yolu/':PLAT()==='android'?'https://play.google.com/store/apps/details?id=com.anduv.kervanyolu':(APPSTORE_ID?'https://apps.apple.com/app/id'+APPSTORE_ID:'https://emreanduv.github.io/');
 let coachCur=null,coachT=0;
 const COACH={tako:['c_takoT','c_tako'],gas:['c_gasT','c_gas'],fork:['c_forkT','c_fork'],strap:['c_strapT','c_strap'],drone:['c_droneT','c_drone'],cam:['c_camT','c_cam'],off:['c_offT','c_off'],kanat:['c_kanatT','c_kanat'],night:['c_nightT','c_night'],hard:['c_hardT','c_hard'],lifter:['c_liftT','c_lift'],chain:['c_chainT','c_chain'],wind:['c_windT','c_wind']};
-function coach(k){if(!G||SAVE.tips[k]||coachCur===k)return;if(coachCur&&coachCur!=='gas')return;const m=COACH[k];if(!m)return;coachCur=k;coachT=k==='gas'?999:5;const e=$('coach');e.innerHTML='<b>'+T(m[0])+'</b>'+T(m[1]);e.style.display='block';e.style.visibility='';{const t=$('toast');if(t&&+t.style.opacity>0)toastYer(t)}if(k!=='gas'){SAVE.tips[k]=1;save()}}
+function coach(k){if(!G||SAVE.tips[k]||coachCur===k)return;if(coachCur&&coachCur!=='gas')return;const m=COACH[k];if(!m)return;coachCur=k;coachT=k==='gas'?999:5;const e=$('coach');e.innerHTML='<b>'+T(m[0])+'</b>'+T(m[1])+'<span id="coachAtla">'+T('tipSkip')+'</span>';e.style.display='block';e.style.visibility='';{const t=$('toast');if(t&&+t.style.opacity>0)toastYer(t)}if(k!=='gas'){SAVE.tips[k]=1;save()}}
+/* test ekibi (Testers Community, Aralık 2026): "rehberi atlama seçeneği": karttaki Rehberi atla bütün ipuçlarını görülmüş sayar; Nasıl Oynanır'daki Rehberi baştan göster geri açar */
+document.addEventListener('click',ev=>{if(ev.target&&ev.target.id==='coachAtla'){ev.stopPropagation();SAVE.tips=SAVE.tips||{};for(const k in COACH)SAVE.tips[k]=1;save();coachHide();toast(T('tipSkipped'))}},true);
 function coachHide(){coachCur=null;$('coach').style.display='none';{const t=$('toast');if(t&&+t.style.opacity>0)toastYer(t)}}
 function coachTick(dt){if(!G||state!=='play')return;
  if(phase==='fork')coach('fork');
@@ -1905,16 +1997,22 @@ document.querySelectorAll('[data-sl]').forEach(b=>b.onclick=()=>{pickLang(b.data
 function openHelp(from){backTo=from||'menu';$('hH').textContent=T('help');
  let h=HELP[L].map(([a,b])=>`<div class="tip"><b>${a}</b><br>${b}</div>`).join('');
  h+=`<div class="tip"><b>${T('keys')}</b>`+KEYS[L].map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:2px 0"><span style="color:#cfe0cf">${k}</span><span>${v}</span></div>`).join('')+`</div>`;
-h+=L==='en'?`<div class="tip"><b>Licences and sources</b><br>Map and road data: © OpenStreetMap contributors (ODbL), routes via OSRM. Elevation: Copernicus DEM; horizon mountains: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1). Fonts: Barlow Condensed, Rubik (SIL OFL). 3D engine: three.js (MIT). Radio calls: the developer's own voice (ElevenLabs voice clone). Music: Mr. Anduv! FM, the developer's own songs. All other drawings and models are our own.</div>`:`<div class="tip"><b>Lisanslar ve kaynaklar</b><br>Harita ve yol verisi: © OpenStreetMap katkıcıları (ODbL), rotalar OSRM ile. Yükseklik: Copernicus DEM; ufuk dağları: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1). Yazı tipleri: Barlow Condensed, Rubik (SIL OFL). 3B motor: three.js (MIT). Telsiz anonsları: yapımcının kendi sesi (ElevenLabs ses klonu). Müzik: Mr. Anduv! FM, yapımcının kendi şarkıları. Diğer bütün çizim ve modeller bizim.</div>`;
+h+=L==='en'?`<div class="tip"><b>Licences and sources</b><br>Map and road data: © OpenStreetMap contributors (ODbL), routes via OSRM. Elevation: Copernicus DEM; horizon mountains: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1). Fonts: Barlow Condensed, Rubik (SIL OFL). 3D engine: three.js (MIT). Asphalt, ground, concrete, plaster textures and tree models: Poly Haven (CC0). Engine, bird and gull sounds: OpenGameArt CC0 (GGBotNet, isaiah658, Rango Mango). Air brake, gear lever, road noise and turn signal relay: Freesound (CC0: rabbydaw, craigsmith, callmethefoo, artemditkovsky; CC BY 4.0: "Bus, Air Brake, A.wav" by InspectorJ, www.jshaw.co.uk). Radio calls: the developer's own voice (ElevenLabs voice clone). Music: Mr. Anduv! FM, the developer's own songs. Other drawings and models are our own.</div>`:`<div class="tip"><b>Lisanslar ve kaynaklar</b><br>Harita ve yol verisi: © OpenStreetMap katkıcıları (ODbL), rotalar OSRM ile. Yükseklik: Copernicus DEM; ufuk dağları: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1). Yazı tipleri: Barlow Condensed, Rubik (SIL OFL). 3B motor: three.js (MIT). Asfalt, zemin, beton, sıva dokuları ve ağaç modelleri: Poly Haven (CC0). Motor, kuş ve martı sesleri: OpenGameArt CC0 (GGBotNet, isaiah658, Rango Mango). Hava freni, vites kolu, yol uğultusu ve sinyal rölesi: Freesound (CC0: rabbydaw, craigsmith, callmethefoo, artemditkovsky; CC BY 4.0: InspectorJ'nin "Bus, Air Brake, A.wav" kaydı, www.jshaw.co.uk). Telsiz anonsları: yapımcının kendi sesi (ElevenLabs ses klonu). Müzik: Mr. Anduv! FM, yapımcının kendi şarkıları. Diğer çizim ve modeller bizim.</div>`;
  h+=`<div class="setrow"><span class="sig">Bir Mr. Anduv! yapımıdır.</span><button class="btn sm" id="hReset">${T('resetTips')}</button></div>`;$('hBody').innerHTML=h;
  $('hReset').onclick=()=>{SAVE.tips={};save();toast(T('tipsReset'))};show('help')}
 $('bHelp').onclick=()=>openHelp('menu');$('hClose').onclick=()=>{if(backTo==='setp')openSettings('menu');else{show(backTo);if(backTo==='menu')renderMenu()}};
 
 // ---- ses
-let AC=null,eng=null;function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const o1=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o1.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=320;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);o1.start();o2.start();eng={o1,o2,f,g};const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);let lp=0;for(let i=0;i<nd.length;i++){lp=lp*.97+(Math.random()*2-1)*.03;nd[i]=lp*6}const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const wf=AC.createBiquadFilter();wf.type='bandpass';wf.frequency.value=420;wf.Q.value=.6;const wg=AC.createGain();wg.gain.value=0;ns.connect(wf);wf.connect(wg);wg.connect(AC.destination);ns.start();eng.wf=wf;eng.wg=wg}catch(e){}}
+let AC=null,eng=null;
+/* Ses koruyucu v5 (Emre, 18 Ara 2026: "çıktım girdim gene ses yok"): iOS arka plandan dönünce motoru "çalışıyor" gösterip sessiz bırakabiliyor.
+   Dönüşteki ilk dokunuşta ses koruyucu eski motoru kapatır, burada yenisi kurulur: motor, yol uğultusu, siren hepsi yeni motora bağlanır. */
+try{SesKurtarici.yenidenKur(()=>{const vardi=!!AC;AC=null;eng=null;try{window.ACIL&&ACIL.sesSifirla&&ACIL.sesSifirla()}catch(e){}if(!vardi)return;initAudio();try{window.SESTIR&&SESTIR.sifirla&&SESTIR.sifirla()}catch(e){}})}catch(e){}
+function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const o1=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();o1.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=320;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(AC.destination);o1.start();o2.start();eng={o1,o2,f,g};const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);let lp=0;for(let i=0;i<nd.length;i++){lp=lp*.97+(Math.random()*2-1)*.03;nd[i]=lp*6}const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;const wf=AC.createBiquadFilter();wf.type='bandpass';wf.frequency.value=420;wf.Q.value=.6;const wg=AC.createGain();wg.gain.value=0;ns.connect(wf);wf.connect(wg);wg.connect(AC.destination);ns.start();eng.wf=wf;eng.wg=wg;
+ /* G127 (12 Ara 2026): gerçek motor kaydı (CC0, GGBotNet; ses/LISANSLAR-SES.md). Tırda alçak perdeden dizel gürlemesi, otomobilde kendi perdesi; sentez alttan gövde verir. Yüklenmezse eski sentez çalar. */
+ fetch('ses/motor.m4a').then(r=>{if(!r.ok&&r.status!==0)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>{const p=AC.decodeAudioData(b,ok,no);if(p&&p.then)p.then(ok,no)})).then(buf=>{const src=AC.createBufferSource(),mg=AC.createGain(),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;src.buffer=buf;src.loop=true;src.playbackRate.value=.4;mg.gain.value=0;src.connect(lp);lp.connect(mg);mg.connect(AC.destination);src.start();eng.s={src,g:mg,lp}}).catch(()=>{})}catch(e){}}
 function blip(f1,f2,d){if(!AC||SAVE.muted)return;try{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(f1,AC.currentTime);o.frequency.linearRampToValueAtTime(f2,AC.currentTime+d);g.gain.setValueAtTime(.08,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d+.05);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d+.08)}catch(e){}}
 function updAudio(){if(!eng)return;try{const playing=state==='play'&&(phase==='drive'||phase==='fork')&&!SAVE.muted;const v=phase==='fork'?fork.v:truck.v;const s=Math.abs(v.speed),th=input.gas?1:0;const rpm=phase==='fork'?(45+s*14):(32+((s*3.6)%28)*1.6+s*.9);
- eng.o1.frequency.setTargetAtTime(rpm,AC.currentTime,.08);eng.o2.frequency.setTargetAtTime(rpm*.5,AC.currentTime,.08);eng.f.frequency.setTargetAtTime(220+th*380+s*8,AC.currentTime,.1);eng.g.gain.setTargetAtTime(playing?(.035+th*.03):0,AC.currentTime,.15);if(eng.wg){const wv=(RG().wind&&G?clamp(((G.wind||0)-4)/16,0,1)*.05:0)+(RG().snow?.022:0);eng.wg.gain.setTargetAtTime(playing?wv:0,AC.currentTime,.4);eng.wf.frequency.setTargetAtTime(300+(G&&G.wind||6)*22,AC.currentTime,.5)}}catch(e){}}
+ eng.o1.frequency.setTargetAtTime(rpm,AC.currentTime,.08);eng.o2.frequency.setTargetAtTime(rpm*.5,AC.currentTime,.08);eng.f.frequency.setTargetAtTime(220+th*380+s*8,AC.currentTime,.1);eng.g.gain.setTargetAtTime(playing?(.035+th*.03)*(eng.s?.4:1):0,AC.currentTime,.15);if(eng.s){eng.s.src.playbackRate.setTargetAtTime(clamp(rpm/165*1.6,.26,1.1),AC.currentTime,.1);eng.s.lp.frequency.setTargetAtTime(900+th*900+s*14,AC.currentTime,.1);eng.s.g.gain.setTargetAtTime(playing?(.32+th*.28):0,AC.currentTime,.15)}if(eng.wg){const wv=(RG().wind&&G?clamp(((G.wind||0)-4)/16,0,1)*.05:0)+(RG().snow?.022:0);eng.wg.gain.setTargetAtTime(playing?wv:0,AC.currentTime,.4);eng.wf.frequency.setTargetAtTime(300+(G&&G.wind||6)*22,AC.currentTime,.5)}}catch(e){}}
 
 // ---- mini harita
 const mctx=$('mini').getContext('2d');
@@ -1936,8 +2034,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  if(G&&run){G.t+=dt;if(G.warnT>0)G.warnT-=dt;
   if(phase==='fork'){vehStep(fork.v,dt,input,G.carry>=0?.85:1);forkLogic()}
   else if(phase==='tahliye'){tahliyeStep(dt);if(PORTOPS.arm)PORTOPS.arm.rotation.z=0}
-  else if(phase==='drive'){windStep(dt);trafficStep(dt);const lockGas=mode==='career'&&!G.strapped;const inp=lockGas?{left:input.left,right:input.right,gas:0,brake:input.brake}:input;vehStep(truck.v,dt,inp,mode==='career'?JT[G.job.type].acc:1);driveLogic(dt)}
-  if(phase==='drive'&&input.gas&&!(window.ACIL&&ACIL.aktif())&&Math.random()<.5){truck.g.updateMatrixWorld();for(const s of[1,-1]){_v.set(s*1.12,4.65,-2.86).applyMatrix4(truck.g.matrixWorld);emit(_v.x,_v.y,_v.z,(Math.random()-.5)*.6,2.2,(Math.random()-.5)*.6,.5,1.4,CUR_TOD==='gece'?'#2a2c30':'#55524e',.35)}}
+  else if(phase==='drive'){windStep(dt);trafficStep(dt);const lockGas=mode==='career'&&!G.strapped;const inp=lockGas?{left:input.left,right:input.right,dir:input.dir,gas:0,brake:input.brake}:input;vehStep(truck.v,dt,inp,mode==='career'?JT[G.job.type].acc:1);driveLogic(dt)}
+  if(phase==='drive'&&input.gas&&!(window.ACIL&&ACIL.aktif())&&!(window.OTO&&OTO.aktif())&&Math.random()<.5){truck.g.updateMatrixWorld();for(const s of[1,-1]){_v.set(s*1.12,4.65,-2.86).applyMatrix4(truck.g.matrixWorld);emit(_v.x,_v.y,_v.z,(Math.random()-.5)*.6,2.2,(Math.random()-.5)*.6,.5,1.4,CUR_TOD==='gece'?'#2a2c30':'#55524e',.35)}}
   if(phase==='drive'&&truck.v.off&&Math.abs(truck.v.speed)>3&&Math.random()<.7){if(trailer.g.visible)_v.set(0,.6,13).applyMatrix4(trailer.g.matrixWorld);else{truck.g.updateMatrixWorld();_v.set(0,.4,1.2).applyMatrix4(truck.g.matrixWorld)}emit(_v.x+(Math.random()-.5)*2,_v.y,_v.z,(Math.random()-.5),1,(Math.random()-.5),1.6,1.6,'#b99b72',.45)}
   coachTick(dt)}
  if(G&&(run||phase==='drone')&&phase!=='tahliye')placeVehicles(run?dt:0);else if(G&&phase==='tahliye')placeVehicles(0);
@@ -1974,35 +2072,46 @@ function fmSet(){const F=window.MrAnduvFM;if(!F)return;$('rowFM').hidden=!F.hazi
 })();
 </script>
 <script src="js/bolgeler.js?v=3"></script>
-<script src="js/genis.js?v=2"></script>
-<script src="js/araclar.js?v=9"></script>
-<script src="js/firma.js"></script>
+<script src="js/genis.js?v=3"></script>
+<script src="js/araclar.js?v=10"></script>
+<script src="js/firma.js"></script><script src="js/garaj.js?v=2"></script>
 <script src="js/etut.js?v=3"></script>
 <script src="js/santiye.js?v=3"></script>
 <script src="js/saha.js"></script>
 <script src="js/cep.js"></script>
-<script src="js/dunya.js?v=6"></script>
+<script src="js/bina-model.js?v=4"></script>
+<script src="js/dunya.js?v=13"></script>
 <script src="js/otoyol.js"></script>
-<script src="js/acil.js?v=7"></script>
-<script src="js/surucu.js?v=5"></script>
+<script src="js/acil.js?v=11"></script>
+<script src="js/surucu.js?v=6"></script>
 <script src="js/bayrak.js?v=2"></script>
 <script src="js/duvar.js?v=2"></script>
 <script src="js/yasam.js?v=4"></script>
 <script src="js/tesis.js?v=4"></script>
-<script src="js/kenar.js"></script>
+<script src="js/kenar.js?v=3"></script><script src="js/korkuluk.js?v=1"></script><script src="js/sis.js?v=1"></script><script src="js/yolkenari.js?v=1"></script>
 <script src="js/grafik.js"></script>
+<script src="js/direksiyon.js?v=1"></script>
 <script src="js/bogaz.js?v=1"></script>
 <script src="js/gemi.js"></script>
 <script src="js/tir.js"></script>
 <script src="js/kabin.js?v=2"></script>
+<script src="js/tir-model.js?v=1"></script><script src="js/dorse-model.js?v=1"></script>
 <script src="js/yol.js"></script>
 <script src="js/hava.js"></script>
 <script src="js/kisa.js?v=2"></script>
-<script src="js/gorsel.js?v=1"></script><script src="js/telsiz.js?v=1"></script><script src="js/camyagmur.js?v=1"></script><script src="js/gece.js?v=1"></script><script src="js/ses-ek.js?v=1"></script><script src="js/ufuk.js?v=1"></script><script src="js/yesil.js?v=1"></script><script src="js/bulut.js?v=1"></script><script src="js/kanatuc.js?v=1"></script>
-<script src="js/kati.js?v=2"></script>
+<script src="js/tema.js?v=1"></script>
+<script src="js/dis-muzik.js?v=1"></script>
+<script src="js/his.js?v=4"></script>
+<script src="js/gorsel.js?v=2"></script><script src="js/telsiz.js?v=1"></script><script src="js/camyagmur.js?v=1"></script><script src="js/gece.js?v=1"></script><script src="js/ses-ek.js?v=1"></script><script src="js/ses-tir.js?v=3"></script><script src="js/ufuk.js?v=1"></script><script src="js/yesil.js?v=1"></script><script src="js/bulut.js?v=1"></script><script src="js/kanatuc.js?v=1"></script>
+<script src="js/otomobil.js?v=7"></script>
+<script src="js/firkete.js?v=1"></script>
+<script src="js/kar-koridoru.js?v=1"></script>
+<script src="js/yogun-sis.js?v=1"></script>
+<script src="js/kati.js?v=3"></script>
 <script src="js/menu-guvence.js?v=1"></script>
 <script src="js/bildirim.js"></script>
 <script src="js/vitrin.js"></script>
+<script src="js/ortam.js?v=2"></script>
 <script src="vitrin.js"></script>
 <script>if (window.Vitrin) /* Vitrin (P06): Diğer oyunlarımız */ Vitrin.kur({ urun: 'kervanyolu', dil: () => { try { return SAVE.lang === 'en' ? 'en' : 'tr'; } catch (e) { return 'tr'; } }, ayarSatiri: '#sShare', renk: { zemin: '#16201b', yazi: '#e8efe6', vurgu: '#f2b632' } });</script>
 </body>

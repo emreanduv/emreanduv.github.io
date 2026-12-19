@@ -56,7 +56,11 @@ let EN=[],DEK=null;
 function rng(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
 function egri(i){const a=RS[Math.max(0,i-6)],b=RS[i],c=RS[Math.min(NS-1,i+6)];const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-b.x,vz=c.z-b.z;const an=Math.atan2(ux*vz-uz*vx,ux*vx+uz*vz);
  const mx=(a.x+c.x)/2-b.x,mz=(a.z+c.z)/2-b.z;const s=sideAt(i,1);const ic=((s.x-b.x)*mx+(s.z-b.z)*mz)>0?1:-1;return{k:Math.abs(an),ic}}
-function yasak(i){if(VZ&&i>VZ.v0-80&&i<VZ.wi+10)return true;if(CZ&&CZ.ci&&Math.abs(i-CZ.ci)<20)return true;// cep (yakıt, kantar) giriş-çıkışına engel konmaz
+/* sıkışık yol: firkete ve sık virajda yolun başka bir kolu yanda ≈20 m içindeyse engel (kaya, şev) o kolun üstüne düşer; buraya etüt engeli konmaz */
+function sikisik(i){for(const s of[-1,1])for(const o of[5,9,14]){const p=sideAt(i,s*o);for(let j=Math.max(0,i-500);j<Math.min(NS,i+500);j+=2){if(Math.abs(j-i)<40)continue;if((RS[j].x-p.x)**2+(RS[j].z-p.z)**2<256)return true}}return false}
+/* dar viraj (yarıçap < 40 m, firkete): yanına konan şev, çakıl ya da kaya virajın iç yanında yola biner */
+function darViraj(i){for(const d of[4,7,10]){const a=RS[Math.max(0,i-d)],b=RS[i],c=RS[Math.min(NS-1,i+d)];const ab=Math.hypot(b.x-a.x,b.z-a.z),bc=Math.hypot(c.x-b.x,c.z-b.z),ca=Math.hypot(a.x-c.x,a.z-c.z);const ar=Math.abs((b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x))/2;if(ar>1e-6&&ab*bc*ca/(4*ar)<40)return true}return false}
+function yasak(i){if(sikisik(i)||darViraj(i))return true;if(otoyolda(i,70))return true;if(VZ&&i>VZ.v0-80&&i<VZ.wi+10)return true;if(CZ&&CZ.ci&&Math.abs(i-CZ.ci)<20)return true;// cep (yakıt, kantar) giriş-çıkışına engel konmaz
  if(typeof PORTOPS!=='undefined'&&PORTOPS.mola&&Math.abs(i-PORTOPS.mola.ri)<25)return true;if(typeof PLAN!=='undefined'&&PLAN&&PLAN.ki&&Math.abs(i-PLAN.ki)<25)return true;return false}
 function dsYapildi(){return !!(SAVE.ds&&SAVE.ds[REG])}
 function gizli(o){if(dsYapildi()||TUR[o.tip].c!=='sari')return false;let h=0;for(const ch of o.id+REG)h=(h*31+ch.charCodeAt(0))>>>0;return h%4===0}
@@ -78,7 +82,9 @@ function telG(g,i,yuk){const a=sideAt(i,-8.5),b=sideAt(i,8.5);const ah=getH(a.x,
  const grp=new THREE.Group();g.add(grp);direk(grp,a,HY-ah+.8,md);direk(grp,b,HY-bh+.8,md);grp.userData.alt=alt;
  const pts=[];for(let k=0;k<=12;k++){const f=k/12;pts.push(new THREE.Vector3(a.x+(b.x-a.x)*f,HY-Math.sin(f*Math.PI)*SAG,a.z+(b.z-a.z)*f))}
  const tb=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),16,.025,4,false),new THREE.MeshBasicMaterial({color:0x111111}));grp.add(tb);return grp}
-function sevG(g,i,ic,off){const t=new THREE.Group();g.add(t);const m=P('#7d6a52',{shininess:3});for(let k=-3;k<=3;k++){const p=sideAt(clamp(i+k,1,NS-2),ic*(off+Math.abs(k)*.35));const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1.6+Math.random()*.6,0),m);r.position.set(p.x,getH(p.x,p.z)+.6,p.z);r.scale.y=.7;r.castShadow=true;t.add(r)}return t}
+/* yola gerçek uzaklık (i çevresindeki örneklerle; karo ızgarası dar virajda kaba kalır) */
+function yolMes(x,z,i){let b=1e18;for(let j=Math.max(0,i-120);j<Math.min(NS,i+120);j++){const d=(RS[j].x-x)**2+(RS[j].z-z)**2;if(d<b)b=d}return Math.sqrt(b)}
+function sevG(g,i,ic,off){const t=new THREE.Group();g.add(t);const m=P('#7d6a52',{shininess:3});for(let k=-3;k<=3;k++){const p=sideAt(clamp(i+k,1,NS-2),ic*(off+Math.abs(k)*.35));if(yolMes(p.x,p.z,i)<off-1)continue;/* dar virajın iç yanında kaya yolun kendi üstüne düşmez */const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1.6+Math.random()*.6,0),m);r.position.set(p.x,getH(p.x,p.z)+.6,p.z);r.scale.y=.7;r.castShadow=true;t.add(r)}return t}
 function cakilG(g,i,ic){const t=new THREE.Group();g.add(t);const m=new THREE.MeshStandardMaterial({color:0x9b8f7c,roughness:1,polygonOffset:true,polygonOffsetFactor:-3});
  const pos=[],idx=[];for(let k=-6;k<=6;k++){const j=clamp(i+k,1,NS-2);const w=4.6+(1-Math.abs(k)/6)*3.2;const a=sideAt(j,ic*4.2),b=sideAt(j,ic*w);pos.push(a.x,getH(a.x,a.z)+.24,a.z,b.x,getH(b.x,b.z)+.16,b.z);if(k<6){const n=(k+6)*2;idx.push(n,n+1,n+2,n+1,n+3,n+2)}}
  const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));ge.setIndex(idx);ge.computeVertexNormals();const me=new THREE.Mesh(ge,m);me.receiveShadow=true;t.add(me);return t}
@@ -101,18 +107,19 @@ function kur(){EN=[];const g=new THREE.Group();scene.add(g);WOBJ.push(g);const R
   else if(o.tip==='levha'){o.bad=levhaG(g,sideAt(o.i,ic*5.1),p.ang);o.ok=levhaG(g,sideAt(o.i,ic*9.5),p.ang)}
   else if(o.tip==='tel'){o.bad=telG(g,o.i,6.0);o.ok=telG(g,o.i,8.6)}
   else if(o.tip==='genis'){o.bad=sevG(g,o.i,ic,5.4);o.ok=new THREE.Group();g.add(o.ok);o.ok.add(cakilG(g,o.i,ic));o.ok.add(sevG(g,o.i,ic,9.2))}
-  else if(o.tip==='tarama'){const ca=P('#4f6b34',{shininess:4});const mk=(h)=>{const t=new THREE.Group();g.add(t);for(let k=-4;k<=4;k++){const q=sideAt(clamp(o.i+k,1,NS-2),ic*(6.4+Math.abs(k)*.2));const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),ca);b.scale.set(1.4,h,1.4);b.position.set(q.x,getH(q.x,q.z)+h*.6,q.z);t.add(b)}return t};o.bad=mk(2.6);o.ok=mk(.6)}
+  else if(o.tip==='tarama'){const ca=P('#4f6b34',{shininess:4});const mk=(h)=>{const t=new THREE.Group();g.add(t);for(let k=-4;k<=4;k++){const q=sideAt(clamp(o.i+k,1,NS-2),ic*(6.4+Math.abs(k)*.2));const b=new THREE.Mesh(new THREE.IcosahedronGeometry(1,0),ca);b.scale.set(1.4,h,1.4);b.position.set(q.x,getH(q.x,q.z)+h*.6,q.z);t.add(b)}return t};o.bad=mk(2.6);o.ok=mk(.6);/* budanmış çalı: tekerlek ezip geçer (katı değil); kanat ucu tarama alanı açılmıştır */o.ok.userData.gecirgen=1}
   else if(o.tip==='durak'){const mk=(off)=>{const q=sideAt(o.i,ic*off);const t=new THREE.Group();t.position.set(q.x,getH(q.x,q.z),q.z);t.rotation.y=q.ang;g.add(t);const m=P('#3a6fb0',{shininess:30}),gl=MAT.glass;for(const x of[-1.4,1.4])addBox(.08,2.5,.08,MAT.steel,x,1.25,0,t);addBox(3.1,.1,1.5,m,0,2.55,.2,t);addBox(2.8,1.6,.04,gl,0,1.4,-.5,t);addBox(2.4,.08,.4,P('#7a5a3a'),0,.5,-.25,t);return t};o.bad=mk(5.7);o.ok=new THREE.Group();g.add(o.ok)}
   else if(o.tip==='koykablo'){o.bad=telG(g,o.i,5.85);o.ok=telG(g,o.i,7.4)}
   else if(o.tip==='elektrik'){const grp=telG(g,o.i,9.5);o.bad=null;o.ok=grp}
   else if(o.tip==='dolgu'){const mk=(c,h)=>{const t=new THREE.Group();g.add(t);const m=P(c,{shininess:2});for(let k=-3;k<=3;k++){const q=sideAt(clamp(o.i+k,1,NS-2),ic*6.4);addBox(4.4,h,3.6,m,0,0,0,t).position.set(q.x,getH(q.x,q.z)+h/2-.1,q.z)}return t};o.bad=mk('#a08462',.7);o.ok=mk('#8f7f6a',.25)}
-  else if(o.tip==='toprak'){const mk=()=>{const t=new THREE.Group();g.add(t);const m=P('#7a6248',{shininess:2});for(let k=-1;k<=1;k++){const q=sideAt(clamp(o.i+k*2,1,NS-2),ic*5.0);const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1.3,0),m);r.scale.set(1.4,.6,1.8);r.position.set(q.x,getH(q.x,q.z)+.3,q.z);t.add(r)}return t};o.bad=mk();o.ok=null}
+  else if(o.tip==='toprak'){const mk=()=>{const t=new THREE.Group();g.add(t);const m=P('#7a6248',{shininess:2});for(let k=-1;k<=1;k++){const q=sideAt(clamp(o.i+k*2,1,NS-2),ic*5.0);if(yolMes(q.x,q.z,o.i)<4)continue;const r=new THREE.Mesh(new THREE.DodecahedronGeometry(1.3,0),m);r.scale.set(1.4,.6,1.8);r.position.set(q.x,getH(q.x,q.z)+.3,q.z);t.add(r)}return t};o.bad=mk();o.ok=null}
   else if(o.tip==='bom'||o.tip==='yanal'){o.bad=null;o.ok=null}
   else if(o.tip==='og'){const c=P('#b8b6ae',{shininess:6});o.bad=direk(g,sideAt(o.i,ic*5),9,c,1);o.ok=direk(g,sideAt(o.i,ic*10.5),9,c,1)}
-  if(o.bad)o.bad.userData.etutKotu=1}
+  if(o.bad){o.bad.userData.etutKotu=1;o.bad.userData.gecirgen=1}/* düzenlenmiş hali (genişletilmiş banket, çakıl) yolun parçasıdır: kenar serbestliği taşımaz */if(o.ok)o.ok.userData.etutOk=1}
  gecirgenYap();gorsel();dekor(g)}
-function gecirgenYap(){}// etüt engelleri de katı: yalnız havadaki teller (yükseklik kuralıyla) ve kanadın taşan ucu (etüt hasar kuralıyla) ayrı işlenir
-function gorsel(){const H=hazir();const free=typeof mode!=='undefined'&&mode!=='career';for(const o of EN){const f=free||H.has(o.id)||(G&&G.etutSec&&G.etutSec.has(o.id)&&G.docs)||o.acil;if(o.bad)o.bad.visible=!f;if(o.ok)o.ok.visible=!!f||o.bad===null}}
+function gecirgenYap(){}/* etüt engeli duvar değildir (Emre, 6 Ara 2026: Trakya virajında ankraj kafesi kayalara takılıp kaldı): hiçbiri katı değil, tır asla kilitlenmez.
+   Etkisi yalnız etüt kuralıyla: ağır yükte geçerken hasar, turuncu/kırmızıda durdurup acil ekip düğmesi. Ağır yük dışındaki seferlerde yol temizdir (düzenlenmiş hâli görünür). */
+function gorsel(){const H=hazir();const free=(typeof mode!=='undefined'&&mode!=='career')||!agirIs();for(const o of EN){const f=free||H.has(o.id)||(G&&G.etutSec&&G.etutSec.has(o.id)&&G.docs)||o.acil;if(o.bad)o.bad.visible=!f;if(o.ok)o.ok.visible=!!f||o.bad===null}}
 
 // ---------- saha yolu ve yayla dekoru ----------
 function pilon(g,x,z,ang,h){const t=new THREE.Group();t.position.set(x,getH(x,z),z);t.rotation.y=ang;g.add(t);const m=P('#9aa0a4',{shininess:20});
@@ -132,7 +139,7 @@ function levhaT(g,p,ang,ciz){const t=new THREE.Group();t.position.set(p.x,getH(p
 const UCGEN=(ters,ic)=>(q,w,h)=>{q.fillStyle='#fff';q.beginPath();if(ters){q.moveTo(6,12);q.lineTo(122,12);q.lineTo(64,120)}else{q.moveTo(64,8);q.lineTo(122,116);q.lineTo(6,116)}q.closePath();q.fill();q.strokeStyle='#d0141a';q.lineWidth=13;q.stroke();if(ic)ic(q)};
 const KAYGAN=q=>{q.strokeStyle='#111';q.lineWidth=4;q.fillStyle='#111';q.fillRect(48,60,32,16);q.beginPath();q.moveTo(44,96);q.bezierCurveTo(54,84,70,108,84,92);q.stroke();q.beginPath();q.moveTo(50,104);q.bezierCurveTo(60,92,74,114,88,100);q.stroke()};
 const OK=(sag)=>(q,w,h)=>{q.fillStyle='#1d3f8a';q.fillRect(0,0,w,h);q.fillStyle='#fff';q.beginPath();if(sag){q.moveTo(34,24);q.lineTo(92,64);q.lineTo(34,104);q.lineTo(52,64)}else{q.moveTo(94,24);q.lineTo(36,64);q.lineTo(94,104);q.lineTo(76,64)}q.closePath();q.fill()};
-const KOYLER={marmara:'Yeniköy',ege:'Kızılcaköy',sivas:'Gökçeyurt Köyü',trakya:'Karaağaç Köyü',canakkale:'Akpınar Köyü',hatay:'Yeşilova Köyü',karadeniz:'Çamlıca Köyü',kapadokya:'Kayabaşı Köyü'};
+const KOYLER={marmara:'Yeniköy',ege:'Kızılcaköy',sivas:'Gökçeyurt Köyü',trakya:'Karaağaç Köyü',canakkale:'Akpınar Köyü',hatay:'Yeşilova Köyü',karadeniz:'Çamlıca Köyü',kapadokya:'Kayabaşı Köyü',bolu:'Dikenli Köyü'};
 function koyLevha(g,p,ang,ad){const t=new THREE.Group();t.position.set(p.x,getH(p.x,p.z),p.z);t.rotation.y=ang;g.add(t);for(const x of[-.7,.7])addBox(.07,2.1,.07,MAT.steel,x,1.05,0,t);
  const tx=ctex(512,112,(q,w,h)=>{q.fillStyle='#f4f4f2';q.fillRect(0,0,w,h);q.strokeStyle='#111';q.lineWidth=6;q.strokeRect(6,6,w-12,h-12);q.fillStyle='#111';q.font='800 52px "Barlow Condensed",sans-serif';q.textAlign='left';q.fillText(ad.toLocaleUpperCase('tr-TR'),26,74);q.beginPath();q.moveTo(w-70,30);q.lineTo(w-22,56);q.lineTo(w-70,82);q.closePath();q.fill()});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.48),new THREE.MeshBasicMaterial({map:tx,side:THREE.DoubleSide}));m.position.y=2.0;t.add(m)}
@@ -175,7 +182,7 @@ addEventListener('load',()=>{
  const _ok=$('docsOk').onclick;$('docsOk').onclick=function(){try{if(agirIs()&&G.etutSec&&!G.freeDocs){const H=hazir();let s=0;const yeni=[];G.etutSec.forEach(id=>{const o=EN.find(x=>x.id===id);if(o&&!H.has(id)){s+=pay(o);yeni.push(id)}});
    if(s){G.ext.push(['k_etut',-s]);SAVE.etut=SAVE.etut||{};SAVE.etut[REG]=[...H,...yeni];save()}gorsel()}}catch(e){console.log(e)}return _ok.apply(this,arguments)};
  // sürüş: düzenlenmemiş engel
- const _st=EXT.step;EXT.step=function(dt,run){const r=_st?_st(dt,run):undefined;try{if(!run||phase!=='drive'||!agirIs()||!EN.length)return r;const v=truck.v,ti=roadIdx(v);
+ let _gj;const _st=EXT.step;EXT.step=function(dt,run){const r=_st?_st(dt,run):undefined;try{const gj=G&&G.job;if(gj!==_gj){_gj=gj;gorsel()}if(!run||phase!=='drive'||!agirIs()||!EN.length)return r;const v=truck.v,ti=roadIdx(v);
   for(const o of EN){if(!acik(o))continue;const t=TUR[o.tip];
    if(t.dur){if(ti>=o.i-6&&ti<=o.i&&!o.acil){if(v.speed>0)v.speed=0;if(G.deadline)G.deadline+=dt;if(!o.vur){o.vur=1;titre(1);toast((gizli(o)?T('t_bilinmeyen'):'')+T('t_dur').replace('{e}',T('e_'+o.tip)),'#ff8a3c',3.2);}
      if(!(actFn&&actFn.etut)){const p=acilBedel(t);const fn=()=>{setAct(null);if(p>0)G.ext.push(['k_etutAcil',-p]);toast(T('t_acilGel'),'#ffe08a',2.4);blip(300,420,.3);setTimeout(()=>{o.acil=1;gorsel();toast(T('t_acilOk'),'#8ff0a4',2.4);blip(523,784,.3)},4500)};fn.etut=1;setAct(p>0?T('a_acil').replace('{p}',fmt(p)):T('a_acil0'),fn)}}}
