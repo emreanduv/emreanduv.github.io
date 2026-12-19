@@ -619,11 +619,11 @@ const platformName=()=>native?(CAP.getPlatform?CAP.getPlatform():'native'):isEle
    ilk kale bitip yola devam edilirken çıkar. Ana ekranda ★ Tam Sürüm, Ayarlar'da satın al ve "Satın alımı geri yükle".
    Telefon dışında (web, Steam, Quest) kilit yok: satış yalnız mağaza uygulamasında. Örnek: Kurt Yolu src/tamsurum.js */
 const TAM_URUN='com.anduv.tulpar.tamsurum';
-/* 23 kuralı (G142): ilk 23 bölüm ücretsiz; 23'ü geçmiş, satın almamış oyuncuya bir sonraki 23 katında kilit. Sınır ilk hesaplandığında kaydedilir. */
-const tamSinir=()=>{if(!save.sinir23){save.sinir23=23*Math.max(1,Math.ceil((save.unlocked||1)/23));persist();}return save.sinir23;};
+/* 38 kuralı (G142): ilk 38 bölüm ücretsiz; 38'i geçmiş, satın almamış oyuncuya bir sonraki 38 katında kilit. Sınır ilk hesaplandığında kaydedilir. */
+const tamSinir=()=>{if(!save.sinir38){save.sinir38=38*Math.max(1,Math.ceil((save.unlocked||1)/38));persist();}return save.sinir38;};
 const satisVar=()=>(native&&['ios','android'].includes(CAP.getPlatform&&CAP.getPlatform())&&!isQuest)||!!window.__TAM_TEST;
 const NP=()=>CAP&&CAP.Plugins&&CAP.Plugins.NativePurchases;
-/* web (başka bilgisayar, Emre 19 Aralık 2026): 23 kuralı geçerli, satın alma yok; kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js) */
+/* web (başka bilgisayar, Emre 19 Aralık 2026): 38 kuralı geçerli, satın alma yok; kilit ekranı mağaza ve MrAnduvOS bağlantılı (web-kilit.js) */
 const WEBK=()=>!!(window.WebKilit&&WebKilit.var());
 const tamMi=()=>!(satisVar()||WEBK())||!!save.tam;
 const tamAlinabilir=()=>satisVar()&&!save.tam;
