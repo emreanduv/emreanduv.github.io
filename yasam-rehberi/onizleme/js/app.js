@@ -819,6 +819,7 @@ function settingsView() {
       <div class="panel-b" style="font-size:13px;line-height:1.5;color:#3d382d;border-top:1px solid var(--panel-line)">
         ${EN ? "English translations: Marmaduke Pickthall (1930) and Abdullah Yusuf Ali (1934), both in the public domain, shown without any change. Text: Tanzil.net via the open quran-api project." : `Mealler ve tefsir <a href="https://quranenc.com">QuranEnc.com</a>'dan alınmıştır ve hiçbir değişiklik yapılmadan gösterilir.`}
         ${linkTanzil(E.core.meta.arabic_credit)}
+        <details><summary style="padding:12px 0">${EN ? "Arabic text: version and copyright notice" : "Arapça metnin sürümü ve telif notu"}</summary><div lang="en" data-ceviri="yok" style="white-space:pre-line">${linkTanzil(E.core.meta.arabic_notice || "")}</div></details>
         <br>Ezan bildirim sesi: <a href="https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg">“Beautiful adhan”</a>, Adam-synagda, Wikimedia Commons (CC0, kamu malı); ilk 30 saniyesi.
       </div>
     </section>
